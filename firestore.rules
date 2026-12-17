@@ -1,0 +1,104 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isMerchant() {
+      return signedIn()
+        && request.auth.token.email == 'ianitalocorp@gmail.com';
+    }
+
+    function validNewOrder(orderId) {
+      let data = request.resource.data;
+      return data.keys().hasAll([
+          'id', 'customerUid', 'customer', 'phone', 'rawPhone', 'mode',
+          'address', 'coords', 'itemsText', 'total', 'paymentMethod',
+          'paymentStatus', 'payment', 'status', 'time', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'customerUid', 'customer', 'phone', 'rawPhone', 'mode',
+          'address', 'coords', 'itemsText', 'total', 'paymentMethod',
+          'paymentStatus', 'payment', 'status', 'time', 'createdAt'
+        ])
+        && data.id == orderId
+        && data.customerUid == request.auth.uid
+        && data.customer is string
+        && data.customer.size() > 0
+        && data.customer.size() <= 100
+        && data.phone is string
+        && data.phone.size() <= 20
+        && data.rawPhone is string
+        && data.rawPhone.size() <= 30
+        && data.mode in ['delivery', 'pickup']
+        && data.address is string
+        && data.address.size() <= 300
+        && (
+          (data.mode == 'pickup' && data.coords == null)
+          || (data.mode == 'delivery'
+            && data.coords is map
+            && data.coords.keys().hasAll(['lat', 'lng'])
+            && data.coords.lat is number
+            && data.coords.lat >= -90
+            && data.coords.lat <= 90
+            && data.coords.lng is number
+            && data.coords.lng >= -180
+            && data.coords.lng <= 180)
+        )
+        && data.itemsText is string
+        && data.itemsText.size() > 0
+        && data.itemsText.size() <= 2000
+        && data.total is number
+        && data.total > 0
+        && data.total <= 100000
+        && data.paymentMethod in ['Pix', 'Cartão', 'Dinheiro']
+        && data.payment is string
+        && data.payment.size() <= 150
+        && data.paymentStatus == (data.paymentMethod == 'Pix'
+          ? 'aguardando_conferencia'
+          : 'pagar_na_entrega')
+        && data.status == 'novo'
+        && data.time is string
+        && data.time.size() <= 5
+        && data.createdAt is timestamp;
+    }
+
+    function validOrderUpdate() {
+      let data = request.resource.data;
+      let previous = resource.data;
+      let changed = data.diff(previous).affectedKeys();
+      return changed.hasOnly(['status', 'paymentStatus', 'payment'])
+        && data.id == previous.id
+        && data.customerUid == previous.customerUid
+        && data.paymentMethod == previous.paymentMethod
+        && (
+          (previous.status == 'novo'
+            && data.status == 'preparo'
+            && (
+              (previous.paymentStatus == 'aguardando_conferencia'
+                && data.paymentStatus == 'confirmado'
+                && previous.paymentMethod == 'Pix')
+              || (previous.paymentStatus in ['pagar_na_entrega', 'confirmado']
+                && data.paymentStatus == previous.paymentStatus)
+            ))
+          || (previous.status == 'preparo'
+            && data.status == 'pronto'
+            && data.paymentStatus == previous.paymentStatus
+            && data.payment == previous.payment)
+          || (data.status == previous.status
+            && previous.paymentStatus in ['aguardando_conferencia', 'pagar_na_entrega']
+            && data.paymentStatus == 'confirmado')
+        );
+    }
+
+    match /orders/{orderId} {
+      allow create: if signedIn() && validNewOrder(orderId);
+      allow get, list: if signedIn()
+        && (isMerchant() || resource.data.customerUid == request.auth.uid);
+      allow update: if isMerchant() && validOrderUpdate();
+      allow delete: if false;
+    }
+  }
+}

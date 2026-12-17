@@ -1,0 +1,2541 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estação do Açaí | Cardápio Digital & Pedidos Online</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Leaflet CSS & JS (Mapa Interativo e Rota Embutida na Interface) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        acai: {
+                            900: '#28222B',
+                            800: '#352B4F',
+                            600: '#3D325E',
+                            100: '#ECE9F5',
+                            50: '#F6F4FA',
+                        },
+                        energy: {
+                            500: '#D9A74A',
+                            400: '#F3C64F',
+                            100: '#FEF7E0',
+                        },
+                        leaf: {
+                            600: '#3B702E',
+                            500: '#4B8B3B',
+                            100: '#E8F5E5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-acai-50 text-slate-800 antialiased">
+
+    <!-- Barra Superior de Demonstração Comercial (Cliente vs. Operação da Loja) -->
+    <div class="bg-acai-900 text-slate-200 text-xs py-2 px-4 border-b border-energy-500/30">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <span class="flex items-center gap-2 font-medium">
+                <span class="w-2 h-2 rounded-full bg-energy-400 animate-pulse"></span>
+                <span><strong>Estação do Açaí</strong> • Alto Garças - MT • Gestão de Pedidos & Fluxo</span>
+            </span>
+            <button onclick="toggleViewMode()" id="mode-switch-btn" class="bg-energy-400 hover:bg-energy-500 text-acai-900 px-3.5 py-1.5 rounded-lg font-bold transition-colors flex items-center gap-1.5 shadow-sm">
+                <span>📋</span> <span id="mode-switch-text">Painel de Produção & Caixa</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO 1: SISTEMA DE PEDIDOS ONLINE DO CLIENTE (ESTAÇÃO DO AÇAÍ)       -->
+    <!-- ===================================================================== -->
+    <div id="customer-view">
+        
+        <!-- Cabeçalho Oficial da Estação do Açaí -->
+        <header class="bg-acai-600 text-white border-b-4 border-energy-400 sticky top-0 z-30 shadow-md">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                
+                <!-- Emblema Oficial Estação do Açaí -->
+                <div class="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
+                    <div class="w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-acai-900 border-[3px] border-energy-400 flex flex-col items-center justify-center p-1.5 shadow-xl shrink-0 relative">
+                        <img src="imagens/logo-estacao-acai.png" alt="Logo Estação do Açaí" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
+                        <div class="hidden flex-col items-center justify-center text-center w-full h-full px-1">
+                            <span class="text-[8px] sm:text-[9px] font-extrabold tracking-widest uppercase text-white leading-tight">ESTAÇÃO</span>
+                            <span class="text-[7px] sm:text-[8px] font-bold text-energy-400 leading-none my-0.5">DO</span>
+                            <span class="font-display text-lg sm:text-xl font-bold text-white leading-none tracking-tight">Açaí</span>
+                            <span class="text-[6.5px] sm:text-[7px] text-energy-400 italic leading-tight mt-0.5">energia que fica!</span>
+                        </div>
+                    </div>
+
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="font-display text-lg sm:text-2xl font-bold text-white tracking-tight">Estação do Açaí</h1>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-leaf-500 text-white shadow-2xs">
+                                <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> Aberta Agora
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-energy-400 font-medium mt-0.5">
+                            "Sabor que vicia, qualidade que conquista!"
+                        </p>
+                        <p class="text-[10px] sm:text-xs text-acai-100 mt-0.5 flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1">
+                            <span>📍 Alto Garças - MT</span>
+                            <span class="font-bold text-energy-400">🛵 SEM TAXA DE ENTREGA!</span>
+                            <span>📱 (66) 99725-7296</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Ações do Topo (Status do Pedido Ativo + Sacola) -->
+                <div class="flex items-center justify-end gap-2.5">
+                    <button id="header-track-btn" onclick="openOrderTrackingModal()" class="hidden items-center gap-2 bg-leaf-500 hover:bg-leaf-600 text-white px-3.5 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition-all shadow-md">
+                        <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                        <span id="header-track-label">Pedido #103</span>
+                    </button>
+
+                    <button onclick="toggleCart()" class="relative flex shrink-0 items-center gap-2 sm:gap-3 bg-energy-400 hover:bg-energy-500 text-acai-900 px-3 sm:px-4 py-2.5 rounded-2xl font-extrabold text-sm transition-all shadow-md active:scale-95">
+                        <span class="text-lg">🛒</span>
+                        <div class="text-left hidden sm:block">
+                            <span class="block text-[10px] font-bold text-acai-800 uppercase leading-none">Seu Pedido</span>
+                            <span id="header-cart-total" class="font-bold text-acai-900">R$ 0,00</span>
+                        </div>
+                        <span id="header-cart-count" class="bg-acai-900 text-energy-400 text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Barra Operacional: Modalidade de Pedido e Destaque Entrega Grátis -->
+        <section class="bg-white border-b border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                
+                <!-- Seletor Entrega Grátis vs Retirar no Balcão -->
+                <div class="inline-flex p-1 bg-acai-100 rounded-xl w-full md:w-auto">
+                    <button onclick="setDeliveryMode('delivery')" id="btn-mode-delivery" class="flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-bold bg-acai-600 text-white shadow-2xs transition-all flex items-center justify-center gap-2">
+                        <span>🛵</span> Entrega Grátis (Alto Garças)
+                    </button>
+                    <button onclick="setDeliveryMode('pickup')" id="btn-mode-pickup" class="flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold text-acai-800 hover:text-acai-900 transition-all flex items-center justify-center gap-2">
+                        <span>🏪</span> Retirar no Balcão (Fila Rápida)
+                    </button>
+                </div>
+
+                <!-- Diferencial de Montagem -->
+                <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-acai-900 bg-energy-100 border border-energy-400 px-3.5 py-2 rounded-xl">
+                    <span class="text-leaf-600">✔ MAIS FRUTA</span>
+                    <span>•</span>
+                    <span class="text-leaf-600">✔ MAIS ENERGIA</span>
+                    <span>•</span>
+                    <span class="text-leaf-600">✔ MAIS SABOR</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navegação por Categorias Reais do Cardápio -->
+        <nav class="bg-white/95 backdrop-blur-xs border-b border-slate-200 sm:sticky sm:top-[94px] z-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <button onclick="filterMenu('todos', this)" class="cat-btn active px-4 py-2 rounded-xl text-sm font-bold bg-acai-600 text-energy-400 whitespace-nowrap transition-all">
+                    Todos os Itens
+                </button>
+                <button onclick="filterMenu('acai', this)" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-acai-50 text-acai-800 hover:bg-acai-100 whitespace-nowrap transition-all">
+                    Açaí (300ml a 700ml)
+                </button>
+                <button onclick="filterMenu('batidas', this)" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-acai-50 text-acai-800 hover:bg-acai-100 whitespace-nowrap transition-all">
+                    Batidas de Açaí
+                </button>
+                <button onclick="filterMenu('copos', this)" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-acai-50 text-acai-800 hover:bg-acai-100 whitespace-nowrap transition-all">
+                    Copos 180ml & Kids
+                </button>
+                <button onclick="filterMenu('especiais', this)" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-acai-50 text-acai-800 hover:bg-acai-100 whitespace-nowrap transition-all">
+                    Especiais (Pote 1 Litro)
+                </button>
+                <button onclick="filterMenu('picoles', this)" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-acai-50 text-acai-800 hover:bg-acai-100 whitespace-nowrap transition-all">
+                    Picolés (R$ 2,50 a R$ 5,00)
+                </button>
+                <button onclick="filterMenu('sorvetes', this)" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-acai-50 text-acai-800 hover:bg-acai-100 whitespace-nowrap transition-all">
+                    Sorvete Self-Service
+                </button>
+            </div>
+        </nav>
+
+        <!-- Catálogo Principal -->
+        <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                <div>
+                    <h2 id="menu-section-title" class="font-display text-2xl font-bold text-acai-900">Cardápio Completo • Monte do Seu Jeito</h2>
+                    <p class="text-sm text-slate-600">Escolha o tamanho e personalize com frutas, acompanhamentos e adicionais premium.</p>
+                </div>
+                <span class="text-xs font-extrabold uppercase tracking-wider bg-leaf-100 text-leaf-600 px-3 py-1.5 rounded-lg self-start">
+                    🚚 Taxa de Entrega: R$ 0,00
+                </span>
+            </div>
+
+            <!-- Grid / Seções de Produtos -->
+            <div id="menu-grid" class="space-y-10">
+                <!-- Preenchido via JS -->
+            </div>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VISÃO 2: PAINEL DE PRODUÇÃO & GESTÃO DE FLUXO (PARA O DONO DA LOJA)   -->
+    <!-- ===================================================================== -->
+    <div id="merchant-view" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-acai-600 bg-acai-100 px-2.5 py-1 rounded-md">Operação Sem Gargalos • Estação do Açaí</span>
+                <h2 class="font-display text-2xl font-bold text-acai-900 mt-2">Fila Única de Produção & Controle de Caixa</h2>
+                <p class="text-sm text-slate-500">Pedidos sincronizados em tempo real. Confira o recebimento do Pix antes de iniciar a montagem.</p>
+                <p id="firebase-status" class="text-xs text-amber-700 mt-1" role="status">Conectando ao Firebase...</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="bg-energy-100 border border-energy-400 px-4 py-2.5 rounded-xl text-right">
+                    <span class="block text-xs text-acai-800 font-bold">Pagamentos Conferidos</span>
+                    <span id="merchant-revenue" class="font-display text-xl font-bold text-acai-900">R$ 0,00</span>
+                </div>
+            </div>
+        </div>
+
+        <section id="merchant-auth-panel" class="hidden max-w-md mx-auto mb-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs">
+            <h3 class="font-display text-xl font-bold text-acai-900">Acesso da loja</h3>
+            <p class="text-sm text-slate-600 mt-1">Entre com a conta da loja autorizada no Firebase.</p>
+            <form class="mt-4 space-y-3" onsubmit="event.preventDefault(); signInMerchant();">
+                <input id="merchant-email" type="email" autocomplete="username" required placeholder="E-mail da loja" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-acai-600">
+                <input id="merchant-password" type="password" autocomplete="current-password" required placeholder="Senha" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-acai-600">
+                <p id="merchant-auth-error" class="hidden text-sm text-rose-600" role="alert"></p>
+                <button id="merchant-login-button" type="submit" class="w-full py-3 rounded-xl bg-acai-600 hover:bg-acai-800 text-energy-400 font-extrabold text-sm">Entrar no painel</button>
+            </form>
+        </section>
+
+        <div id="merchant-account-bar" class="hidden mb-4 bg-white px-4 py-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+            <span id="merchant-user-label" class="text-sm font-semibold text-acai-900"></span>
+            <button type="button" onclick="signOutMerchant()" class="text-xs font-bold text-rose-600 hover:text-rose-800">Sair</button>
+        </div>
+
+        <!-- Colunas Kanban de Fluxo -->
+        <div id="merchant-board" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Coluna 1: Novos (Pagos / Confirmados) -->
+            <div class="bg-slate-100/80 p-4 rounded-2xl border border-slate-200">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-acai-900 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-energy-400"></span> 1. Novos / Aguardando
+                    </h3>
+                    <span id="count-novo" class="bg-acai-900 text-energy-400 text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+                </div>
+                <div id="col-novo" class="space-y-3"></div>
+            </div>
+
+            <!-- Coluna 2: Em Montagem na Estação -->
+            <div class="bg-slate-100/80 p-4 rounded-2xl border border-slate-200">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-acai-900 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-acai-600"></span> 2. Montando na Estação
+                    </h3>
+                    <span id="count-preparo" class="bg-acai-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+                </div>
+                <div id="col-preparo" class="space-y-3"></div>
+            </div>
+
+            <!-- Coluna 3: Saiu para Entrega / Pronto no Balcão -->
+            <div class="bg-slate-100/80 p-4 rounded-2xl border border-slate-200">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-acai-900 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-leaf-500"></span> 3. Saiu p/ Entrega / Pronto
+                    </h3>
+                    <span id="count-pronto" class="bg-leaf-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+                </div>
+                <div id="col-pronto" class="space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE MONTAGEM DO AÇAÍ ("MONTE DO SEU JEITO")                     -->
+    <!-- ===================================================================== -->
+    <div id="product-modal" class="fixed inset-0 bg-acai-900/75 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border-t-4 border-energy-400">
+            
+            <!-- Topo Modal -->
+            <div class="p-5 bg-acai-600 text-white flex items-start justify-between gap-4">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-energy-400">Monte do Seu Jeito</span>
+                    <h3 id="modal-title" class="font-display text-2xl font-bold text-white">Açaí 500ml</h3>
+                    <p id="modal-desc" class="text-xs text-acai-100 mt-1">Escolha os ingredientes e deixe do seu jeito!</p>
+                </div>
+                <button onclick="closeProductModal()" class="p-2 rounded-xl hover:bg-acai-800 text-energy-400 font-bold">✕</button>
+            </div>
+
+            <!-- Corpo Rolável -->
+            <div class="p-5 overflow-y-auto space-y-6 flex-1">
+                
+                <!-- Seção 0: Seleção de Sabores (Aparece para Picolés e Sorvete) -->
+                <div id="modal-flavors-section" class="hidden">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <label id="modal-flavors-label" class="font-bold text-sm text-acai-900">Escolha o Sabor</label>
+                        <span class="text-[11px] font-bold bg-acai-100 text-acai-800 px-2.5 py-0.5 rounded-md">Sabores disponíveis</span>
+                    </div>
+                    <div id="modal-flavors-list" class="grid grid-cols-2 gap-2"></div>
+                </div>
+
+                <!-- Seção 1: Acompanhamentos Inclusos -->
+                <div id="modal-toppings-section">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <label id="modal-toppings-label" class="font-bold text-sm text-acai-900">1. Acompanhamentos (Inclusos)</label>
+                        <span class="text-[11px] font-bold bg-leaf-100 text-leaf-600 px-2.5 py-0.5 rounded-md">Sem custo extra</span>
+                    </div>
+
+                    <!-- Flag "Açaí Completo" (Marca todos os acompanhamentos gratuitos) -->
+                    <label id="modal-completo-wrapper" class="mb-3 flex items-center justify-between p-3 rounded-xl border-2 border-energy-400 bg-energy-100/70 hover:bg-energy-100 cursor-pointer transition-all">
+                        <div class="flex items-center gap-2.5">
+                            <input type="checkbox" id="flag-acai-completo" onchange="toggleAcaiCompleto(this.checked)" class="w-4 h-4 accent-acai-600">
+                            <div>
+                                <span id="flag-completo-title" class="block text-sm font-extrabold text-acai-900">⚡ Açaí Completo</span>
+                                <span class="block text-[11px] text-acai-800">Marcar todos os acompanhamentos gratuitos</span>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-extrabold uppercase bg-acai-900 text-energy-400 px-2 py-1 rounded-md">1 Clique</span>
+                    </label>
+
+                    <div id="modal-toppings-list" class="grid grid-cols-2 gap-2"></div>
+                </div>
+
+                <!-- Seção 2: Adicionais Premium -->
+                <div id="modal-premium-section">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <label class="font-bold text-sm text-acai-900">2. Adicionais Pagos (Opcionais)</label>
+                        <span class="text-[11px] font-bold bg-energy-100 text-acai-900 px-2.5 py-0.5 rounded-md">Turbine seu pedido</span>
+                    </div>
+                    <div id="modal-premium-list" class="space-y-2"></div>
+                </div>
+
+                <!-- Observações -->
+                <div>
+                    <label class="block font-bold text-sm text-acai-900 mb-1.5">Observações para a montagem / sabores</label>
+                    <textarea id="modal-notes" rows="2" placeholder="Ex: Leite condensado por cima e no meio, confirmar sabor disponível..." class="w-full rounded-xl border border-slate-200 p-3 text-sm focus:outline-none focus:border-acai-600"></textarea>
+                </div>
+            </div>
+
+            <!-- Rodapé Modal com Seletor de Quantidade e Botão de Adicionar -->
+            <div class="p-4 border-t border-slate-100 bg-acai-50 flex items-center justify-between gap-3">
+                <!-- Quantidade de Copos Idênticos -->
+                <div class="flex items-center bg-white border border-slate-200 rounded-xl p-1 shadow-2xs">
+                    <button type="button" onclick="changeModalQuantity(-1)" class="w-8 h-8 rounded-lg hover:bg-acai-100 text-acai-900 font-extrabold text-base flex items-center justify-center transition-colors">−</button>
+                    <span id="modal-qty-display" class="w-8 text-center font-display font-bold text-base text-acai-900">1</span>
+                    <button type="button" onclick="changeModalQuantity(1)" class="w-8 h-8 rounded-lg hover:bg-acai-100 text-acai-900 font-extrabold text-base flex items-center justify-center transition-colors">+</button>
+                </div>
+
+                <button onclick="confirmAddToCart()" class="flex-1 bg-acai-600 hover:bg-acai-800 text-energy-400 font-extrabold py-3 px-4 rounded-xl shadow-md transition-all flex items-center justify-between text-sm">
+                    <span>Adicionar</span>
+                    <span id="modal-total-price" class="text-white">R$ 0,00</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE PAGAMENTO OBRIGATÓRIO ANTES DE ENTRAR NA FILA DO PEDIDO      -->
+    <!-- ===================================================================== -->
+    <div id="payment-gate-modal" class="fixed inset-0 bg-acai-900/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border-t-4 border-leaf-500">
+            <div class="p-5 bg-acai-900 text-white flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-energy-400">Etapa Final • Garantia do Pedido</span>
+                    <h3 class="font-display text-xl font-bold">Confirmação do Pedido</h3>
+                </div>
+                <button onclick="closePaymentGateModal()" class="p-2 rounded-xl hover:bg-acai-800 text-slate-300 font-bold">✕</button>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <div class="bg-acai-50 p-4 rounded-2xl border border-acai-100 flex items-center justify-between">
+                    <div>
+                        <span class="block text-xs text-slate-500 font-semibold">Total do Pedido</span>
+                        <span id="gate-payment-method" class="text-xs font-bold text-acai-600">Pix</span>
+                    </div>
+                    <span id="gate-total-amount" class="font-display text-2xl font-bold text-acai-900">R$ 0,00</span>
+                </div>
+
+                <!-- Bloco Dinâmico: Pix vs Pagamento na Entrega/Balcão -->
+                <div id="gate-pix-box" class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl space-y-2.5">
+                    <p class="text-xs font-bold text-leaf-600">💠 Faça o Pix. A loja precisa conferir o recebimento antes de iniciar a montagem.</p>
+                    <div class="flex items-center justify-between bg-white px-3 py-2.5 rounded-xl border border-emerald-200">
+                        <span class="text-xs font-mono font-bold text-slate-700" id="pix-key-text">66997257296</span>
+                        <button type="button" onclick="copyPixKey()" class="bg-leaf-500 hover:bg-leaf-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-all">
+                            Copiar Chave
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-500">Favorecido: <strong>Estação do Açaí (Alto Garças - MT)</strong></p>
+                </div>
+
+                <div id="gate-ondelivery-box" class="hidden bg-amber-50 border border-amber-200 p-4 rounded-2xl space-y-1.5">
+                    <p class="text-xs font-bold text-amber-800">🤝 Pagamento Presencial Selecionado</p>
+                    <p id="gate-ondelivery-desc" class="text-xs text-amber-700">O pagamento será realizado no ato da entrega/retirada.</p>
+                </div>
+
+                <div class="pt-2 space-y-2">
+                    <button id="place-order-button" onclick="placeOrder()" class="w-full py-3.5 rounded-xl bg-leaf-500 hover:bg-leaf-600 text-white font-extrabold text-sm shadow-md transition-all active:scale-95">
+                        <span id="gate-confirm-btn-label">✅ Confirmar Pedido • Abrir Acompanhamento</span>
+                    </button>
+                    <p id="gate-confirm-note" class="text-[11px] text-center text-slate-500">O pedido será salvo no Firebase.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ABA / MODAL DE STATUS DO PEDIDO EM TEMPO REAL PARA O CLIENTE          -->
+    <!-- ===================================================================== -->
+    <div id="order-tracking-modal" class="fixed inset-0 bg-acai-900/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-t-4 border-energy-400">
+            <div class="p-5 bg-acai-600 text-white flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-energy-400">Acompanhamento em Tempo Real</span>
+                    <h3 id="track-order-title" class="font-display text-2xl font-bold">Pedido #103</h3>
+                </div>
+                <button onclick="closeOrderTrackingModal()" class="p-2 rounded-xl hover:bg-acai-800 text-energy-400 font-bold">✕</button>
+            </div>
+
+            <div class="p-5 space-y-5">
+                <!-- Barra de Status Visual em 3 Etapas -->
+                <div class="space-y-3">
+                    <!-- Etapa 1 -->
+                    <div id="step-1" class="flex items-start gap-3 p-3 rounded-2xl border border-leaf-500 bg-leaf-100/50">
+                        <div class="w-7 h-7 rounded-full bg-leaf-500 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">✓</div>
+                        <div>
+                            <h4 id="step-1-title" class="font-bold text-sm text-acai-900">1. Pedido Recebido</h4>
+                            <p id="step-1-desc" class="text-xs text-slate-600">Seu pedido foi recebido pela Estação do Açaí.</p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 2 -->
+                    <div id="step-2" class="flex items-start gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50 opacity-60 transition-all">
+                        <div id="step-2-icon" class="w-7 h-7 rounded-full bg-slate-300 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</div>
+                        <div>
+                            <h4 class="font-bold text-sm text-acai-900">2. Montando seu Açaí na Estação</h4>
+                            <p class="text-xs text-slate-600">Nossa equipe está preparando seu copo com ingredientes fresquinhos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Etapa 3 -->
+                    <div id="step-3" class="flex items-start gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50 opacity-60 transition-all">
+                        <div id="step-3-icon" class="w-7 h-7 rounded-full bg-slate-300 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</div>
+                        <div>
+                            <h4 id="step-3-title" class="font-bold text-sm text-acai-900">3. Saiu para Entrega!</h4>
+                            <p id="step-3-desc" class="text-xs text-slate-600">Quando o pedido sair, será possível abrir uma mensagem no WhatsApp para envio manual.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumo do Pedido Atual -->
+                <div class="bg-acai-50 p-4 rounded-2xl border border-acai-100 space-y-1.5 text-xs">
+                    <div class="flex justify-between font-bold text-acai-900">
+                        <span id="track-customer-name">Cliente</span>
+                        <span id="track-total-price" class="text-leaf-600">R$ 0,00</span>
+                    </div>
+                    <p id="track-delivery-info" class="text-slate-600 font-medium"></p>
+                    <p id="track-items-list" class="text-slate-700 pt-1 border-t border-acai-100"></p>
+                    <p id="track-payment-badge" class="font-bold text-acai-600 pt-1"></p>
+                </div>
+
+                <!-- Aviso de Notificação WhatsApp -->
+                <div id="track-whatsapp-box" class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-2xl flex items-center justify-between gap-3">
+                    <div class="text-xs">
+                        <span class="block font-bold text-leaf-600">📲 Aviso pelo WhatsApp</span>
+                        <span id="track-phone-label" class="text-slate-600">A mensagem será preparada para envio manual.</span>
+                    </div>
+                    <a id="track-whatsapp-link" href="#" target="_blank" class="hidden shrink-0 bg-leaf-500 hover:bg-leaf-600 text-white text-xs font-bold px-3 py-2 rounded-xl transition-all">
+                        Abrir WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE ROTA DO MOTOBOY (MAPA INTERATIVO 100% DENTRO DA INTERFACE)   -->
+    <!-- ===================================================================== -->
+    <div id="motoboy-route-modal" class="fixed inset-0 bg-acai-900/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-t-4 border-energy-400 flex flex-col max-h-[92vh]">
+            <div class="p-4 sm:p-5 bg-acai-900 text-white flex items-center justify-between gap-3">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-energy-400">Navegação Interna • Motoboy</span>
+                    <h3 id="route-modal-title" class="font-display text-lg sm:text-xl font-bold">Trajeto até o Cliente</h3>
+                </div>
+                <button onclick="closeMotoboyRouteModal()" class="p-2 rounded-xl hover:bg-acai-800 text-energy-400 font-bold">✕</button>
+            </div>
+
+            <div class="p-3.5 bg-acai-50 border-b border-acai-100 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="space-y-0.5">
+                    <p class="font-bold text-acai-900">🟣 Saída: <span id="route-modal-store-address" class="font-normal text-slate-600">Estação do Açaí</span></p>
+                    <p class="font-bold text-acai-900">🏁 Destino: <span id="route-modal-dest" class="font-semibold text-acai-600">Endereço do Cliente</span></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span id="route-distance-badge" class="px-3 py-1.5 rounded-xl bg-acai-600 text-energy-400 font-extrabold text-xs">Calculando rota...</span>
+                </div>
+            </div>
+
+            <!-- Mapa Interativo com Rota Traçada Direto na Interface -->
+            <div class="w-full h-80 sm:h-96 bg-slate-100 relative">
+                <div id="motoboy-leaflet-map" class="w-full h-full z-10"></div>
+                <div id="navigation-guidance" class="hidden absolute top-3 left-3 right-3 z-[1000] rounded-2xl bg-white/95 p-3 shadow-xl border border-acai-100">
+                    <p class="text-[10px] font-extrabold uppercase tracking-wide text-acai-600">Próxima instrução</p>
+                    <p id="navigation-instruction" class="mt-1 text-sm font-bold text-acai-900">Aguardando localização do entregador...</p>
+                    <p id="navigation-step-distance" class="mt-1 text-xs font-semibold text-slate-500"></p>
+                    <p id="navigation-destination" class="mt-2 border-t border-slate-200 pt-2 text-[11px] font-semibold text-rose-700"></p>
+                </div>
+            </div>
+
+            <div class="p-4 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                <span id="route-coords-info" class="text-[11px] font-semibold text-slate-500">Rota traçada diretamente no sistema</span>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button id="start-route-btn" type="button" onclick="startMotoboyNavigation()" class="px-4 py-2.5 rounded-xl bg-leaf-500 hover:bg-leaf-600 text-white font-extrabold text-xs shadow-md transition-all">
+                        🛵 Iniciar rota
+                    </button>
+                    <button id="stop-route-btn" type="button" onclick="stopMotoboyNavigation()" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs shadow-md transition-all">
+                        ⏹ Encerrar rota
+                    </button>
+                    <button type="button" onclick="recenterMotoboyRoute()" class="px-4 py-2.5 rounded-xl bg-acai-100 hover:bg-acai-200 text-acai-900 font-bold text-xs transition-all">
+                        🎯 Centralizar Rota
+                    </button>
+                    <button type="button" onclick="closeMotoboyRouteModal()" class="px-5 py-2.5 rounded-xl bg-leaf-500 hover:bg-leaf-600 text-white font-extrabold text-xs shadow-md transition-all">
+                        ✓ Concluir Visualização
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- GAVETA LATERAL: SACOLA & CHECKOUT                                     -->
+    <!-- ===================================================================== -->
+    <div id="cart-backdrop" onclick="toggleCart()" class="fixed inset-0 bg-acai-900/60 backdrop-blur-xs z-40 hidden"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        
+        <div class="p-5 bg-acai-600 text-white flex items-center justify-between">
+            <h3 class="font-display text-xl font-bold flex items-center gap-2">
+                <span>🛒</span> Seu Pedido
+            </h3>
+            <button onclick="toggleCart()" class="p-2 rounded-xl hover:bg-acai-800 text-energy-400 font-bold">✕</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+            <!-- Lista de Itens -->
+            <div id="cart-items-container" class="space-y-3"></div>
+
+            <!-- Formulário de Checkout -->
+            <div id="checkout-form" class="hidden space-y-4 pt-4 border-t border-slate-200">
+                <h4 class="font-bold text-sm text-acai-900">Dados para Entrega / Retirada</h4>
+                
+                <div class="space-y-2.5">
+                    <input type="text" id="cust-name" placeholder="Seu Nome Completo *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-acai-600">
+                    <div>
+                        <input type="tel" id="cust-phone" placeholder="Seu WhatsApp com DDD * (Ex: 66 99999-9999)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-acai-600">
+                        <span class="block text-[11px] text-leaf-600 font-semibold mt-1">📲 O painel poderá preparar um aviso para envio manual neste WhatsApp.</span>
+                    </div>
+                </div>
+
+                <!-- Endereço (Aparece apenas no Delivery) -->
+                <div id="delivery-address-fields" class="space-y-2.5">
+                    <!-- Botão de Localização Atual (GPS) -->
+                    <button type="button" onclick="requestLocationPermissionAndLocate()" id="btn-get-location" class="w-full py-2.5 px-3.5 rounded-xl bg-acai-50 hover:bg-acai-100 border border-acai-600/30 text-acai-800 font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                        <span>📍</span> <span id="btn-location-text">Usar Minha Localização Atual (GPS)</span>
+                    </button>
+                    <button type="button" onclick="openManualLocationMap()" class="w-full py-2.5 px-3.5 rounded-xl bg-white hover:bg-acai-50 border border-slate-200 text-acai-800 font-bold text-xs transition-all">
+                        Marcar endereço no mapa
+                    </button>
+
+                    <!-- Card de Solicitação / Instrução de Permissão de GPS -->
+                    <div id="location-permission-prompt" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-300 space-y-2.5 text-xs">
+                        <div class="flex items-start gap-2.5">
+                            <span class="text-lg leading-none">🛰️</span>
+                            <div class="space-y-1">
+                                <p id="permission-prompt-title" class="font-extrabold text-amber-900">Permitir acesso à sua localização?</p>
+                                <p id="permission-prompt-desc" class="text-amber-800 leading-relaxed">
+                                    Para marcar sua casa automaticamente no mapa e guiar o entregador sem erros, autorize o acesso à localização do seu dispositivo.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 pt-1">
+                            <button type="button" id="btn-confirm-permission" onclick="executeNativeGeolocation()" class="flex-1 py-2 px-3 rounded-xl bg-acai-600 hover:bg-acai-800 text-energy-400 font-extrabold text-xs transition-all">
+                                Autorizar Localização Agora
+                            </button>
+                            <button type="button" onclick="dismissPermissionPrompt()" class="py-2 px-3 rounded-xl bg-white border border-amber-300 text-amber-900 font-bold text-xs hover:bg-amber-100 transition-all">
+                                Marcar no mapa manualmente
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="location-status-badge" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-[11px] text-leaf-600 font-bold">
+                        <span id="location-coords-label">✅ Localização anexada para o entregador!</span>
+                        <button type="button" onclick="clearCurrentLocation()" class="text-rose-500 hover:text-rose-700 underline ml-2">Remover</button>
+                    </div>
+
+                    <!-- Mini-mapa interativo dentro do checkout -->
+                    <div id="checkout-map-wrapper" class="hidden rounded-2xl overflow-hidden border-2 border-acai-600/30 bg-slate-100">
+                        <div class="bg-acai-900 text-white px-3 py-1.5 text-[11px] font-bold flex items-center justify-between">
+                            <span id="checkout-map-help">📌 Toque no mapa ou arraste o pino até sua casa</span>
+                            <span class="text-energy-400">Alto Garças - MT</span>
+                        </div>
+                        <div id="checkout-leaflet-map" class="w-full h-44 z-10"></div>
+                    </div>
+
+                    <input type="text" id="cust-address" placeholder="Rua, Número e Bairro *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-acai-600">
+                    <input type="text" id="cust-comp" placeholder="Ponto de referência (Opcional)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-acai-600">
+                </div>
+
+                <!-- Forma de Pagamento & Controle de Troco -->
+                <div class="pt-2 space-y-2.5">
+                    <h4 class="font-bold text-sm text-acai-900">Forma de Pagamento</h4>
+                    <select id="cust-payment" onchange="toggleChangeInput()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-acai-600">
+                        <option value="Pix (Chave: 66 99725-7296)">💠 Pix (Chave: 66 99725-7296)</option>
+                        <option value="Cartão (Maquininha na entrega/balcão)">💳 Cartão (Crédito / Débito)</option>
+                        <option value="Dinheiro">💵 Dinheiro</option>
+                    </select>
+                    <div id="change-field" class="hidden">
+                        <input type="text" id="cust-change" placeholder="Precisa de troco para quanto? (Ex: R$ 50,00)" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50/50 text-sm focus:outline-none focus:border-acai-600">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumo Financeiro e Envio -->
+        <div class="p-5 border-t border-slate-100 bg-slate-50 space-y-3">
+            <div class="space-y-1 text-sm">
+                <div class="flex justify-between text-slate-600">
+                    <span>Subtotal</span>
+                    <span id="summary-subtotal">R$ 0,00</span>
+                </div>
+                <div class="flex justify-between text-leaf-600 font-semibold" id="summary-fee-row">
+                    <span>Taxa de entrega (Alto Garças)</span>
+                    <span id="summary-fee">GRÁTIS</span>
+                </div>
+                <div class="flex justify-between font-bold text-base text-acai-900 pt-2 border-t border-slate-200">
+                    <span>Total a pagar</span>
+                    <span id="summary-total" class="font-display text-xl text-acai-600">R$ 0,00</span>
+                </div>
+            </div>
+            <button onclick="submitOrder()" class="w-full py-3.5 rounded-xl bg-leaf-500 hover:bg-leaf-600 text-white font-extrabold text-sm shadow-md transition-all active:scale-95">
+                Ir para Pagamento →
+            </button>
+        </div>
+    </aside>
+
+    <!-- Notificação Toast -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-acai-900 text-energy-400 border border-energy-400/30 px-5 py-3 rounded-xl shadow-xl text-sm font-bold z-50 opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+        Mensagem
+    </div>
+
+    <script type="text/javascript">
+        // =====================================================================
+        // VARIÁVEIS DE ESTADO GLOBAIS E REGRAS DE COMPLEMENTOS
+        // =====================================================================
+        const STORE_ADDRESS = 'Abaixo do Posto Monte Sinai, Av. 7 de Setembro, 1226 - Centro, Alto Garças - MT, 78770-000';
+        // Pino da ficha do Google Maps associada ao endereço da sorveteria.
+        const STORE_COORDS = { lat: -16.9503009, lng: -53.5276301 };
+        const CUSTOMER_GPS_TARGET_ACCURACY_METERS = 40;
+        const CUSTOMER_GPS_MAX_ACCEPTABLE_ACCURACY_METERS = 100;
+        const CUSTOMER_GPS_TIMEOUT_MS = 20000;
+
+        const acaiIncludedToppings = [
+            'Leite em pó',
+            'Leite condensado',
+            'Morango',
+            'Kiwi',
+            'Uva',
+            'Banana',
+            'Granola'
+        ];
+
+        const acaiPremiumAddons = [
+            { id: 'nutella', name: 'Nutella', price: 4.00 },
+            { id: 'ovomaltine', name: 'Ovomaltine', price: 3.00 },
+            { id: 'pacoca', name: 'Paçoca', price: 2.00 },
+            { id: 'amendoim', name: 'Amendoim', price: 2.00 },
+            { id: 'disqueti', name: 'Disqueti', price: 2.50 },
+            { id: 'bombom', name: 'Bombom', price: 3.00 },
+            { id: 'bis', name: 'Bis', price: 2.50 }
+        ];
+
+        const batidaIncludedToppings = [
+            'Leite em pó',
+            'Leite condensado',
+            'Banana',
+            'Paçoca'
+        ];
+
+        const batidaPremiumAddons = [
+            { id: 'nutella', name: 'Nutella', price: 4.00 },
+            { id: 'ovomaltine', name: 'Ovomaltine', price: 3.00 },
+            { id: 'amendoim', name: 'Amendoim', price: 2.00 }
+        ];
+
+        let currentCategory = 'todos';
+        let deliveryMode = 'delivery';
+        let selectedProduct = null;
+        let modalQuantity = 1;
+        let cart = [];
+        let pendingOrderDraft = null;
+        let pendingOrderRequestId = null;
+        let activeClientOrderId = null;
+        let currentCustomerLocation = null;
+
+        let checkoutLeafletMap = null;
+        let checkoutMarker = null;
+        let motoboyLeafletMap = null;
+        let motoboyRouteLayer = null;
+        let navigationRouteLayer = null;
+        let driverLocationMarker = null;
+        let activeRouteBounds = null;
+        let activeRouteOrderId = null;
+        let activeRouteDestination = null;
+        let driverLocationWatchId = null;
+        let lastNavigationRouteOrigin = null;
+        let lastNavigationRouteRequestAt = 0;
+        let navigationRouteRequestId = 0;
+        let navigationRouteRequestPending = false;
+        let nextManeuverCoords = null;
+        let isMotoboyNavigationActive = false;
+
+        let storeOrders = [];
+
+        function formatBRL(value) {
+            return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function formatOrderNumber(id) {
+            return String(id).slice(0, 6).toUpperCase();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.innerText = msg;
+            toast.classList.remove('opacity-0', 'translate-y-3');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+            }, 3200);
+        }
+
+        function escapeHtml(value) {
+            return String(value == null ? '' : value).replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[character]);
+        }
+
+        function setFirebaseStatus(message, isError) {
+            const status = document.getElementById('firebase-status');
+            if (!status) return;
+            status.innerText = message;
+            status.classList.toggle('text-rose-600', Boolean(isError));
+            status.classList.toggle('text-amber-700', !isError);
+        }
+
+        window.handleFirebaseAuthChange = function (authState) {
+            const isMerchant = authState.isMerchant;
+            document.getElementById('merchant-auth-panel').classList.toggle('hidden', isMerchant);
+            document.getElementById('merchant-board').classList.toggle('hidden', !isMerchant);
+            document.getElementById('merchant-account-bar').classList.toggle('hidden', !isMerchant);
+
+            if (isMerchant) {
+                document.getElementById('merchant-user-label').innerText = `Conectado como ${authState.email}`;
+                setFirebaseStatus('Firebase conectado • pedidos sincronizados em tempo real.', false);
+                renderMerchantBoard();
+            } else if (authState.isAnonymous) {
+                document.getElementById('merchant-auth-error').classList.add('hidden');
+                setFirebaseStatus('Firebase conectado • sessão segura do cliente ativa.', false);
+            } else {
+                setFirebaseStatus('Entre com a conta autorizada da loja para acessar os pedidos.', true);
+                document.getElementById('merchant-auth-error').innerText =
+                    'Esta conta não está autorizada como conta da loja. Confira o e-mail configurado.';
+                document.getElementById('merchant-auth-error').classList.remove('hidden');
+            }
+        };
+
+        window.handleFirebaseOrders = function (orders, isMerchant) {
+            storeOrders = orders;
+            if (isMerchant) {
+                activeClientOrderId = null;
+                document.getElementById('header-track-btn').classList.add('hidden');
+                renderMerchantBoard();
+                return;
+            }
+
+            const activeOrder = orders.find(order => order.id === activeClientOrderId) || orders[0];
+            activeClientOrderId = activeOrder ? activeOrder.id : null;
+            const trackButton = document.getElementById('header-track-btn');
+            if (activeOrder) {
+                trackButton.classList.remove('hidden');
+                trackButton.classList.add('flex');
+                document.getElementById('header-track-label').innerText = `Pedido #${formatOrderNumber(activeOrder.id)}`;
+                if (!document.getElementById('order-tracking-modal').classList.contains('hidden')) {
+                    openOrderTrackingModal();
+                }
+            } else {
+                trackButton.classList.add('hidden');
+                trackButton.classList.remove('flex');
+            }
+        };
+
+        window.handleFirebaseError = function (error, context) {
+            console.error(`Erro Firebase (${context}):`, error);
+            setFirebaseStatus(`Erro no Firebase: ${error.message || 'verifique a configuração e as regras.'}`, true);
+            if (context === 'autenticação anônima do cliente') {
+                document.getElementById('merchant-auth-panel').classList.remove('hidden');
+                document.getElementById('merchant-login-button').disabled = false;
+            }
+            showToast('⚠️ Não foi possível concluir a operação no Firebase. Tente novamente.');
+        };
+
+        window.handleFirebaseUnavailable = function (error) {
+            console.error('Não foi possível inicializar o Firebase:', error);
+            setFirebaseStatus(`Firebase indisponível: ${error.message || 'verifique a conexão.'}`, true);
+            document.getElementById('merchant-auth-panel').classList.remove('hidden');
+            document.getElementById('merchant-login-button').disabled = true;
+        };
+
+        async function signInMerchant() {
+            const email = document.getElementById('merchant-email').value.trim();
+            const password = document.getElementById('merchant-password').value;
+            const errorElement = document.getElementById('merchant-auth-error');
+            const loginButton = document.getElementById('merchant-login-button');
+
+            errorElement.classList.add('hidden');
+            if (!window.firebaseOrderStore) {
+                errorElement.innerText = 'O Firebase ainda não está disponível.';
+                errorElement.classList.remove('hidden');
+                return;
+            }
+
+            loginButton.disabled = true;
+            try {
+                await window.firebaseOrderStore.signInMerchant(email, password);
+                document.getElementById('merchant-password').value = '';
+            } catch (error) {
+                console.error('Falha ao entrar no painel da loja:', error);
+                const authErrorMessages = {
+                    'auth/invalid-credential': 'E-mail ou senha inválidos. Confirme se essa conta foi criada no projeto Firebase correto e tente novamente.',
+                    'auth/operation-not-allowed': 'O login por e-mail e senha está desativado. Ative esse provedor no Firebase Authentication.',
+                    'auth/unauthorized-domain': 'Este domínio não está autorizado no Firebase Authentication. Adicione o domínio da aplicação nas configurações do projeto.',
+                    'auth/too-many-requests': 'Muitas tentativas de login. Aguarde um pouco antes de tentar novamente.'
+                };
+                errorElement.innerText = authErrorMessages[error && error.code]
+                    || error.message
+                    || 'Não foi possível entrar. Verifique o e-mail e a senha.';
+                errorElement.classList.remove('hidden');
+            } finally {
+                loginButton.disabled = false;
+            }
+        }
+
+        async function signOutMerchant() {
+            try {
+                await window.firebaseOrderStore.signOutMerchant();
+            } catch (error) {
+                window.handleFirebaseError(error, 'encerramento da sessão da loja');
+            }
+        }
+
+        function toggleViewMode() {
+            const customerView = document.getElementById('customer-view');
+            const merchantView = document.getElementById('merchant-view');
+            const switchText = document.getElementById('mode-switch-text');
+            const isMerchantHidden = merchantView.classList.contains('hidden');
+
+            if (isMerchantHidden) {
+                customerView.classList.add('hidden');
+                merchantView.classList.remove('hidden');
+                switchText.innerText = 'Voltar ao Cardápio Digital';
+                renderMerchantBoard();
+            } else {
+                merchantView.classList.add('hidden');
+                customerView.classList.remove('hidden');
+                switchText.innerText = 'Painel de Produção & Caixa';
+            }
+        }
+
+        // =====================================================================
+        // DADOS REAIS DO CARDÁPIO (ESTAÇÃO DO AÇAÍ - ALTO GARÇAS)
+        // Fotos enviadas para o cardápio, na ordem escolhida
+        // =====================================================================
+        const menuItems = [
+            // Açaís Tradicionais
+            {
+                id: 'acai-300',
+                category: 'acai',
+                type: 'acai',
+                image: 'imagens/acai-400ml.png',
+                imageScale: 0.9,
+                name: 'Açaí 300ml',
+                desc: 'Leite em pó, leite condensado, morango, kiwi, uva, banana e granola inclusos.',
+                price: 12.00
+            },
+            {
+                id: 'acai-400',
+                category: 'acai',
+                type: 'acai',
+                image: 'imagens/acai-400ml.png',
+                imageScale: 1,
+                name: 'Açaí 400ml',
+                desc: 'Leite em pó, leite condensado, morango, kiwi, uva, banana e granola inclusos.',
+                price: 18.00
+            },
+            {
+                id: 'acai-500',
+                category: 'acai',
+                type: 'acai',
+                image: 'imagens/acai-400ml.png',
+                imageScale: 1.1,
+                name: 'Açaí 500ml',
+                desc: 'O mais pedido! Camadas generosas com morango, leite condensado e acompanhamentos.',
+                price: 21.00
+            },
+            {
+                id: 'acai-700',
+                category: 'acai',
+                type: 'acai',
+                image: 'imagens/acai-400ml.png',
+                imageScale: 1.2,
+                name: 'Açaí 700ml',
+                desc: 'Copão reforçado em camadas com bola de açaí no topo, kiwi, morango e granola.',
+                price: 25.00
+            },
+
+            // Batidas de Açaí
+            {
+                id: 'batida-300',
+                category: 'batidas',
+                type: 'batida',
+                image: 'imagens/batida-400ml.png',
+                imageScale: 0.9,
+                name: 'Batida de Açaí 300ml',
+                desc: 'Batida cremosa com leite em pó, leite condensado, banana e paçoca inclusos.',
+                price: 13.00
+            },
+            {
+                id: 'batida-400',
+                category: 'batidas',
+                type: 'batida',
+                image: 'imagens/batida-400ml.png',
+                imageScale: 1,
+                name: 'Batida de Açaí 400ml',
+                desc: 'Batida cremosa preparada na hora com leite em pó, leite condensado, banana e paçoca.',
+                price: 18.00
+            },
+            {
+                id: 'batida-500',
+                category: 'batidas',
+                type: 'batida',
+                image: 'imagens/batida-400ml.png',
+                imageScale: 1.1,
+                name: 'Batida de Açaí 500ml',
+                desc: 'Copo grande de batida cremosa com fios de leite condensado e cobertura de leite em pó.',
+                price: 22.00
+            },
+            {
+                id: 'batida-700',
+                category: 'batidas',
+                type: 'batida',
+                image: 'imagens/batida-400ml.png',
+                imageScale: 1.2,
+                name: 'Batida de Açaí 700ml',
+                desc: 'Tamanho máximo de batida de açaí para energia total.',
+                price: 27.00
+            },
+
+            // Copos 180ml & Kids
+            {
+                id: 'copo-180',
+                category: 'copos',
+                type: 'acai',
+                image: 'imagens/acai-400ml.png',
+                imageScale: 0.8,
+                name: 'Copo Açaí 180ml',
+                desc: 'Porção individual prática e saborosa com acompanhamentos inclusos.',
+                price: 8.00
+            },
+            {
+                id: 'copo-kids-180',
+                category: 'copos',
+                type: 'acai',
+                image: 'imagens/acai-400ml.png',
+                imageScale: 0.8,
+                name: 'Copo Açaí Kids 180ml',
+                desc: 'Especial para a criançada com seus acompanhamentos preferidos.',
+                price: 10.00
+            },
+
+            // Especiais (Pote 1 Litro)
+            {
+                id: 'pote-1l',
+                category: 'especiais',
+                type: 'acai',
+                image: 'imagens/pote-1-litro.png',
+                imageScale: 1,
+                name: 'Pote de Açaí 1 Litro',
+                desc: 'Ideal para compartilhar! Leite em pó, leite condensado, morango, kiwi, uva, banana e granola inclusos.',
+                price: 48.00
+            },
+
+            // Picolés (Big Creme & Itu)
+            {
+                id: 'picole-fruta',
+                category: 'picoles',
+                type: 'picole',
+                image: 'imagens/picole-fruta.png',
+                imageScale: 1,
+                name: 'Picolé de Fruta (Big Creme)',
+                desc: 'Picolés refrescantes de fruta 60g (Groselha, Uva e sabores disponíveis).',
+                price: 2.50,
+                flavors: ['Groselha', 'Uva', 'Limão', 'Morango', 'Abacaxi', 'Maracujá']
+            },
+            {
+                id: 'picole-itu',
+                category: 'picoles',
+                type: 'picole',
+                image: 'imagens/picole-itu.png',
+                imageScale: 1,
+                name: 'Picolés Itu (Recheado)',
+                desc: 'Cremoso e trufado por dentro. Conferir sabores disponíveis.',
+                price: 3.75,
+                flavors: ['Chocolate Trufado', 'Leite Condensado', 'Morango Trufado', 'Maracujá Trufado']
+            },
+            {
+                id: 'picole-especial',
+                category: 'picoles',
+                type: 'picole',
+                image: 'imagens/picole-especial.png',
+                imageScale: 1,
+                name: 'Picolé Linha Especial (Big Creme)',
+                desc: 'Linha Especial Big Creme 60g: Brigadeiro, Skimo, Açaí e Pistache.',
+                price: 5.00,
+                flavors: ['Brigadeiro', 'Skimo (Coco c/ Choc)', 'Açaí', 'Pistache']
+            },
+
+            // Sorvete Self-Service
+            {
+                id: 'sorvete-kg',
+                category: 'sorvetes',
+                type: 'sorvete',
+                image: 'imagens/sorvete-self-service.png',
+                imageScale: 1,
+                name: 'Sorvete Self-Service (Kg)',
+                desc: 'Sirva-se e pague por peso (R$ 49,90/kg). Vários sabores disponíveis na vitrine!',
+                price: 49.90,
+                priceUnit: '/kg',
+                flavors: ['Chocolate', 'Morango', 'Flocos', 'Ninho Trufado', 'Maracujá', 'Creme / Baunilha']
+            }
+        ];
+
+        function setDeliveryMode(mode) {
+            deliveryMode = mode;
+            const btnDelivery = document.getElementById('btn-mode-delivery');
+            const btnPickup = document.getElementById('btn-mode-pickup');
+            const addressFields = document.getElementById('delivery-address-fields');
+            const feeRow = document.getElementById('summary-fee-row');
+
+            if (mode === 'delivery') {
+                btnDelivery.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-bold bg-acai-600 text-white shadow-2xs transition-all flex items-center justify-center gap-2';
+                btnPickup.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold text-acai-800 hover:text-acai-900 transition-all flex items-center justify-center gap-2';
+                addressFields.classList.remove('hidden');
+                feeRow.classList.remove('hidden');
+            } else {
+                btnPickup.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-bold bg-acai-600 text-white shadow-2xs transition-all flex items-center justify-center gap-2';
+                btnDelivery.className = 'flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold text-acai-800 hover:text-acai-900 transition-all flex items-center justify-center gap-2';
+                addressFields.classList.add('hidden');
+                feeRow.classList.add('hidden');
+            }
+        }
+
+        function filterMenu(category, btnEl) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-acai-600', 'text-energy-400');
+                btn.classList.add('bg-acai-50', 'text-acai-800');
+            });
+            if (btnEl) {
+                btnEl.classList.add('active', 'bg-acai-600', 'text-energy-400');
+                btnEl.classList.remove('bg-acai-50', 'text-acai-800');
+            }
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menu-grid');
+            if (!container) return;
+
+            const sectionsMeta = [
+                { key: 'acai', title: 'Açaí Tradicional (300ml a 700ml)', subtitle: 'Escolha o tamanho e personalize com frutas, acompanhamentos e adicionais' },
+                { key: 'batidas', title: 'Batidas de Açaí', subtitle: 'Batidas cremosas preparadas na hora com leite em pó, leite condensado, banana e paçoca' },
+                { key: 'copos', title: 'Copos 180ml & Linha Kids', subtitle: 'Porções individuais práticas para qualquer hora do dia' },
+                { key: 'especiais', title: 'Especiais (Pote 1 Litro)', subtitle: 'Ideal para dividir com a família ou galera' },
+                { key: 'picoles', title: 'Picolés (Big Creme & Itu)', subtitle: 'Sabores refrescantes de fruta, recheados e linha especial' },
+                { key: 'sorvetes', title: 'Sorvete Self-Service', subtitle: 'Sirva-se à vontade e pague por peso (R$ 49,90/kg)' }
+            ];
+
+            const visibleSections = currentCategory === 'todos'
+                ? sectionsMeta
+                : sectionsMeta.filter(s => s.key === currentCategory);
+
+            container.innerHTML = visibleSections.map(section => {
+                const items = menuItems.filter(item => item.category === section.key);
+                if (items.length === 0) return '';
+
+                const cardsHtml = items.map(item => {
+                    const isFrozenTreat = item.type === 'picole' || item.type === 'sorvete';
+                    const badgeText = isFrozenTreat ? 'Sabores' : 'Monte do Seu Jeito';
+                    const pricePrefix = item.type === 'sorvete' ? 'Por peso' : 'A partir de';
+                    const btnLabel = isFrozenTreat ? '+ Escolher' : '+ Montar';
+
+                    return `
+                        <div onclick="openProductModal('${item.id}')" class="bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-acai-600 shadow-2xs hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between group">
+                            <!-- Foto do Produto -->
+                            <div class="relative h-44 w-full bg-acai-900 overflow-hidden">
+                                <img src="${item.image}" alt="${item.name}" style="transform: scale(${item.imageScale || 1});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                <div class="hidden absolute inset-0 flex items-center justify-center text-sm font-semibold text-energy-400">Imagem indisponível</div>
+                                <span class="absolute top-3 right-3 text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-acai-900/85 text-energy-400 backdrop-blur-xs shadow-sm">
+                                    ${badgeText}
+                                </span>
+                            </div>
+
+                            <!-- Conteúdo do Card -->
+                            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-acai-900 group-hover:text-acai-600 transition-colors">${item.name}</h3>
+                                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed line-clamp-2">${item.desc}</p>
+                                </div>
+                                <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between">
+                                    <div>
+                                        <span class="block text-[10px] font-bold uppercase text-slate-400">${pricePrefix}</span>
+                                        <span class="font-display text-xl font-bold text-acai-900">${formatBRL(item.price)}${item.priceUnit || ''}</span>
+                                    </div>
+                                    <button type="button" class="px-4 py-2 rounded-xl bg-acai-600 group-hover:bg-energy-400 text-energy-400 group-hover:text-acai-900 font-extrabold text-xs transition-all shadow-2xs">
+                                        ${btnLabel}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <section class="space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 border-b border-acai-100 pb-2.5">
+                            <div>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-acai-900">${section.title}</h3>
+                                <p class="text-xs text-slate-500">${section.subtitle}</p>
+                            </div>
+                            <span class="text-[11px] font-bold text-acai-600 bg-acai-100 px-2.5 py-1 rounded-lg self-start sm:self-auto">
+                                ${items.length} ${items.length === 1 ? 'opção' : 'opções'}
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                            ${cardsHtml}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+        }
+
+        // =====================================================================
+        // MODAL DE MONTAGEM ("MONTE DO SEU JEITO")
+        // =====================================================================
+        function openProductModal(productId) {
+            selectedProduct = menuItems.find(p => p.id === productId);
+            if (!selectedProduct) return;
+
+            modalQuantity = 1;
+            document.getElementById('modal-qty-display').innerText = '1';
+            document.getElementById('modal-title').innerText = selectedProduct.name;
+            document.getElementById('modal-desc').innerText = selectedProduct.desc;
+            document.getElementById('modal-notes').value = '';
+            document.getElementById('flag-acai-completo').checked = false;
+
+            const flavorsSection = document.getElementById('modal-flavors-section');
+            const toppingsSection = document.getElementById('modal-toppings-section');
+            const premiumSection = document.getElementById('modal-premium-section');
+
+            // Caso 1: Picolé ou Sorvete (Seleção de Sabores)
+            if (selectedProduct.type === 'picole' || selectedProduct.type === 'sorvete') {
+                flavorsSection.classList.remove('hidden');
+                toppingsSection.classList.add('hidden');
+                premiumSection.classList.add('hidden');
+
+                const isMultiple = selectedProduct.type === 'sorvete';
+                document.getElementById('modal-flavors-label').innerText = isMultiple
+                    ? 'Sabores desejados (pode marcar mais de um)'
+                    : 'Escolha o sabor do picolé';
+
+                document.getElementById('modal-flavors-list').innerHTML = (selectedProduct.flavors || []).map((flav, idx) => `
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-acai-600 cursor-pointer text-xs font-semibold text-slate-700 bg-white">
+                        <input type="${isMultiple ? 'checkbox' : 'radio'}" name="product-flavor" value="${flav}" ${!isMultiple && idx === 0 ? 'checked' : ''} class="flavor-input w-4 h-4 accent-acai-600">
+                        <span>${flav}</span>
+                    </label>
+                `).join('');
+            } else {
+                // Caso 2: Açaí ou Batida de Açaí (Regras específicas de cada um)
+                flavorsSection.classList.add('hidden');
+                toppingsSection.classList.remove('hidden');
+                premiumSection.classList.remove('hidden');
+
+                const isBatida = selectedProduct.type === 'batida';
+                const currentToppings = isBatida ? batidaIncludedToppings : acaiIncludedToppings;
+                const currentPremium = isBatida ? batidaPremiumAddons : acaiPremiumAddons;
+
+                document.getElementById('flag-completo-title').innerText = isBatida
+                    ? '⚡ Batida Completa'
+                    : '⚡ Açaí Completo';
+
+                const toppingsContainer = document.getElementById('modal-toppings-list');
+                toppingsContainer.innerHTML = currentToppings.map(topping => `
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-acai-600 cursor-pointer text-xs font-semibold text-slate-700 bg-white">
+                        <input type="checkbox" value="${topping}" onchange="syncAcaiCompletoFlag()" class="topping-checkbox w-4 h-4 accent-acai-600">
+                        <span>${topping}</span>
+                    </label>
+                `).join('');
+
+                const premiumContainer = document.getElementById('modal-premium-list');
+                premiumContainer.innerHTML = currentPremium.map(addon => `
+                    <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:border-energy-500 cursor-pointer text-xs bg-white">
+                        <div class="flex items-center gap-2.5">
+                            <input type="checkbox" value="${addon.id}" data-name="${addon.name}" data-price="${addon.price}" onchange="updateModalTotal()" class="premium-checkbox w-4 h-4 accent-acai-600">
+                            <span class="font-bold text-acai-900">${addon.name}</span>
+                        </div>
+                        <span class="font-extrabold text-leaf-600">+ ${formatBRL(addon.price)}</span>
+                    </label>
+                `).join('');
+            }
+
+            updateModalTotal();
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        function toggleAcaiCompleto(isChecked) {
+            document.querySelectorAll('.topping-checkbox').forEach(cb => {
+                cb.checked = isChecked;
+            });
+        }
+
+        function syncAcaiCompletoFlag() {
+            const all = Array.from(document.querySelectorAll('.topping-checkbox'));
+            const flag = document.getElementById('flag-acai-completo');
+            if (flag) {
+                flag.checked = all.length > 0 && all.every(cb => cb.checked);
+            }
+        }
+
+        function changeModalQuantity(delta) {
+            modalQuantity = Math.max(1, modalQuantity + delta);
+            document.getElementById('modal-qty-display').innerText = modalQuantity;
+            updateModalTotal();
+        }
+
+        function updateModalTotal() {
+            if (!selectedProduct) return;
+            let unitPrice = selectedProduct.price;
+            document.querySelectorAll('.premium-checkbox:checked').forEach(cb => {
+                unitPrice += parseFloat(cb.dataset.price || 0);
+            });
+            document.getElementById('modal-total-price').innerText = formatBRL(unitPrice * modalQuantity);
+        }
+
+        function confirmAddToCart() {
+            if (!selectedProduct) return;
+
+            const notes = document.getElementById('modal-notes').value.trim();
+
+            if (selectedProduct.type === 'picole' || selectedProduct.type === 'sorvete') {
+                const chosenFlavors = Array.from(document.querySelectorAll('.flavor-input:checked')).map(el => el.value);
+                cart.push({
+                    uid: Date.now() + Math.random(),
+                    name: selectedProduct.name,
+                    qty: modalQuantity,
+                    unitPrice: selectedProduct.price,
+                    isCompleto: false,
+                    toppings: chosenFlavors.length ? [`Sabor: ${chosenFlavors.join(', ')}`] : ['Sabor a confirmar'],
+                    premium: [],
+                    notes
+                });
+            } else {
+                const chosenToppings = Array.from(document.querySelectorAll('.topping-checkbox:checked')).map(cb => cb.value);
+                const isCompleto = document.getElementById('flag-acai-completo').checked;
+                const chosenPremium = Array.from(document.querySelectorAll('.premium-checkbox:checked')).map(cb => ({
+                    name: cb.dataset.name,
+                    price: parseFloat(cb.dataset.price || 0)
+                }));
+
+                const premiumSum = chosenPremium.reduce((acc, item) => acc + item.price, 0);
+                const unitPrice = selectedProduct.price + premiumSum;
+
+                cart.push({
+                    uid: Date.now() + Math.random(),
+                    name: selectedProduct.name,
+                    qty: modalQuantity,
+                    unitPrice,
+                    isCompleto,
+                    toppings: chosenToppings,
+                    premium: chosenPremium.map(p => p.name),
+                    notes
+                });
+            }
+
+            closeProductModal();
+            updateCartUI();
+            showToast(`✅ ${modalQuantity}x ${selectedProduct.name} adicionado!`);
+        }
+
+        // =====================================================================
+        // SACOLA E CHECKOUT
+        // =====================================================================
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const backdrop = document.getElementById('cart-backdrop');
+            const isClosed = drawer.classList.contains('translate-x-full');
+
+            if (isClosed) {
+                backdrop.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+            }
+        }
+
+        function changeCartItemQty(uid, delta) {
+            const idx = cart.findIndex(i => i.uid === uid);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function toggleChangeInput() {
+            const pay = document.getElementById('cust-payment').value;
+            const changeField = document.getElementById('change-field');
+            if (pay === 'Dinheiro') {
+                changeField.classList.remove('hidden');
+            } else {
+                changeField.classList.add('hidden');
+            }
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const checkoutForm = document.getElementById('checkout-form');
+            const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+            const subtotal = cart.reduce((acc, i) => acc + (i.unitPrice * i.qty), 0);
+
+            document.getElementById('header-cart-count').innerText = totalItems;
+            document.getElementById('header-cart-total').innerText = formatBRL(subtotal);
+            document.getElementById('summary-subtotal').innerText = formatBRL(subtotal);
+            document.getElementById('summary-total').innerText = formatBRL(subtotal);
+
+            if (cart.length === 0) {
+                checkoutForm.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="text-center py-10 px-4 bg-acai-50 rounded-2xl border border-dashed border-acai-600/30">
+                        <p class="font-display text-lg font-bold text-acai-900">Sua sacola está vazia</p>
+                        <p class="text-xs text-slate-500 mt-1">Escolha um açaí ou batida no cardápio para começar.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            checkoutForm.classList.remove('hidden');
+            container.innerHTML = cart.map(item => {
+                const toppingsSummary = item.isCompleto
+                    ? '⚡ Açaí Completo (Todos os acompanhamentos)'
+                    : (item.toppings.length ? item.toppings.join(', ') : 'Sem acompanhamentos');
+                const premiumSummary = item.premium.length ? ` + ${item.premium.join(', ')}` : '';
+
+                return `
+                    <div class="p-3.5 rounded-2xl bg-acai-50 border border-acai-100 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h5 class="font-bold text-sm text-acai-900">${item.qty}x ${item.name}</h5>
+                                <p class="text-[11px] text-slate-600 mt-0.5">${toppingsSummary}${premiumSummary}</p>
+                                ${item.notes ? `<p class="text-[11px] italic text-acai-600 mt-0.5">Obs: ${item.notes}</p>` : ''}
+                            </div>
+                            <span class="font-display font-bold text-sm text-acai-900 shrink-0">${formatBRL(item.unitPrice * item.qty)}</span>
+                        </div>
+                        <div class="flex items-center justify-end gap-2">
+                            <button type="button" onclick="changeCartItemQty(${item.uid}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-xs hover:bg-rose-50">−</button>
+                            <span class="text-xs font-bold px-1">${item.qty}</span>
+                            <button type="button" onclick="changeCartItemQty(${item.uid}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-xs hover:bg-acai-100">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =====================================================================
+        // PERMISSÃO E CAPTURA DE LOCALIZAÇÃO GPS EXATA + MAPA INTERATIVO
+        // =====================================================================
+        async function requestLocationPermissionAndLocate() {
+            const promptBox = document.getElementById('location-permission-prompt');
+            const promptTitle = document.getElementById('permission-prompt-title');
+            const promptDesc = document.getElementById('permission-prompt-desc');
+            const confirmBtn = document.getElementById('btn-confirm-permission');
+
+            if (!navigator.geolocation) {
+                openManualLocationMap('⚠️ GPS indisponível. Marque seu local no mapa.');
+                return;
+            }
+
+            try {
+                if (navigator.permissions && navigator.permissions.query) {
+                    const status = await navigator.permissions.query({ name: 'geolocation' });
+                    if (status.state === 'granted') {
+                        promptBox.classList.add('hidden');
+                        executeNativeGeolocation();
+                        return;
+                    } else if (status.state === 'denied') {
+                        promptTitle.innerText = 'Permissão de localização bloqueada no navegador';
+                        promptDesc.innerText = 'Toque no ícone de cadeado 🔒 na barra de endereço do seu navegador, ative "Localização" e clique em Tentar Novamente.';
+                        confirmBtn.innerText = 'Tentar Novamente';
+                        promptBox.classList.remove('hidden');
+                        return;
+                    }
+                }
+            } catch (e) {
+                // Fallback direto para o prompt amigável caso Permissions API não esteja disponível
+            }
+
+            promptTitle.innerText = 'Permitir acesso à sua localização?';
+            promptDesc.innerText = 'Ao autorizar, o sistema vai aguardar uma leitura GPS precisa. Para melhor resultado, use o celular com Localização Precisa ativada.';
+            confirmBtn.innerText = 'Autorizar Localização Agora';
+            promptBox.classList.remove('hidden');
+        }
+
+        function dismissPermissionPrompt() {
+            openManualLocationMap();
+        }
+
+        function openManualLocationMap(message = '📍 Toque no mapa ou arraste o pino até sua casa.') {
+            document.getElementById('location-permission-prompt').classList.add('hidden');
+            currentCustomerLocation = null;
+            document.getElementById('location-status-badge').classList.add('hidden');
+            document.getElementById('checkout-map-wrapper').classList.remove('hidden');
+            document.getElementById('checkout-map-help').innerText = message;
+            initOrUpdateCheckoutMap(STORE_COORDS.lat, STORE_COORDS.lng);
+            document.getElementById('cust-address').focus();
+            showToast(message);
+        }
+
+        function executeNativeGeolocation() {
+            const btnText = document.getElementById('btn-location-text');
+            const btn = document.getElementById('btn-get-location');
+            const promptBox = document.getElementById('location-permission-prompt');
+            const promptTitle = document.getElementById('permission-prompt-title');
+            const promptDesc = document.getElementById('permission-prompt-desc');
+            const confirmBtn = document.getElementById('btn-confirm-permission');
+
+            if (!navigator.geolocation || !navigator.geolocation.watchPosition) {
+                promptTitle.innerText = 'GPS não disponível neste navegador';
+                promptDesc.innerText = 'Abra a página em um celular com localização ativada ou marque o endereço no mapa.';
+                confirmBtn.innerText = 'Marcar no mapa';
+                promptBox.classList.remove('hidden');
+                return;
+            }
+
+            btnText.innerText = 'Buscando sinal GPS preciso...';
+            btn.disabled = true;
+
+            let watchId = null;
+            let timerId = null;
+            let bestPosition = null;
+            let finished = false;
+
+            const stopWatching = () => {
+                if (watchId !== null) {
+                    navigator.geolocation.clearWatch(watchId);
+                    watchId = null;
+                }
+                if (timerId !== null) {
+                    window.clearTimeout(timerId);
+                    timerId = null;
+                }
+            };
+
+            const finishWithPosition = position => {
+                if (finished) return;
+                finished = true;
+                stopWatching();
+                promptBox.classList.add('hidden');
+                applyCustomerLocation(
+                    position.coords.latitude,
+                    position.coords.longitude,
+                    true,
+                    position.coords.accuracy
+                );
+                btnText.innerText = '📍 Localização Atual Definida';
+                btn.disabled = false;
+            };
+
+            const finishWithoutPrecisePosition = error => {
+                if (finished) return;
+                finished = true;
+                stopWatching();
+                btnText.innerText = 'Usar Minha Localização Atual (GPS)';
+                btn.disabled = false;
+
+                if (error && error.code === 1) {
+                    promptTitle.innerText = 'Permissão de localização recusada';
+                    promptDesc.innerText = 'Permita o acesso à localização nas configurações do navegador e tente novamente.';
+                    confirmBtn.innerText = 'Solicitar Permissão Novamente';
+                } else {
+                    const accuracy = bestPosition && Number.isFinite(bestPosition.coords.accuracy)
+                        ? ` A melhor leitura recebida teve precisão de aproximadamente ±${Math.round(bestPosition.coords.accuracy)} m.`
+                        : '';
+                    promptTitle.innerText = 'Sinal GPS ainda impreciso';
+                    promptDesc.innerText = `Não recebemos uma posição confiável.${accuracy} Ative a Localização Precisa do aparelho e tente novamente. Em computadores, a posição depende dos serviços de localização do sistema.`;
+                    confirmBtn.innerText = 'Tentar GPS Novamente';
+                }
+                promptBox.classList.remove('hidden');
+            };
+
+            const onPositionError = error => {
+                if (error && error.code === 1) {
+                    finishWithoutPrecisePosition(error);
+                } else if (bestPosition
+                    && bestPosition.coords.accuracy <= CUSTOMER_GPS_MAX_ACCEPTABLE_ACCURACY_METERS) {
+                    finishWithPosition(bestPosition);
+                } else {
+                    finishWithoutPrecisePosition(error);
+                }
+            };
+
+            const onPosition = position => {
+                const coords = position && position.coords;
+                if (!coords
+                    || !Number.isFinite(coords.latitude)
+                    || !Number.isFinite(coords.longitude)
+                    || !Number.isFinite(coords.accuracy)) {
+                    return;
+                }
+
+                if (!bestPosition || coords.accuracy < bestPosition.coords.accuracy) {
+                    bestPosition = position;
+                }
+                btnText.innerText = `Ajustando GPS (precisão ±${Math.round(coords.accuracy)} m)...`;
+
+                if (coords.accuracy <= CUSTOMER_GPS_TARGET_ACCURACY_METERS) {
+                    finishWithPosition(position);
+                }
+            };
+
+            timerId = window.setTimeout(() => {
+                if (bestPosition
+                    && bestPosition.coords.accuracy <= CUSTOMER_GPS_MAX_ACCEPTABLE_ACCURACY_METERS) {
+                    finishWithPosition(bestPosition);
+                } else {
+                    finishWithoutPrecisePosition();
+                }
+            }, CUSTOMER_GPS_TIMEOUT_MS);
+
+            try {
+                watchId = navigator.geolocation.watchPosition(
+                    onPosition,
+                    onPositionError,
+                    {
+                        enableHighAccuracy: true,
+                        timeout: CUSTOMER_GPS_TIMEOUT_MS,
+                        maximumAge: 0
+                    }
+                );
+                if (finished && watchId !== null) {
+                    navigator.geolocation.clearWatch(watchId);
+                    watchId = null;
+                }
+            } catch (error) {
+                finishWithoutPrecisePosition(error);
+            }
+        }
+
+        function applyCustomerLocation(lat, lng, autoFillAddress = false, accuracyMeters = null) {
+            currentCustomerLocation = { lat, lng };
+            const badge = document.getElementById('location-status-badge');
+            const coordsLabel = document.getElementById('location-coords-label');
+            const mapWrapper = document.getElementById('checkout-map-wrapper');
+
+            coordsLabel.innerText = Number.isFinite(accuracyMeters)
+                ? `✅ GPS ±${Math.round(accuracyMeters)} m (${lat.toFixed(5)}, ${lng.toFixed(5)})`
+                : `✅ Pino selecionado (${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+            document.getElementById('checkout-map-help').innerText = Number.isFinite(accuracyMeters)
+                ? 'GPS definido; arraste o pino se precisar corrigir o endereço.'
+                : 'Pino definido; arraste-o para ajustar o endereço.';
+            badge.classList.remove('hidden');
+            mapWrapper.classList.remove('hidden');
+
+            initOrUpdateCheckoutMap(lat, lng);
+
+            if (autoFillAddress) {
+                fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data && data.address) {
+                            const road = data.address.road || '';
+                            const suburb = data.address.suburb || data.address.neighbourhood || '';
+                            const houseNumber = data.address.house_number ? `, ${data.address.house_number}` : '';
+                            const formatted = [road + houseNumber, suburb].filter(Boolean).join(' - ');
+                            if (formatted) {
+                                document.getElementById('cust-address').value = formatted;
+                            }
+                        }
+                    })
+                    .catch(() => {});
+            }
+
+            showToast('📍 Localização atual definida no mapa!');
+        }
+
+        function initOrUpdateCheckoutMap(lat, lng) {
+            if (typeof L === 'undefined') return;
+            setTimeout(() => {
+                if (!checkoutLeafletMap) {
+                    checkoutLeafletMap = L.map('checkout-leaflet-map').setView([lat, lng], 16);
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '&copy; OpenStreetMap'
+                    }).addTo(checkoutLeafletMap);
+
+                    checkoutMarker = L.marker([lat, lng], { draggable: true }).addTo(checkoutLeafletMap);
+                    checkoutMarker.on('dragend', function (e) {
+                        const pos = e.target.getLatLng();
+                        currentCustomerLocation = { lat: pos.lat, lng: pos.lng };
+                        document.getElementById('location-coords-label').innerText = `✅ Pino ajustado (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)})`;
+                        document.getElementById('location-status-badge').classList.remove('hidden');
+                    });
+                    checkoutLeafletMap.on('click', function (e) {
+                        checkoutMarker.setLatLng(e.latlng);
+                        currentCustomerLocation = { lat: e.latlng.lat, lng: e.latlng.lng };
+                        document.getElementById('location-coords-label').innerText = `✅ Pino marcado (${e.latlng.lat.toFixed(5)}, ${e.latlng.lng.toFixed(5)})`;
+                        document.getElementById('location-status-badge').classList.remove('hidden');
+                    });
+                } else {
+                    checkoutLeafletMap.invalidateSize();
+                    checkoutLeafletMap.setView([lat, lng], 16);
+                    if (checkoutMarker) checkoutMarker.setLatLng([lat, lng]);
+                }
+            }, 150);
+        }
+
+        function clearCurrentLocation() {
+            currentCustomerLocation = null;
+            document.getElementById('location-status-badge').classList.add('hidden');
+            document.getElementById('checkout-map-wrapper').classList.add('hidden');
+            document.getElementById('btn-location-text').innerText = 'Usar Minha Localização Atual (GPS)';
+        }
+
+        // =====================================================================
+        // FLUXO DE PAGAMENTO ANTES DA ABA DE PEDIDO E ACOMPANHAMENTO
+        // =====================================================================
+        function submitOrder() {
+            if (cart.length === 0) {
+                showToast('⚠️ Adicione itens ao seu pedido primeiro!');
+                return;
+            }
+
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const comp = document.getElementById('cust-comp').value.trim();
+            const payment = document.getElementById('cust-payment').value;
+            const change = document.getElementById('cust-change').value.trim();
+
+            if (!name || !phone) {
+                showToast('⚠️ Preencha seu Nome e WhatsApp para continuar.');
+                return;
+            }
+
+            if (deliveryMode === 'delivery' && !currentCustomerLocation) {
+                showToast('⚠️ Use o GPS ou marque o local de entrega no mapa para gerar a rota correta.');
+                return;
+            }
+
+            const subtotal = cart.reduce((acc, i) => acc + (i.unitPrice * i.qty), 0);
+            const paymentMethod = payment.startsWith('Pix')
+                ? 'Pix'
+                : (payment.startsWith('Cartão') ? 'Cartão' : 'Dinheiro');
+            const itemsText = cart.map(i => {
+                const extras = i.isCompleto ? 'Açaí Completo' : i.toppings.join(', ');
+                const prem = i.premium.length ? ` + ${i.premium.join(', ')}` : '';
+                return `${i.qty}x ${i.name}${extras || prem ? ` (${[extras, prem].filter(Boolean).join('')})` : ''}`;
+            }).join(' | ');
+
+            pendingOrderDraft = {
+                customer: name,
+                phone: phone.replace(/\D/g, ''),
+                rawPhone: phone,
+                mode: deliveryMode,
+                address: deliveryMode === 'delivery'
+                    ? `${address || 'Localização GPS'}${comp ? ` (${comp})` : ''}`
+                    : 'Retirar no Balcão',
+                coords: deliveryMode === 'delivery' ? currentCustomerLocation : null,
+                itemsText,
+                total: subtotal,
+                paymentMethod,
+                payment: payment === 'Dinheiro' && change ? `Dinheiro (Troco p/ ${change})` : payment
+            };
+            pendingOrderRequestId = null;
+
+            document.getElementById('gate-total-amount').innerText = formatBRL(subtotal);
+            document.getElementById('gate-payment-method').innerText = pendingOrderDraft.payment;
+            document.getElementById('gate-confirm-btn-label').innerText = paymentMethod === 'Pix'
+                ? '✅ Confirmar Pedido • Pix aguardando conferência'
+                : '✅ Confirmar Pedido • Pagar na entrega/retirada';
+            document.getElementById('gate-confirm-note').innerText = paymentMethod === 'Pix'
+                ? 'O pedido será salvo no Firebase; a loja precisa conferir o Pix antes de iniciar o preparo.'
+                : 'O pedido será salvo no Firebase; o pagamento será feito na entrega ou retirada.';
+
+            if (payment.startsWith('Pix')) {
+                document.getElementById('gate-pix-box').classList.remove('hidden');
+                document.getElementById('gate-ondelivery-box').classList.add('hidden');
+            } else {
+                document.getElementById('gate-pix-box').classList.add('hidden');
+                document.getElementById('gate-ondelivery-box').classList.remove('hidden');
+                document.getElementById('gate-ondelivery-desc').innerText =
+                    `Forma escolhida: ${pendingOrderDraft.payment}. Clique abaixo para confirmar e enviar à fila.`;
+            }
+
+            toggleCart();
+            document.getElementById('payment-gate-modal').classList.remove('hidden');
+        }
+
+        function closePaymentGateModal() {
+            document.getElementById('payment-gate-modal').classList.add('hidden');
+        }
+
+        function copyPixKey() {
+            const temp = document.createElement('textarea');
+            temp.value = '66997257296';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('💠 Chave Pix (66997257296) copiada!');
+        }
+
+        async function placeOrder() {
+            if (!pendingOrderDraft) return;
+            const button = document.getElementById('place-order-button');
+            if (button.disabled) return;
+            if (!window.firebaseOrderStore) {
+                showToast('⚠️ O Firebase não está pronto. Tente novamente em instantes.');
+                return;
+            }
+
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            const requestId = pendingOrderRequestId || window.firebaseOrderStore.createOrderId();
+            pendingOrderRequestId = requestId;
+            const paymentStatus = pendingOrderDraft.paymentMethod === 'Pix'
+                ? 'aguardando_conferencia'
+                : 'pagar_na_entrega';
+            const newOrder = {
+                ...pendingOrderDraft,
+                paymentStatus,
+                payment: pendingOrderDraft.paymentMethod === 'Pix'
+                    ? 'Pix (Aguardando conferência da loja)'
+                    : `${pendingOrderDraft.payment} (Pagar na entrega/retirada)`,
+                status: 'novo',
+                time: timeStr
+            };
+
+            button.disabled = true;
+            try {
+                const savedOrder = await window.firebaseOrderStore.createOrder(newOrder, requestId);
+                storeOrders = [savedOrder, ...storeOrders.filter(order => order.id !== savedOrder.id)];
+                activeClientOrderId = savedOrder.id;
+                pendingOrderDraft = null;
+                pendingOrderRequestId = null;
+                cart = [];
+                updateCartUI();
+                closePaymentGateModal();
+
+                const trackBtn = document.getElementById('header-track-btn');
+                trackBtn.classList.remove('hidden');
+                trackBtn.classList.add('flex');
+                document.getElementById('header-track-label').innerText = `Pedido #${formatOrderNumber(savedOrder.id)}`;
+
+                openOrderTrackingModal();
+                showToast(`🎉 Pedido #${formatOrderNumber(savedOrder.id)} salvo e aguardando a loja!`);
+            } catch (error) {
+                window.handleFirebaseError(error, 'criação do pedido');
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        function openOrderTrackingModal() {
+            const order = storeOrders.find(o => o.id === activeClientOrderId);
+            if (!order) return;
+
+            document.getElementById('track-order-title').innerText = `Pedido #${formatOrderNumber(order.id)}`;
+            document.getElementById('track-customer-name').innerText = order.customer;
+            document.getElementById('track-total-price').innerText = formatBRL(order.total);
+            document.getElementById('step-1-title').innerText = order.paymentStatus === 'confirmado'
+                ? '1. Pagamento Conferido • Pedido na Fila'
+                : (order.paymentStatus === 'aguardando_conferencia'
+                    ? '1. Pedido Recebido • Pix aguardando conferência'
+                    : '1. Pedido Recebido • Pagamento na entrega/retirada');
+            document.getElementById('step-1-desc').innerText = order.paymentStatus === 'confirmado'
+                ? 'A loja conferiu o pagamento e liberou o pedido para produção.'
+                : (order.paymentStatus === 'aguardando_conferencia'
+                    ? 'A equipe precisa confirmar o recebimento do Pix antes de iniciar o preparo.'
+                    : 'O pagamento será realizado na entrega ou retirada.');
+            document.getElementById('track-delivery-info').innerText =
+                order.mode === 'delivery' ? `🛵 Entrega Grátis: ${order.address}` : '🏪 Retirar no Balcão (Estação do Açaí)';
+            document.getElementById('track-items-list').innerText = order.itemsText;
+            document.getElementById('track-payment-badge').innerText = `💳 ${order.payment}`;
+            document.getElementById('track-phone-label').innerText = `WhatsApp cadastrado: ${order.rawPhone || order.phone}`;
+
+            const step2 = document.getElementById('step-2');
+            const step2Icon = document.getElementById('step-2-icon');
+            const step3 = document.getElementById('step-3');
+            const step3Icon = document.getElementById('step-3-icon');
+            const step3Title = document.getElementById('step-3-title');
+            const step3Desc = document.getElementById('step-3-desc');
+            const waLink = document.getElementById('track-whatsapp-link');
+
+            step3Title.innerText = order.mode === 'delivery' ? '3. Saiu para Entrega!' : '3. Pronto no Balcão!';
+
+            if (order.status === 'preparo' || order.status === 'pronto') {
+                step2.classList.remove('opacity-60', 'border-slate-200', 'bg-slate-50');
+                step2.classList.add('border-leaf-500', 'bg-leaf-100/50');
+                step2Icon.classList.remove('bg-slate-300');
+                step2Icon.classList.add('bg-leaf-500');
+                step2Icon.innerText = '✓';
+            } else {
+                step2.classList.add('opacity-60', 'border-slate-200', 'bg-slate-50');
+                step2.classList.remove('border-leaf-500', 'bg-leaf-100/50');
+                step2Icon.classList.add('bg-slate-300');
+                step2Icon.classList.remove('bg-leaf-500');
+                step2Icon.innerText = '2';
+            }
+
+            if (order.status === 'pronto') {
+                step3.classList.remove('opacity-60', 'border-slate-200', 'bg-slate-50');
+                step3.classList.add('border-leaf-500', 'bg-leaf-100/50');
+                step3Icon.classList.remove('bg-slate-300');
+                step3Icon.classList.add('bg-leaf-500');
+                step3Icon.innerText = '✓';
+                step3Desc.innerText = 'Seu pedido foi liberado. Use o botão abaixo para abrir e enviar o aviso pelo WhatsApp.';
+                waLink.href = buildClientWhatsAppUrl(order);
+                waLink.classList.remove('hidden');
+            } else {
+                step3.classList.add('opacity-60', 'border-slate-200', 'bg-slate-50');
+                step3.classList.remove('border-leaf-500', 'bg-leaf-100/50');
+                step3Icon.classList.add('bg-slate-300');
+                step3Icon.classList.remove('bg-leaf-500');
+                step3Icon.innerText = '3';
+                step3Desc.innerText = 'Quando o pedido sair, será possível abrir uma mensagem no WhatsApp para envio manual.';
+                waLink.classList.add('hidden');
+            }
+
+            document.getElementById('order-tracking-modal').classList.remove('hidden');
+        }
+
+        function closeOrderTrackingModal() {
+            document.getElementById('order-tracking-modal').classList.add('hidden');
+        }
+
+        function buildClientWhatsAppUrl(order) {
+            const cleanPhone = (order.phone || '').replace(/\D/g, '');
+            const fullPhone = cleanPhone.startsWith('55') ? cleanPhone : `55${cleanPhone}`;
+            const statusMsg = order.mode === 'delivery'
+                ? `🛵 *SAIU PARA ENTREGA!* Nosso entregador já está a caminho do endereço: _${order.address}_.`
+                : `🏪 *PRONTO PARA RETIRADA!* Seu açaí já está te esperando no balcão da Estação do Açaí.`;
+
+            const text = `Olá, *${order.customer}*! Aqui é da *Estação do Açaí* 🍇⚡\n\n` +
+                `Atualização do seu *Pedido #${formatOrderNumber(order.id)}*:\n` +
+                `${statusMsg}\n\n` +
+                `*Resumo:* ${order.itemsText}\n` +
+                `*Total:* ${formatBRL(order.total)} (${order.payment})\n\n` +
+                `_Sabor que vicia, energia que fica!_`;
+
+            return `https://wa.me/${fullPhone}?text=${encodeURIComponent(text)}`;
+        }
+
+        // =====================================================================
+        // PAINEL DE PRODUÇÃO & CAIXA + ROTA DO MOTOBOY NA INTERFACE
+        // =====================================================================
+        function renderMerchantBoard() {
+            if (!window.firebaseOrderStore || !window.firebaseOrderStore.isMerchant()) return;
+
+            const cols = { novo: [], preparo: [], pronto: [] };
+            let confirmedPayments = 0;
+
+            storeOrders.forEach(order => {
+                if (order.paymentStatus === 'confirmado') confirmedPayments += order.total;
+                if (cols[order.status]) cols[order.status].push(order);
+            });
+
+            document.getElementById('merchant-revenue').innerText = formatBRL(confirmedPayments);
+            document.getElementById('count-novo').innerText = cols.novo.length;
+            document.getElementById('count-preparo').innerText = cols.preparo.length;
+            document.getElementById('count-pronto').innerText = cols.pronto.length;
+
+            ['novo', 'preparo', 'pronto'].forEach(status => {
+                const el = document.getElementById(`col-${status}`);
+                if (!el) return;
+
+                if (cols[status].length === 0) {
+                    el.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Nenhum pedido nesta etapa</p>`;
+                    return;
+                }
+
+                el.innerHTML = cols[status].map(order => {
+                    let actionBtn = '';
+                    if (status === 'novo') {
+                        const actionLabel = order.paymentMethod === 'Pix' && order.paymentStatus !== 'confirmado'
+                            ? '▶ Conferir Pix & Iniciar Montagem'
+                            : '▶ Iniciar Montagem';
+                        actionBtn = `<button onclick="advanceOrderStatus('${order.id}', 'preparo')" class="w-full py-2 rounded-xl bg-acai-600 hover:bg-acai-800 text-energy-400 font-bold text-xs transition-all">${actionLabel}</button>`;
+                    } else if (status === 'preparo') {
+                        actionBtn = `<button onclick="advanceOrderStatus('${order.id}', 'pronto')" class="w-full py-2 rounded-xl bg-leaf-500 hover:bg-leaf-600 text-white font-extrabold text-xs transition-all">🛵 Liberar Pedido</button>`;
+                    } else {
+                        actionBtn = `<a href="${buildClientWhatsAppUrl(order)}" target="_blank" rel="noopener noreferrer" class="block text-center w-full py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-leaf-600 font-bold text-xs transition-all">📲 Preparar aviso no WhatsApp</a>`;
+                    }
+
+                    const routeBtn = order.mode === 'delivery'
+                        ? `<button type="button" onclick="openMotoboyRouteModal('${order.id}')" class="w-full py-2 rounded-xl bg-energy-100 hover:bg-energy-400 text-acai-900 font-extrabold text-xs border border-energy-400 transition-all">🗺️ Abrir Rota de Entrega Aqui</button>`
+                        : '';
+
+                    const paymentAction = order.paymentStatus !== 'confirmado'
+                        ? `<button type="button" onclick="confirmOrderPayment('${order.id}')" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-leaf-600 font-bold text-xs border border-emerald-200">✅ Confirmar pagamento recebido</button>`
+                        : '';
+
+                    return `
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="font-display font-bold text-base text-acai-900">Pedido #${formatOrderNumber(order.id)}</span>
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-acai-50 text-acai-600">${escapeHtml(order.time)}</span>
+                            </div>
+                            <div class="text-xs space-y-1">
+                                <p class="font-bold text-slate-800">${escapeHtml(order.customer)} <span class="font-normal text-slate-500">(${escapeHtml(order.phone)})</span></p>
+                                <p class="text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100">${escapeHtml(order.itemsText)}</p>
+                                <p class="font-semibold text-acai-700">${order.mode === 'delivery' ? `🛵 ${escapeHtml(order.address)}` : '🏪 Retirar no Balcão'}</p>
+                            </div>
+                            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
+                                <span class="font-bold text-leaf-600">${escapeHtml(order.payment)}</span>
+                                <span class="font-display font-bold text-sm text-acai-900">${formatBRL(order.total)}</span>
+                            </div>
+                            <div class="space-y-1.5 pt-1">
+                                ${routeBtn}
+                                ${actionBtn}
+                                ${paymentAction}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            });
+        }
+
+        async function advanceOrderStatus(orderId, nextStatus) {
+            const order = storeOrders.find(o => o.id === String(orderId));
+            if (!order) return;
+
+            const updates = { status: nextStatus };
+            if (nextStatus === 'preparo' && order.paymentMethod === 'Pix' && order.paymentStatus !== 'confirmado') {
+                const paymentReceived = window.confirm('Confirme no aplicativo ou extrato bancário que o Pix deste pedido foi recebido antes de iniciar a montagem.');
+                if (!paymentReceived) return;
+                updates.paymentStatus = 'confirmado';
+                updates.payment = 'Pix (Conferido pela loja)';
+            }
+
+            try {
+                await window.firebaseOrderStore.updateOrder(order.id, updates);
+                showToast(nextStatus === 'pronto'
+                    ? `🛵 Pedido #${formatOrderNumber(order.id)} liberado. Prepare o aviso pelo WhatsApp se necessário.`
+                    : `🍨 Pedido #${formatOrderNumber(order.id)} em montagem!`);
+            } catch (error) {
+                window.handleFirebaseError(error, 'atualização do pedido');
+            }
+        }
+
+        async function confirmOrderPayment(orderId) {
+            const order = storeOrders.find(item => item.id === String(orderId));
+            if (!order || order.paymentStatus === 'confirmado') return;
+
+            const paymentReceived = window.confirm(`Confirma que recebeu o pagamento do pedido #${formatOrderNumber(order.id)}?`);
+            if (!paymentReceived) return;
+
+            try {
+                await window.firebaseOrderStore.updateOrder(order.id, {
+                    paymentStatus: 'confirmado',
+                    payment: `${order.paymentMethod} (Conferido pela loja)`
+                });
+                showToast(`✅ Pagamento do pedido #${formatOrderNumber(order.id)} conferido.`);
+            } catch (error) {
+                window.handleFirebaseError(error, 'confirmação do pagamento');
+            }
+        }
+
+        function ensureMotoboyMap() {
+            if (typeof L === 'undefined') return false;
+            if (!motoboyLeafletMap) {
+                motoboyLeafletMap = L.map('motoboy-leaflet-map').setView([STORE_COORDS.lat, STORE_COORDS.lng], 15);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap'
+                }).addTo(motoboyLeafletMap);
+            } else {
+                motoboyLeafletMap.invalidateSize();
+            }
+            return true;
+        }
+
+        async function requestDrivingRoute(origin, destination) {
+            const url = `https://router.project-osrm.org/route/v1/driving/${origin.lng},${origin.lat};${destination.lng},${destination.lat}?overview=full&geometries=geojson&steps=true`;
+            const response = await fetch(url);
+            if (!response.ok) {
+                throw new Error(`O serviço de rotas respondeu com status ${response.status}.`);
+            }
+
+            const data = await response.json();
+            if (!data.routes || data.routes.length === 0) {
+                throw new Error('O serviço não encontrou uma rota entre esses pontos.');
+            }
+            return data.routes[0];
+        }
+
+        function formatRouteDistance(meters) {
+            return meters < 1000
+                ? `${Math.round(meters)} m`
+                : `${(meters / 1000).toFixed(1)} km`;
+        }
+
+        function getNextRouteInstruction(route) {
+            const steps = route.legs && route.legs[0] && route.legs[0].steps
+                ? route.legs[0].steps
+                : [];
+            if (steps.length === 0) {
+                return { text: 'Siga pela rota indicada no mapa.', distance: 0, location: null };
+            }
+
+            const departureIndex = steps.findIndex(step => step.maneuver && step.maneuver.type === 'depart');
+            const stepIndex = departureIndex >= 0 && steps[departureIndex + 1]
+                ? departureIndex
+                : Math.max(0, steps.findIndex(step => step.maneuver && step.maneuver.type !== 'arrive'));
+            const step = steps[stepIndex];
+            const nextStep = steps[stepIndex + 1] || step;
+            const maneuver = step.maneuver || {};
+            const nextManeuver = nextStep.maneuver || {};
+            const name = step.name && step.name.trim();
+            const modifier = {
+                left: 'à esquerda',
+                right: 'à direita',
+                straight: 'em frente',
+                'slight left': 'levemente à esquerda',
+                'slight right': 'levemente à direita',
+                'sharp left': 'acentuadamente à esquerda',
+                'sharp right': 'acentuadamente à direita',
+                uturn: 'faça retorno'
+            }[maneuver.modifier] || '';
+
+            let instruction;
+            if (maneuver.type === 'arrive') {
+                instruction = 'Você chegou ao destino.';
+            } else if (maneuver.type === 'depart') {
+                instruction = name ? `Siga pela ${name}` : 'Siga em frente';
+            } else if (maneuver.type === 'roundabout' || maneuver.type === 'rotary') {
+                instruction = maneuver.exit
+                    ? `Na rotatória, pegue a saída ${maneuver.exit}`
+                    : 'Siga pela rotatória';
+            } else {
+                const action = {
+                    turn: 'Vire',
+                    'end of road': 'No fim da via, vire',
+                    merge: 'Incorpore-se',
+                    fork: 'Mantenha-se',
+                    'on ramp': 'Acesse a via',
+                    'off ramp': 'Saia da via',
+                    continue: 'Continue',
+                    'new name': 'Continue'
+                }[maneuver.type] || 'Continue';
+                instruction = `${action}${modifier ? ` ${modifier}` : ''}`;
+            }
+
+            if (name && maneuver.type !== 'depart' && maneuver.type !== 'arrive') {
+                instruction += ` em ${name}`;
+            }
+
+            const location = nextManeuver.location && nextManeuver.location.length === 2
+                ? { lat: nextManeuver.location[1], lng: nextManeuver.location[0] }
+                : null;
+            return { text: instruction, distance: step.distance || 0, location };
+        }
+
+        function updateNavigationGuidance(instruction, distance) {
+            document.getElementById('navigation-instruction').innerText = instruction;
+            document.getElementById('navigation-step-distance').innerText = distance
+                ? `Próxima manobra em ${formatRouteDistance(distance)}`
+                : '';
+        }
+
+        function updateDriverPosition(position) {
+            const coords = {
+                lat: position.coords.latitude,
+                lng: position.coords.longitude
+            };
+            if (typeof L === 'undefined' || !motoboyLeafletMap) {
+                showToast('⚠️ O mapa não carregou. Verifique sua conexão e tente novamente.');
+                stopMotoboyNavigation();
+                return;
+            }
+
+            if (!driverLocationMarker) {
+                driverLocationMarker = L.circleMarker([coords.lat, coords.lng], {
+                    radius: 9,
+                    color: '#ffffff',
+                    weight: 3,
+                    fillColor: '#16a34a',
+                    fillOpacity: 1
+                }).bindPopup('Localização atual do entregador').addTo(motoboyLeafletMap);
+            } else {
+                driverLocationMarker.setLatLng([coords.lat, coords.lng]);
+            }
+
+            const center = motoboyLeafletMap.getCenter();
+            if (motoboyLeafletMap.distance(center, [coords.lat, coords.lng]) > 25) {
+                motoboyLeafletMap.panTo([coords.lat, coords.lng], { animate: true, duration: 0.4 });
+            }
+
+            if (nextManeuverCoords) {
+                const remaining = motoboyLeafletMap.distance(
+                    [coords.lat, coords.lng],
+                    [nextManeuverCoords.lat, nextManeuverCoords.lng]
+                );
+                document.getElementById('navigation-step-distance').innerText =
+                    `Próxima manobra em ${formatRouteDistance(remaining)}`;
+            }
+
+            const now = Date.now();
+            const moved = lastNavigationRouteOrigin
+                ? motoboyLeafletMap.distance(
+                    [coords.lat, coords.lng],
+                    [lastNavigationRouteOrigin.lat, lastNavigationRouteOrigin.lng]
+                )
+                : Infinity;
+            if (!navigationRouteRequestPending
+                && moved >= 100
+                && now - lastNavigationRouteRequestAt >= 5000) {
+                refreshNavigationRoute(coords);
+            }
+        }
+
+        async function refreshNavigationRoute(origin) {
+            if (!isMotoboyNavigationActive || !activeRouteDestination || !motoboyLeafletMap) return;
+
+            const requestId = ++navigationRouteRequestId;
+            navigationRouteRequestPending = true;
+            lastNavigationRouteOrigin = origin;
+            lastNavigationRouteRequestAt = Date.now();
+
+            try {
+                const route = await requestDrivingRoute(origin, activeRouteDestination);
+                if (requestId !== navigationRouteRequestId || !isMotoboyNavigationActive) return;
+
+                if (navigationRouteLayer) motoboyLeafletMap.removeLayer(navigationRouteLayer);
+                const latLngs = route.geometry.coordinates.map(point => [point[1], point[0]]);
+                navigationRouteLayer = L.polyline(latLngs, {
+                    color: '#16a34a',
+                    weight: 7,
+                    opacity: 0.95
+                }).addTo(motoboyLeafletMap);
+                navigationRouteLayer.bringToFront();
+
+                const guidance = getNextRouteInstruction(route);
+                nextManeuverCoords = guidance.location;
+                updateNavigationGuidance(guidance.text, guidance.distance);
+                const minutes = Math.max(1, Math.round(route.duration / 60));
+                document.getElementById('route-distance-badge').innerText =
+                    `🛵 ${formatRouteDistance(route.distance)} • ~${minutes} min`;
+            } catch (error) {
+                if (requestId !== navigationRouteRequestId || !isMotoboyNavigationActive) return;
+                console.error('Não foi possível recalcular a rota do entregador:', error);
+                updateNavigationGuidance('Não foi possível atualizar a rota. Verifique a conexão.', 0);
+                document.getElementById('route-distance-badge').innerText = 'Rota indisponível';
+            } finally {
+                if (requestId === navigationRouteRequestId) {
+                    navigationRouteRequestPending = false;
+                }
+            }
+        }
+
+        function handleDriverLocationError(error) {
+            const message = error && error.code === 1
+                ? 'Permita o acesso à localização para iniciar a navegação.'
+                : error && error.code === 2
+                    ? 'A localização do aparelho está indisponível. Verifique o GPS.'
+                    : 'O GPS demorou para responder. Verifique o sinal e tente novamente.';
+            stopMotoboyNavigation();
+            showToast(`⚠️ ${message}`);
+        }
+
+        function startMotoboyNavigation() {
+            if (!activeRouteDestination) {
+                showToast('⚠️ Este pedido não tem uma localização de entrega válida.');
+                return;
+            }
+            if (!window.isSecureContext) {
+                showToast('⚠️ A navegação GPS exige abrir o sistema por uma conexão HTTPS.');
+                return;
+            }
+            if (!navigator.geolocation) {
+                showToast('⚠️ Este aparelho não disponibiliza localização GPS neste navegador.');
+                return;
+            }
+            if (!ensureMotoboyMap()) {
+                showToast('⚠️ O mapa não carregou. Verifique sua conexão e tente novamente.');
+                return;
+            }
+
+            stopMotoboyNavigation();
+            isMotoboyNavigationActive = true;
+            document.getElementById('navigation-guidance').classList.remove('hidden');
+            updateNavigationGuidance('Buscando a localização do entregador...', 0);
+            document.getElementById('start-route-btn').classList.add('hidden');
+            document.getElementById('stop-route-btn').classList.remove('hidden');
+
+            try {
+                driverLocationWatchId = navigator.geolocation.watchPosition(
+                    updateDriverPosition,
+                    handleDriverLocationError,
+                    { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 }
+                );
+            } catch (error) {
+                console.error('Não foi possível iniciar o GPS do entregador:', error);
+                stopMotoboyNavigation();
+                showToast('⚠️ Não foi possível iniciar o GPS. Verifique as permissões do aparelho.');
+            }
+        }
+
+        function stopMotoboyNavigation() {
+            if (driverLocationWatchId !== null && navigator.geolocation) {
+                navigator.geolocation.clearWatch(driverLocationWatchId);
+            }
+            driverLocationWatchId = null;
+            isMotoboyNavigationActive = false;
+            lastNavigationRouteOrigin = null;
+            nextManeuverCoords = null;
+            navigationRouteRequestId++;
+            navigationRouteRequestPending = false;
+
+            if (motoboyLeafletMap && driverLocationMarker) {
+                motoboyLeafletMap.removeLayer(driverLocationMarker);
+            }
+            if (motoboyLeafletMap && navigationRouteLayer) {
+                motoboyLeafletMap.removeLayer(navigationRouteLayer);
+            }
+            driverLocationMarker = null;
+            navigationRouteLayer = null;
+
+            const guidance = document.getElementById('navigation-guidance');
+            const startButton = document.getElementById('start-route-btn');
+            const stopButton = document.getElementById('stop-route-btn');
+            if (guidance) guidance.classList.add('hidden');
+            if (startButton) {
+                startButton.classList.remove('hidden');
+                startButton.disabled = !activeRouteDestination;
+            }
+            if (stopButton) stopButton.classList.add('hidden');
+        }
+
+        function openMotoboyRouteModal(orderId) {
+            const order = storeOrders.find(item => item.id === String(orderId));
+            if (!order) return;
+
+            stopMotoboyNavigation();
+            activeRouteOrderId = String(order.id);
+            const rawCoords = order.coords;
+            activeRouteDestination = rawCoords
+                && typeof rawCoords.lat === 'number'
+                && Number.isFinite(rawCoords.lat)
+                && typeof rawCoords.lng === 'number'
+                && Number.isFinite(rawCoords.lng)
+                ? { lat: rawCoords.lat, lng: rawCoords.lng }
+                : null;
+
+            document.getElementById('route-modal-title').innerText =
+                `Rota Pedido #${formatOrderNumber(order.id)} • ${order.customer}`;
+            document.getElementById('route-modal-dest').innerText = order.address;
+            document.getElementById('route-modal-store-address').innerText = STORE_ADDRESS;
+            document.getElementById('navigation-destination').innerText =
+                `Destino fixo do cliente: ${order.address}`;
+            document.getElementById('route-coords-info').innerText = activeRouteDestination
+                ? `Destino: ${activeRouteDestination.lat.toFixed(5)}, ${activeRouteDestination.lng.toFixed(5)} • Alto Garças - MT`
+                : 'Este pedido não contém coordenadas válidas de entrega.';
+            document.getElementById('route-distance-badge').innerText = activeRouteDestination
+                ? 'Calculando rota...'
+                : 'Destino indisponível';
+            document.getElementById('start-route-btn').disabled = !activeRouteDestination;
+            document.getElementById('motoboy-route-modal').classList.remove('hidden');
+
+            setTimeout(() => {
+                if (!ensureMotoboyMap()) return;
+                if (motoboyRouteLayer) motoboyLeafletMap.removeLayer(motoboyRouteLayer);
+
+                const group = L.featureGroup();
+                L.marker([STORE_COORDS.lat, STORE_COORDS.lng])
+                    .bindPopup(`<b>Estação do Açaí</b><br>${escapeHtml(STORE_ADDRESS)}`)
+                    .addTo(group);
+                if (activeRouteDestination) {
+                    L.circleMarker([activeRouteDestination.lat, activeRouteDestination.lng], {
+                        radius: 10,
+                        color: '#ffffff',
+                        weight: 3,
+                        fillColor: '#e11d48',
+                        fillOpacity: 1
+                    })
+                        .bindPopup(`<b>Cliente: ${escapeHtml(order.customer)}</b><br>${escapeHtml(order.address)}`)
+                        .addTo(group);
+                }
+
+                group.addTo(motoboyLeafletMap);
+                motoboyRouteLayer = group;
+                activeRouteBounds = group.getBounds().pad(0.25);
+                motoboyLeafletMap.fitBounds(activeRouteBounds);
+                if (!activeRouteDestination) return;
+
+                requestDrivingRoute(STORE_COORDS, activeRouteDestination)
+                    .then(route => {
+                        if (activeRouteOrderId !== String(order.id) || motoboyRouteLayer !== group) return;
+                        const latLngs = route.geometry.coordinates.map(point => [point[1], point[0]]);
+                        L.polyline(latLngs, { color: '#3D325E', weight: 6, opacity: 0.9 }).addTo(group);
+                        activeRouteBounds = group.getBounds().pad(0.25);
+                        motoboyLeafletMap.fitBounds(activeRouteBounds);
+                        const minutes = Math.max(1, Math.round(route.duration / 60));
+                        document.getElementById('route-distance-badge').innerText =
+                            `🛵 ${formatRouteDistance(route.distance)} • ~${minutes} min`;
+                    })
+                    .catch(error => {
+                        if (activeRouteOrderId !== String(order.id) || motoboyRouteLayer !== group) return;
+                        console.error('Não foi possível calcular a rota de entrega:', error);
+                        document.getElementById('route-distance-badge').innerText = 'Rota indisponível';
+                        document.getElementById('route-coords-info').innerText =
+                            'Não foi possível calcular a rota. Verifique a conexão e tente novamente.';
+                    });
+            }, 150);
+        }
+
+        function recenterMotoboyRoute() {
+            if (!motoboyLeafletMap) return;
+            if (isMotoboyNavigationActive && driverLocationMarker) {
+                motoboyLeafletMap.setView(driverLocationMarker.getLatLng(), 17);
+            } else if (activeRouteBounds) {
+                motoboyLeafletMap.fitBounds(activeRouteBounds);
+            }
+        }
+
+        function closeMotoboyRouteModal() {
+            activeRouteOrderId = null;
+            activeRouteDestination = null;
+            stopMotoboyNavigation();
+            document.getElementById('motoboy-route-modal').classList.add('hidden');
+        }
+
+        // =====================================================================
+        // INICIALIZAÇÃO
+        // =====================================================================
+        window.onload = function () {
+            try {
+                renderMenu();
+                updateCartUI();
+                renderMerchantBoard();
+            } catch (err) {
+                console.error('Erro ao inicializar Estação do Açaí:', err);
+            }
+        };
+    </script>
+    <script type="module">
+        (async function () {
+            try {
+                const version = '11.6.0';
+                const [appSdk, authSdk, firestoreSdk] = await Promise.all([
+                    import(`https://www.gstatic.com/firebasejs/${version}/firebase-app.js`),
+                    import(`https://www.gstatic.com/firebasejs/${version}/firebase-auth.js`),
+                    import(`https://www.gstatic.com/firebasejs/${version}/firebase-firestore.js`)
+                ]);
+
+                const firebaseConfig = {
+                    apiKey: 'AIzaSyD4zI6eP2Ghy5QStPW7iNPmkZ2c-R8TyHY',
+                    authDomain: 'sorveteria-81b7d.firebaseapp.com',
+                    projectId: 'sorveteria-81b7d',
+                    storageBucket: 'sorveteria-81b7d.firebasestorage.app',
+                    messagingSenderId: '769409522736',
+                    appId: '1:769409522736:web:8c59e46d14a75d3d1221f5',
+                    measurementId: 'G-R7HK5YCYY9'
+                };
+                const merchantEmail = 'ianitalocorp@gmail.com'.toLowerCase();
+                const app = appSdk.initializeApp(firebaseConfig);
+                const auth = authSdk.getAuth(app);
+                const db = firestoreSdk.getFirestore(app);
+
+                try {
+                    const analyticsSdk = await import(`https://www.gstatic.com/firebasejs/${version}/firebase-analytics.js`);
+                    if (await analyticsSdk.isSupported()) {
+                        analyticsSdk.getAnalytics(app);
+                    }
+                } catch (error) {
+                    console.warn('Firebase Analytics não está disponível neste ambiente:', error);
+                }
+
+                let currentUser = null;
+                let authInitializationError = null;
+                let orderUnsubscribe = null;
+                let anonymousSignInPending = false;
+                let resolveAuthReady;
+                const authReady = new Promise(resolve => {
+                    resolveAuthReady = resolve;
+                });
+
+                function isMerchant() {
+                    return Boolean(
+                        currentUser
+                        && !currentUser.isAnonymous
+                        && currentUser.email
+                        && currentUser.email.toLowerCase() === merchantEmail
+                    );
+                }
+
+                window.firebaseOrderStore = {
+                    isMerchant,
+                    async signInMerchant(email, password) {
+                        if (email.toLowerCase() !== merchantEmail) {
+                            throw new Error('Use o e-mail da loja configurado no aplicativo e nas regras do Firestore.');
+                        }
+                        await authSdk.signInWithEmailAndPassword(auth, email, password);
+                    },
+                    async signOutMerchant() {
+                        await authSdk.signOut(auth);
+                    },
+                    createOrderId() {
+                        return firestoreSdk.doc(firestoreSdk.collection(db, 'orders')).id;
+                    },
+                    async createOrder(orderData, orderId) {
+                        const readyUser = await authReady;
+                        if (authInitializationError) throw authInitializationError;
+                        const user = auth.currentUser || readyUser;
+                        if (!user) throw new Error('A sessão segura do cliente não foi iniciada.');
+
+                        const orderRef = firestoreSdk.doc(db, 'orders', orderId);
+                        const data = {
+                            ...orderData,
+                            id: orderRef.id,
+                            customerUid: user.uid,
+                            createdAt: firestoreSdk.serverTimestamp()
+                        };
+                        try {
+                            await firestoreSdk.setDoc(orderRef, data);
+                        } catch (writeError) {
+                            try {
+                                const existingOrder = await firestoreSdk.getDoc(orderRef);
+                                if (existingOrder.exists() && existingOrder.data().customerUid === user.uid) {
+                                    return { ...existingOrder.data(), id: existingOrder.id };
+                                }
+                            } catch (readError) {
+                                console.error('Não foi possível verificar se o pedido já foi gravado:', readError);
+                            }
+                            throw writeError;
+                        }
+                        return { ...data, id: orderRef.id, createdAt: new Date() };
+                    },
+                    async updateOrder(orderId, changes) {
+                        if (!isMerchant()) throw new Error('Somente a conta autorizada da loja pode atualizar pedidos.');
+                        await firestoreSdk.updateDoc(firestoreSdk.doc(db, 'orders', orderId), changes);
+                    }
+                };
+
+                authSdk.onAuthStateChanged(auth, async user => {
+                    if (!user) {
+                        currentUser = null;
+                        if (orderUnsubscribe) {
+                            orderUnsubscribe();
+                            orderUnsubscribe = null;
+                        }
+                        if (anonymousSignInPending) return;
+                        anonymousSignInPending = true;
+                        try {
+                            await authSdk.signInAnonymously(auth);
+                        } catch (error) {
+                            anonymousSignInPending = false;
+                            authInitializationError = error;
+                            resolveAuthReady(null);
+                            window.handleFirebaseError(error, 'autenticação anônima do cliente');
+                        }
+                        return;
+                    }
+
+                    anonymousSignInPending = false;
+                    currentUser = user;
+                    authInitializationError = null;
+                    resolveAuthReady(user);
+
+                    if (orderUnsubscribe) orderUnsubscribe();
+                    const merchant = isMerchant();
+                    window.handleFirebaseAuthChange({
+                        isMerchant: merchant,
+                        isAnonymous: user.isAnonymous,
+                        email: user.email || ''
+                    });
+
+                    const ordersQuery = merchant
+                        ? firestoreSdk.collection(db, 'orders')
+                        : firestoreSdk.query(
+                            firestoreSdk.collection(db, 'orders'),
+                            firestoreSdk.where('customerUid', '==', user.uid)
+                        );
+
+                    orderUnsubscribe = firestoreSdk.onSnapshot(ordersQuery, snapshot => {
+                        const orders = snapshot.docs
+                            .map(orderDoc => ({ ...orderDoc.data(), id: orderDoc.id }))
+                            .sort((a, b) => {
+                                const aTime = a.createdAt && typeof a.createdAt.toMillis === 'function'
+                                    ? a.createdAt.toMillis()
+                                    : 0;
+                                const bTime = b.createdAt && typeof b.createdAt.toMillis === 'function'
+                                    ? b.createdAt.toMillis()
+                                    : 0;
+                                return bTime - aTime;
+                            });
+                        window.handleFirebaseOrders(orders, merchant);
+                    }, error => {
+                        window.handleFirebaseError(error, 'leitura dos pedidos');
+                    });
+                }, error => {
+                    authInitializationError = error;
+                    resolveAuthReady(null);
+                    window.handleFirebaseError(error, 'autenticação');
+                });
+            } catch (error) {
+                window.handleFirebaseUnavailable(error);
+            }
+        })();
+    </script>
+</body>
+</html>
