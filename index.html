@@ -53,15 +53,12 @@
 <body class="bg-acai-50 text-slate-800 antialiased">
 
     <!-- Barra Superior de Demonstração Comercial (Cliente vs. Operação da Loja) -->
-    <div class="bg-acai-900 text-slate-200 text-xs py-2 px-4 border-b border-energy-500/30">
+    <div id="app-brand-bar" class="bg-acai-900 text-slate-200 text-xs py-2 px-4 border-b border-energy-500/30">
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <span class="flex items-center gap-2 font-medium">
                 <span class="w-2 h-2 rounded-full bg-energy-400 animate-pulse"></span>
                 <span><strong>🎄 Estação do Açaí</strong> • Edição Especial de Natal • Alto Garças - MT</span>
             </span>
-            <button onclick="toggleViewMode()" id="mode-switch-btn" class="bg-energy-400 hover:bg-energy-500 text-acai-900 px-3.5 py-1.5 rounded-lg font-bold transition-colors flex items-center gap-1.5 shadow-sm">
-                <span>📋</span> <span id="mode-switch-text">Painel de Produção & Caixa</span>
-            </button>
         </div>
     </div>
 
@@ -285,11 +282,11 @@
 
         <div id="merchant-account-bar" class="hidden mb-4 bg-white px-4 py-3 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
             <span id="merchant-user-label" class="text-sm font-semibold text-acai-900"></span>
-            <button type="button" onclick="signOutMerchant()" class="text-xs font-bold text-rose-600 hover:text-rose-800">Sair</button>
+            <button type="button" onclick="signOutCurrentUser()" class="text-xs font-bold text-rose-600 hover:text-rose-800">Sair</button>
         </div>
 
         <!-- Colunas Kanban de Fluxo -->
-        <div id="merchant-board" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div id="merchant-board" class="hidden grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
             <!-- Coluna 1: Novos (Pagos / Confirmados) -->
             <div class="bg-slate-100/80 p-4 rounded-2xl border border-slate-200">
                 <div class="flex items-center justify-between mb-4">
@@ -312,17 +309,59 @@
                 <div id="col-preparo" class="space-y-3"></div>
             </div>
 
-            <!-- Coluna 3: Saiu para Entrega / Pronto no Balcão -->
+            <!-- Coluna 3: Pronto para Entrega / Retirada -->
             <div class="bg-slate-100/80 p-4 rounded-2xl border border-slate-200">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="font-bold text-acai-900 flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full bg-leaf-500"></span> 3. Saiu p/ Entrega / Pronto
+                        <span class="w-2.5 h-2.5 rounded-full bg-leaf-500"></span> 3. Pronto para Entrega / Retirada
                     </h3>
                     <span id="count-pronto" class="bg-leaf-500 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
                 </div>
                 <div id="col-pronto" class="space-y-3"></div>
             </div>
+
+            <div class="bg-slate-100/80 p-4 rounded-2xl border border-slate-200">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-bold text-acai-900 flex items-center gap-2">
+                        <span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span> 4. Em entrega
+                    </h3>
+                    <span id="count-em_entrega" class="rounded-full bg-amber-500 px-2.5 py-0.5 text-xs font-bold text-white">0</span>
+                </div>
+                <div id="col-em_entrega" class="space-y-3"></div>
+            </div>
         </div>
+    </div>
+
+    <div id="driver-view" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <div class="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
+            <span class="rounded-md bg-acai-100 px-2.5 py-1 text-xs font-extrabold uppercase tracking-wider text-acai-600">Entregas • Estação do Açaí</span>
+            <h2 class="mt-2 font-display text-2xl font-bold text-acai-900">Área do Motoboy</h2>
+            <p class="text-sm text-slate-500">Acompanhe os pedidos ativos de entrega e atualize cada etapa em tempo real.</p>
+            <p id="driver-firebase-status" class="mt-1 text-xs text-amber-700" role="status">Conectando ao Firebase...</p>
+        </div>
+
+        <section id="driver-auth-panel" class="mb-6 max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
+            <h3 class="font-display text-xl font-bold text-acai-900">Acesso do motoboy</h3>
+            <p class="mt-1 text-sm text-slate-600">Use sua conta individual autorizada pela loja.</p>
+            <form class="mt-4 space-y-3" onsubmit="event.preventDefault(); signInDriver();">
+                <input id="driver-email" type="email" autocomplete="username" required placeholder="E-mail" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-acai-600 focus:outline-none">
+                <input id="driver-password" type="password" autocomplete="current-password" required placeholder="Senha" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-acai-600 focus:outline-none">
+                <p id="driver-auth-error" class="hidden text-sm text-rose-600" role="alert"></p>
+                <button id="driver-login-button" type="submit" class="w-full rounded-xl bg-acai-600 py-3 text-sm font-extrabold text-energy-400 hover:bg-acai-800">Entrar nas entregas</button>
+            </form>
+        </section>
+
+        <div id="driver-account-bar" class="mb-4 hidden flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
+            <span id="driver-user-label" class="text-sm font-semibold text-acai-900"></span>
+            <button type="button" onclick="signOutCurrentUser()" class="text-xs font-bold text-rose-600 hover:text-rose-800">Sair</button>
+        </div>
+
+        <section id="driver-board" class="hidden">
+            <div class="mb-4 rounded-xl border border-acai-100 bg-acai-50 px-4 py-3 text-sm text-acai-900">
+                <span id="driver-order-count" class="font-bold">0</span> pedidos ativos de entrega
+            </div>
+            <div id="driver-orders" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+        </section>
     </div>
 
     <!-- ===================================================================== -->
@@ -430,28 +469,16 @@
                     <span id="gate-total-amount" class="font-display text-2xl font-bold text-acai-900">R$ 0,00</span>
                 </div>
 
-                <!-- Bloco Dinâmico: Pix vs Pagamento na Entrega/Balcão -->
-                <div id="gate-pix-box" class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl space-y-2.5">
-                    <p class="text-xs font-bold text-leaf-600">💠 Faça o Pix. A loja precisa conferir o recebimento antes de iniciar a montagem.</p>
-                    <div class="flex items-center justify-between bg-white px-3 py-2.5 rounded-xl border border-emerald-200">
-                        <span class="text-xs font-mono font-bold text-slate-700" id="pix-key-text">66997257296</span>
-                        <button type="button" onclick="copyPixKey()" class="bg-leaf-500 hover:bg-leaf-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-all">
-                            Copiar Chave
-                        </button>
-                    </div>
-                    <p class="text-[11px] text-slate-500">Favorecido: <strong>Estação do Açaí (Alto Garças - MT)</strong></p>
-                </div>
-
-                <div id="gate-ondelivery-box" class="hidden bg-amber-50 border border-amber-200 p-4 rounded-2xl space-y-1.5">
-                    <p class="text-xs font-bold text-amber-800">🤝 Pagamento Presencial Selecionado</p>
-                    <p id="gate-ondelivery-desc" class="text-xs text-amber-700">O pagamento será realizado no ato da entrega/retirada.</p>
+                <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl space-y-2">
+                    <p class="text-xs font-bold text-leaf-600">🔒 Pagamento seguro pelo Mercado Pago</p>
+                    <p class="text-xs text-slate-600">Escolha Pix, cartão ou outra opção disponível na página segura. O pedido só será liberado para a loja após a confirmação do pagamento.</p>
                 </div>
 
                 <div class="pt-2 space-y-2">
                     <button id="place-order-button" onclick="placeOrder()" class="w-full py-3.5 rounded-xl bg-leaf-500 hover:bg-leaf-600 text-white font-extrabold text-sm shadow-md transition-all active:scale-95">
-                        <span id="gate-confirm-btn-label">✅ Confirmar Pedido • Abrir Acompanhamento</span>
+                        <span id="gate-confirm-btn-label">🔒 Pagar com Mercado Pago</span>
                     </button>
-                    <p id="gate-confirm-note" class="text-[11px] text-center text-slate-500">O pedido será salvo no Firebase.</p>
+                    <p id="gate-confirm-note" class="text-[11px] text-center text-slate-500">A loja só receberá o pedido depois da confirmação automática do pagamento.</p>
                 </div>
             </div>
         </div>
@@ -511,6 +538,10 @@
                     <p id="track-items-list" class="text-slate-700 pt-1 border-t border-acai-100"></p>
                     <p id="track-payment-badge" class="font-bold text-acai-600 pt-1"></p>
                 </div>
+
+                <a id="track-pay-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full text-center py-3 rounded-xl bg-leaf-500 hover:bg-leaf-600 text-white font-extrabold text-sm">
+                    Continuar pagamento no Mercado Pago
+                </a>
 
                 <!-- Aviso de Notificação WhatsApp -->
                 <div id="track-whatsapp-box" class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-2xl flex items-center justify-between gap-3">
@@ -667,16 +698,10 @@
                     <input type="text" id="cust-comp" placeholder="Ponto de referência (Opcional)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-acai-600">
                 </div>
 
-                <!-- Forma de Pagamento & Controle de Troco -->
-                <div class="pt-2 space-y-2.5">
-                    <h4 class="font-bold text-sm text-acai-900">Forma de Pagamento</h4>
-                    <select id="cust-payment" onchange="toggleChangeInput()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-acai-600">
-                        <option value="Pix (Chave: 66 99725-7296)">💠 Pix (Chave: 66 99725-7296)</option>
-                        <option value="Cartão (Maquininha na entrega/balcão)">💳 Cartão (Crédito / Débito)</option>
-                        <option value="Dinheiro">💵 Dinheiro</option>
-                    </select>
-                    <div id="change-field" class="hidden">
-                        <input type="text" id="cust-change" placeholder="Precisa de troco para quanto? (Ex: R$ 50,00)" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-300 bg-amber-50/50 text-sm focus:outline-none focus:border-acai-600">
+                <div class="pt-2">
+                    <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-800">
+                        <strong>Pagamento online obrigatório</strong>
+                        <span class="block mt-1">Pix e cartões disponíveis com segurança pelo Mercado Pago. O preparo começa após a confirmação.</span>
                     </div>
                 </div>
             </div>
@@ -821,6 +846,8 @@
             { id: 'amendoim', name: 'Amendoim', price: 2.00 }
         ];
 
+        const requestedInterface = new URLSearchParams(window.location.search).get('interface');
+        const activeInterface = ['production', 'driver'].includes(requestedInterface) ? requestedInterface : 'customer';
         let currentCategory = 'todos';
         let deliveryMode = 'delivery';
         let selectedProduct = null;
@@ -828,7 +855,11 @@
         let cart = [];
         let pendingOrderDraft = null;
         let pendingOrderRequestId = null;
-        let activeClientOrderId = null;
+        const requestedPaymentOrderId = new URLSearchParams(window.location.search).get('order_id');
+        const paymentReturnOrderId = requestedPaymentOrderId && /^store_[0-9a-f]{32}$/i.test(requestedPaymentOrderId)
+            ? requestedPaymentOrderId
+            : null;
+        let activeClientOrderId = paymentReturnOrderId;
         let currentCustomerLocation = null;
 
         let checkoutLeafletMap = null;
@@ -1106,7 +1137,9 @@
         }
 
         function setFirebaseStatus(message, isError) {
-            const status = document.getElementById('firebase-status');
+            const status = document.getElementById(activeInterface === 'driver'
+                ? 'driver-firebase-status'
+                : 'firebase-status');
             if (!status) return;
             status.innerText = message;
             status.classList.toggle('text-rose-600', Boolean(isError));
@@ -1115,28 +1148,60 @@
 
         window.handleFirebaseAuthChange = function (authState) {
             const isMerchant = authState.isMerchant;
+            const isDriver = authState.isDriver;
             document.getElementById('merchant-auth-panel').classList.toggle('hidden', isMerchant);
             document.getElementById('merchant-board').classList.toggle('hidden', !isMerchant);
             document.getElementById('merchant-account-bar').classList.toggle('hidden', !isMerchant);
+            document.getElementById('driver-auth-panel').classList.toggle('hidden', isDriver);
+            document.getElementById('driver-board').classList.toggle('hidden', !isDriver);
+            document.getElementById('driver-account-bar').classList.toggle('hidden', !isDriver);
 
             if (isMerchant) {
                 document.getElementById('merchant-user-label').innerText = `Conectado como ${authState.email}`;
                 setFirebaseStatus('Firebase conectado • pedidos sincronizados em tempo real.', false);
                 renderMerchantBoard();
-            } else if (authState.isAnonymous) {
-                document.getElementById('merchant-auth-error').classList.add('hidden');
-                setFirebaseStatus('Firebase conectado • sessão segura do cliente ativa.', false);
+            } else if (isDriver) {
+                document.getElementById('driver-user-label').innerText =
+                    `Conectado como ${authState.driverName || authState.email}`;
+                document.getElementById('driver-auth-error').classList.add('hidden');
+                setFirebaseStatus('Firebase conectado • entregas sincronizadas em tempo real.', false);
+                renderDriverBoard();
+            } else if (activeInterface === 'driver') {
+                setFirebaseStatus(authState.isAnonymous
+                    ? 'Entre com a conta individual autorizada pela loja.'
+                    : 'Esta conta ainda não está autorizada como motoboy.', !authState.isAnonymous);
+                if (authState.isAnonymous) {
+                    document.getElementById('driver-auth-error').classList.add('hidden');
+                } else {
+                    document.getElementById('driver-auth-error').innerText =
+                        'A conta foi autenticada, mas ainda não foi autorizada pela loja para acessar as entregas.';
+                    document.getElementById('driver-auth-error').classList.remove('hidden');
+                }
+            } else if (activeInterface === 'production') {
+                const hasOtherAccount = !authState.isAnonymous && Boolean(authState.email);
+                setFirebaseStatus(hasOtherAccount
+                    ? 'Esta conta não está autorizada para acessar a produção.'
+                    : 'Entre com a conta autorizada da loja para acessar os pedidos.',
+                hasOtherAccount);
+                if (hasOtherAccount) {
+                    document.getElementById('merchant-auth-error').innerText =
+                        'Esta conta não está autorizada como conta da loja. Confira o e-mail configurado.';
+                    document.getElementById('merchant-auth-error').classList.remove('hidden');
+                } else {
+                    document.getElementById('merchant-auth-error').classList.add('hidden');
+                }
             } else {
-                setFirebaseStatus('Entre com a conta autorizada da loja para acessar os pedidos.', true);
-                document.getElementById('merchant-auth-error').innerText =
-                    'Esta conta não está autorizada como conta da loja. Confira o e-mail configurado.';
-                document.getElementById('merchant-auth-error').classList.remove('hidden');
+                setFirebaseStatus('Firebase conectado • sessão segura do cliente ativa.', false);
             }
             refreshVirtualAssistantContext();
         };
 
         window.handleFirebaseOrders = function (orders, isMerchant) {
             storeOrders = orders;
+            if (activeInterface === 'driver' && window.firebaseOrderStore.isDriver()) {
+                renderDriverBoard();
+                return;
+            }
             if (isMerchant) {
                 activeClientOrderId = null;
                 document.getElementById('header-track-btn').classList.add('hidden');
@@ -1144,14 +1209,15 @@
                 return;
             }
 
-            const activeOrder = orders.find(order => order.id === activeClientOrderId) || orders[0];
-            activeClientOrderId = activeOrder ? activeOrder.id : null;
+            const activeOrder = orders.find(order => order.id === activeClientOrderId)
+                || (paymentReturnOrderId ? null : orders[0]);
+            activeClientOrderId = activeOrder ? activeOrder.id : paymentReturnOrderId;
             const trackButton = document.getElementById('header-track-btn');
             if (activeOrder) {
                 trackButton.classList.remove('hidden');
                 trackButton.classList.add('flex');
                 document.getElementById('header-track-label').innerText = `Pedido #${formatOrderNumber(activeOrder.id)}`;
-                if (!document.getElementById('order-tracking-modal').classList.contains('hidden')) {
+                if (paymentReturnOrderId || !document.getElementById('order-tracking-modal').classList.contains('hidden')) {
                     openOrderTrackingModal();
                 }
             } else {
@@ -1163,7 +1229,7 @@
         window.handleFirebaseError = function (error, context) {
             console.error(`Erro Firebase (${context}):`, error);
             setFirebaseStatus(`Erro no Firebase: ${error.message || 'verifique a configuração e as regras.'}`, true);
-            if (context === 'autenticação anônima do cliente') {
+            if (context === 'autenticação anônima do cliente' && activeInterface === 'customer') {
                 document.getElementById('merchant-auth-panel').classList.remove('hidden');
                 document.getElementById('merchant-login-button').disabled = false;
             }
@@ -1173,8 +1239,13 @@
         window.handleFirebaseUnavailable = function (error) {
             console.error('Não foi possível inicializar o Firebase:', error);
             setFirebaseStatus(`Firebase indisponível: ${error.message || 'verifique a conexão.'}`, true);
-            document.getElementById('merchant-auth-panel').classList.remove('hidden');
-            document.getElementById('merchant-login-button').disabled = true;
+            if (activeInterface === 'driver') {
+                document.getElementById('driver-auth-panel').classList.remove('hidden');
+                document.getElementById('driver-login-button').disabled = true;
+            } else if (activeInterface === 'production') {
+                document.getElementById('merchant-auth-panel').classList.remove('hidden');
+                document.getElementById('merchant-login-button').disabled = true;
+            }
         };
 
         async function signInMerchant() {
@@ -1211,31 +1282,53 @@
             }
         }
 
-        async function signOutMerchant() {
+        async function signInDriver() {
+            const email = document.getElementById('driver-email').value.trim();
+            const password = document.getElementById('driver-password').value;
+            const errorElement = document.getElementById('driver-auth-error');
+            const loginButton = document.getElementById('driver-login-button');
+
+            errorElement.classList.add('hidden');
+            if (!window.firebaseOrderStore) {
+                errorElement.innerText = 'O Firebase ainda não está disponível.';
+                errorElement.classList.remove('hidden');
+                return;
+            }
+
+            loginButton.disabled = true;
             try {
-                await window.firebaseOrderStore.signOutMerchant();
+                await window.firebaseOrderStore.signInDriver(email, password);
+                document.getElementById('driver-password').value = '';
             } catch (error) {
-                window.handleFirebaseError(error, 'encerramento da sessão da loja');
+                console.error('Falha ao entrar na área do motoboy:', error);
+                errorElement.innerText = error.message || 'Não foi possível entrar. Verifique o e-mail e a senha.';
+                errorElement.classList.remove('hidden');
+            } finally {
+                loginButton.disabled = false;
             }
         }
 
-        function toggleViewMode() {
-            const customerView = document.getElementById('customer-view');
-            const merchantView = document.getElementById('merchant-view');
-            const switchText = document.getElementById('mode-switch-text');
-            const isMerchantHidden = merchantView.classList.contains('hidden');
-
-            if (isMerchantHidden) {
-                customerView.classList.add('hidden');
-                merchantView.classList.remove('hidden');
-                switchText.innerText = 'Voltar ao Cardápio Digital';
-                renderMerchantBoard();
-            } else {
-                merchantView.classList.add('hidden');
-                customerView.classList.remove('hidden');
-                switchText.innerText = 'Painel de Produção & Caixa';
+        async function signOutCurrentUser() {
+            try {
+                await window.firebaseOrderStore.signOut();
+            } catch (error) {
+                window.handleFirebaseError(error, 'encerramento da sessão');
             }
         }
+
+        function configureInterface() {
+            document.getElementById('customer-view').classList.toggle('hidden', activeInterface !== 'customer');
+            document.getElementById('merchant-view').classList.toggle('hidden', activeInterface !== 'production');
+            document.getElementById('driver-view').classList.toggle('hidden', activeInterface !== 'driver');
+            document.getElementById('app-brand-bar').classList.toggle('hidden', activeInterface !== 'customer');
+            document.getElementById('cart-backdrop').classList.add('hidden');
+            document.getElementById('cart-drawer').classList.toggle('hidden', activeInterface !== 'customer');
+            document.getElementById('virtual-assistant').classList.toggle('hidden', activeInterface !== 'customer');
+
+            if (activeInterface === 'production') document.title = 'Produção | Estação do Açaí';
+            if (activeInterface === 'driver') document.title = 'Entregas | Estação do Açaí';
+        }
+        configureInterface();
 
         // =====================================================================
         // DADOS REAIS DO CARDÁPIO (ESTAÇÃO DO AÇAÍ - ALTO GARÇAS)
@@ -1636,12 +1729,14 @@
                 const chosenFlavors = Array.from(document.querySelectorAll('.flavor-input:checked')).map(el => el.value);
                 cart.push({
                     uid: Date.now() + Math.random(),
+                    productId: selectedProduct.id,
                     name: selectedProduct.name,
                     qty: modalQuantity,
                     unitPrice: selectedProduct.price,
                     isCompleto: false,
                     toppings: chosenFlavors.length ? [`Sabor: ${chosenFlavors.join(', ')}`] : ['Sabor a confirmar'],
                     premium: [],
+                    premiumIds: [],
                     notes
                 });
             } else {
@@ -1657,12 +1752,14 @@
 
                 cart.push({
                     uid: Date.now() + Math.random(),
+                    productId: selectedProduct.id,
                     name: selectedProduct.name,
                     qty: modalQuantity,
                     unitPrice,
                     isCompleto,
                     toppings: chosenToppings,
                     premium: chosenPremium.map(p => p.name),
+                    premiumIds: chosenPremium.map(p => p.id),
                     notes
                 });
             }
@@ -1697,16 +1794,6 @@
                 cart.splice(idx, 1);
             }
             updateCartUI();
-        }
-
-        function toggleChangeInput() {
-            const pay = document.getElementById('cust-payment').value;
-            const changeField = document.getElementById('change-field');
-            if (pay === 'Dinheiro') {
-                changeField.classList.remove('hidden');
-            } else {
-                changeField.classList.add('hidden');
-            }
         }
 
         function updateCartUI() {
@@ -2036,8 +2123,6 @@
             const phone = document.getElementById('cust-phone').value.trim();
             const address = document.getElementById('cust-address').value.trim();
             const comp = document.getElementById('cust-comp').value.trim();
-            const payment = document.getElementById('cust-payment').value;
-            const change = document.getElementById('cust-change').value.trim();
 
             if (!name || !phone) {
                 showToast('⚠️ Preencha seu Nome e WhatsApp para continuar.');
@@ -2052,50 +2137,32 @@
             const subtotal = cart.reduce((acc, i) => acc + (i.unitPrice * i.qty), 0);
             const deliveryFee = deliveryMode === 'delivery' ? DELIVERY_FEE : 0;
             const total = subtotal + deliveryFee;
-            const paymentMethod = payment.startsWith('Pix')
-                ? 'Pix'
-                : (payment.startsWith('Cartão') ? 'Cartão' : 'Dinheiro');
-            const itemsText = cart.map(i => {
-                const extras = i.isCompleto ? 'Açaí Completo' : i.toppings.join(', ');
-                const prem = i.premium.length ? ` + ${i.premium.join(', ')}` : '';
-                return `${i.qty}x ${i.name}${extras || prem ? ` (${[extras, prem].filter(Boolean).join('')})` : ''}`;
-            }).join(' | ');
 
             pendingOrderDraft = {
                 customer: name,
-                phone: phone.replace(/\D/g, ''),
                 rawPhone: phone,
                 mode: deliveryMode,
                 address: deliveryMode === 'delivery'
-                    ? `${address || 'Localização GPS'}${comp ? ` (${comp})` : ''}`
+                    ? `${address || 'Endereço marcado no mapa'}${comp ? ` (${comp})` : ''}`
                     : 'Retirar no Balcão',
                 coords: deliveryMode === 'delivery' ? currentCustomerLocation : null,
-                itemsText,
-                deliveryFee,
-                total,
-                paymentMethod,
-                payment: payment === 'Dinheiro' && change ? `Dinheiro (Troco p/ ${change})` : payment
+                items: cart.map(item => ({
+                    productId: item.productId,
+                    qty: item.qty,
+                    premiumIds: item.premiumIds || [],
+                    toppings: item.toppings,
+                    isCompleto: item.isCompleto,
+                    notes: item.notes
+                })),
+                total
             };
             pendingOrderRequestId = null;
 
             document.getElementById('gate-total-amount').innerText = formatBRL(total);
-            document.getElementById('gate-payment-method').innerText = pendingOrderDraft.payment;
-            document.getElementById('gate-confirm-btn-label').innerText = paymentMethod === 'Pix'
-                ? '✅ Confirmar Pedido • Pix aguardando conferência'
-                : '✅ Confirmar Pedido • Pagar na entrega/retirada';
-            document.getElementById('gate-confirm-note').innerText = paymentMethod === 'Pix'
-                ? 'O pedido será salvo no Firebase; a loja precisa conferir o Pix antes de iniciar o preparo.'
-                : 'O pedido será salvo no Firebase; o pagamento será feito na entrega ou retirada.';
-
-            if (payment.startsWith('Pix')) {
-                document.getElementById('gate-pix-box').classList.remove('hidden');
-                document.getElementById('gate-ondelivery-box').classList.add('hidden');
-            } else {
-                document.getElementById('gate-pix-box').classList.add('hidden');
-                document.getElementById('gate-ondelivery-box').classList.remove('hidden');
-                document.getElementById('gate-ondelivery-desc').innerText =
-                    `Forma escolhida: ${pendingOrderDraft.payment}. Clique abaixo para confirmar e enviar à fila.`;
-            }
+            document.getElementById('gate-payment-method').innerText = 'Checkout seguro • Mercado Pago';
+            document.getElementById('gate-confirm-btn-label').innerText = '🔒 Pagar com Mercado Pago';
+            document.getElementById('gate-confirm-note').innerText =
+                'A loja só receberá o pedido após a confirmação automática do pagamento.';
 
             toggleCart();
             document.getElementById('payment-gate-modal').classList.remove('hidden');
@@ -2103,16 +2170,6 @@
 
         function closePaymentGateModal() {
             document.getElementById('payment-gate-modal').classList.add('hidden');
-        }
-
-        function copyPixKey() {
-            const temp = document.createElement('textarea');
-            temp.value = '66997257296';
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand('copy');
-            document.body.removeChild(temp);
-            showToast('💠 Chave Pix (66997257296) copiada!');
         }
 
         async function placeOrder() {
@@ -2124,43 +2181,28 @@
                 return;
             }
 
-            const now = new Date();
-            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-            const requestId = pendingOrderRequestId || window.firebaseOrderStore.createOrderId();
+            const requestId = pendingOrderRequestId || window.firebaseOrderStore.createCheckoutRequestId();
             pendingOrderRequestId = requestId;
-            const paymentStatus = pendingOrderDraft.paymentMethod === 'Pix'
-                ? 'aguardando_conferencia'
-                : 'pagar_na_entrega';
-            const newOrder = {
-                ...pendingOrderDraft,
-                paymentStatus,
-                payment: pendingOrderDraft.paymentMethod === 'Pix'
-                    ? 'Pix (Aguardando conferência da loja)'
-                    : `${pendingOrderDraft.payment} (Pagar na entrega/retirada)`,
-                status: 'novo',
-                time: timeStr
-            };
 
             button.disabled = true;
             try {
-                const savedOrder = await window.firebaseOrderStore.createOrder(newOrder, requestId);
-                storeOrders = [savedOrder, ...storeOrders.filter(order => order.id !== savedOrder.id)];
-                activeClientOrderId = savedOrder.id;
+                const checkout = await window.firebaseOrderStore.createPaidOrder({
+                    ...pendingOrderDraft,
+                    requestId
+                });
+                if (Number.isFinite(checkout.total)) {
+                    document.getElementById('gate-total-amount').innerText = formatBRL(checkout.total);
+                }
+                activeClientOrderId = checkout.orderId;
                 pendingOrderDraft = null;
                 pendingOrderRequestId = null;
                 cart = [];
                 updateCartUI();
                 closePaymentGateModal();
-
-                const trackBtn = document.getElementById('header-track-btn');
-                trackBtn.classList.remove('hidden');
-                trackBtn.classList.add('flex');
-                document.getElementById('header-track-label').innerText = `Pedido #${formatOrderNumber(savedOrder.id)}`;
-
-                openOrderTrackingModal();
-                showToast(`🎉 Pedido #${formatOrderNumber(savedOrder.id)} salvo e aguardando a loja!`);
+                window.location.assign(checkout.checkoutUrl);
             } catch (error) {
-                window.handleFirebaseError(error, 'criação do pedido');
+                console.error('Erro ao iniciar checkout Mercado Pago:', error);
+                showToast(`⚠️ ${error.message || 'Não foi possível iniciar o pagamento. Tente novamente.'}`);
             } finally {
                 button.disabled = false;
             }
@@ -2173,16 +2215,40 @@
             document.getElementById('track-order-title').innerText = `Pedido #${formatOrderNumber(order.id)}`;
             document.getElementById('track-customer-name').innerText = order.customer;
             document.getElementById('track-total-price').innerText = formatBRL(order.total);
+            const paymentPending = order.paymentStatus === 'aguardando_pagamento';
+            const paymentFailed = ['falhou', 'estornado', 'contestado'].includes(order.paymentStatus);
             document.getElementById('step-1-title').innerText = order.paymentStatus === 'confirmado'
-                ? '1. Pagamento Conferido • Pedido na Fila'
-                : (order.paymentStatus === 'aguardando_conferencia'
-                    ? '1. Pedido Recebido • Pix aguardando conferência'
-                    : '1. Pedido Recebido • Pagamento na entrega/retirada');
+                ? '1. Pagamento Confirmado • Pedido na Fila'
+                : (paymentPending
+                    ? '1. Aguardando confirmação do pagamento'
+                    : (paymentFailed
+                        ? '1. Pagamento não confirmado'
+                        : '1. Pedido Recebido'));
             document.getElementById('step-1-desc').innerText = order.paymentStatus === 'confirmado'
-                ? 'A loja conferiu o pagamento e liberou o pedido para produção.'
-                : (order.paymentStatus === 'aguardando_conferencia'
-                    ? 'A equipe precisa confirmar o recebimento do Pix antes de iniciar o preparo.'
-                    : 'O pagamento será realizado na entrega ou retirada.');
+                ? 'O Mercado Pago confirmou o pagamento e liberou o pedido para a loja.'
+                : (paymentPending
+                    ? 'Assim que o Mercado Pago confirmar o pagamento, o pedido será liberado automaticamente.'
+                    : (paymentFailed
+                        ? 'O pagamento não foi aprovado ou foi estornado. Use o botão abaixo para continuar ou refazer o pagamento.'
+                        : 'O status do pagamento será atualizado automaticamente.'));
+            const payLink = document.getElementById('track-pay-link');
+            const checkoutUrl = typeof order.checkoutUrl === 'string' ? order.checkoutUrl : '';
+            let safeCheckoutUrl = false;
+            try {
+                const parsedCheckoutUrl = new URL(checkoutUrl);
+                safeCheckoutUrl = parsedCheckoutUrl.protocol === 'https:'
+                    && (parsedCheckoutUrl.hostname === 'mercadopago.com.br'
+                        || parsedCheckoutUrl.hostname.endsWith('.mercadopago.com.br'));
+            } catch (error) {
+                console.warn('O checkout salvo para o pedido não é uma URL válida:', error);
+            }
+            if (safeCheckoutUrl && order.paymentStatus !== 'confirmado') {
+                payLink.href = checkoutUrl;
+                payLink.classList.remove('hidden');
+            } else {
+                payLink.href = '#';
+                payLink.classList.add('hidden');
+            }
             document.getElementById('track-delivery-info').innerText =
                 order.mode === 'delivery'
                     ? `🛵 Entrega: ${order.address}${order.deliveryFee ? ` • Taxa ${formatBRL(order.deliveryFee)}` : ''}`
@@ -2199,9 +2265,18 @@
             const step3Desc = document.getElementById('step-3-desc');
             const waLink = document.getElementById('track-whatsapp-link');
 
-            step3Title.innerText = order.mode === 'delivery' ? '3. Saiu para Entrega!' : '3. Pronto no Balcão!';
+            const isDelivery = order.mode === 'delivery';
+            const isInTransit = order.status === 'em_entrega';
+            const isDelivered = order.status === 'entregue';
+            const isReady = order.status === 'pronto';
+            const step3Complete = isDelivered || (isDelivery ? isInTransit : isReady);
+            step3Title.innerText = isDelivered
+                ? '3. Pedido Entregue!'
+                : (isDelivery
+                    ? (isInTransit ? '3. Saiu para Entrega!' : '3. Pronto para Entrega!')
+                    : '3. Pronto no Balcão!');
 
-            if (order.status === 'preparo' || order.status === 'pronto') {
+            if (['preparo', 'pronto', 'em_entrega', 'entregue'].includes(order.status)) {
                 step2.classList.remove('opacity-60', 'border-slate-200', 'bg-slate-50');
                 step2.classList.add('border-leaf-500', 'bg-leaf-100/50');
                 step2Icon.classList.remove('bg-slate-300');
@@ -2215,22 +2290,30 @@
                 step2Icon.innerText = '2';
             }
 
-            if (order.status === 'pronto') {
+            if (step3Complete) {
                 step3.classList.remove('opacity-60', 'border-slate-200', 'bg-slate-50');
                 step3.classList.add('border-leaf-500', 'bg-leaf-100/50');
                 step3Icon.classList.remove('bg-slate-300');
                 step3Icon.classList.add('bg-leaf-500');
                 step3Icon.innerText = '✓';
-                step3Desc.innerText = 'Seu pedido foi liberado. Use o botão abaixo para abrir e enviar o aviso pelo WhatsApp.';
-                waLink.href = buildClientWhatsAppUrl(order);
-                waLink.classList.remove('hidden');
+                step3Desc.innerText = isDelivered
+                    ? 'O entregador confirmou a conclusão da entrega.'
+                    : 'Seu pedido está a caminho. Acompanhe as atualizações por aqui.';
+                if (!isDelivered) {
+                    waLink.href = buildClientWhatsAppUrl(order);
+                    waLink.classList.remove('hidden');
+                } else {
+                    waLink.classList.add('hidden');
+                }
             } else {
                 step3.classList.add('opacity-60', 'border-slate-200', 'bg-slate-50');
                 step3.classList.remove('border-leaf-500', 'bg-leaf-100/50');
                 step3Icon.classList.add('bg-slate-300');
                 step3Icon.classList.remove('bg-leaf-500');
                 step3Icon.innerText = '3';
-                step3Desc.innerText = 'Quando o pedido sair, será possível abrir uma mensagem no WhatsApp para envio manual.';
+                step3Desc.innerText = isDelivery
+                    ? 'Assim que o motoboy iniciar a entrega, você verá a atualização aqui.'
+                    : 'Quando o pedido ficar pronto, você verá a atualização aqui.';
                 waLink.classList.add('hidden');
             }
 
@@ -2266,7 +2349,7 @@
         function renderMerchantBoard() {
             if (!window.firebaseOrderStore || !window.firebaseOrderStore.isMerchant()) return;
 
-            const cols = { novo: [], preparo: [], pronto: [] };
+            const cols = { novo: [], preparo: [], pronto: [], em_entrega: [] };
             let confirmedPayments = 0;
 
             storeOrders.forEach(order => {
@@ -2278,8 +2361,9 @@
             document.getElementById('count-novo').innerText = cols.novo.length;
             document.getElementById('count-preparo').innerText = cols.preparo.length;
             document.getElementById('count-pronto').innerText = cols.pronto.length;
+            document.getElementById('count-em_entrega').innerText = cols.em_entrega.length;
 
-            ['novo', 'preparo', 'pronto'].forEach(status => {
+            ['novo', 'preparo', 'pronto', 'em_entrega'].forEach(status => {
                 const el = document.getElementById(`col-${status}`);
                 if (!el) return;
 
@@ -2297,15 +2381,17 @@
                         actionBtn = `<button onclick="advanceOrderStatus('${order.id}', 'preparo')" class="w-full py-2 rounded-xl bg-acai-600 hover:bg-acai-800 text-energy-400 font-bold text-xs transition-all">${actionLabel}</button>`;
                     } else if (status === 'preparo') {
                         actionBtn = `<button onclick="advanceOrderStatus('${order.id}', 'pronto')" class="w-full py-2 rounded-xl bg-leaf-500 hover:bg-leaf-600 text-white font-extrabold text-xs transition-all">🛵 Liberar Pedido</button>`;
+                    } else if (status === 'em_entrega') {
+                        actionBtn = '<p class="w-full rounded-xl bg-amber-50 p-2 text-center text-xs font-bold text-amber-800">🛵 Entrega em andamento pelo motoboy.</p>';
                     } else {
                         actionBtn = `<a href="${buildClientWhatsAppUrl(order)}" target="_blank" rel="noopener noreferrer" class="block text-center w-full py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-leaf-600 font-bold text-xs transition-all">📲 Preparar aviso no WhatsApp</a>`;
                     }
 
-                    const routeBtn = order.mode === 'delivery'
+                    const routeBtn = order.mode === 'delivery' && status !== 'em_entrega'
                         ? `<button type="button" onclick="openMotoboyRouteModal('${order.id}')" class="w-full py-2 rounded-xl bg-energy-100 hover:bg-energy-400 text-acai-900 font-extrabold text-xs border border-energy-400 transition-all">🗺️ Abrir Rota de Entrega Aqui</button>`
                         : '';
 
-                    const paymentAction = order.paymentStatus !== 'confirmado'
+                    const paymentAction = order.paymentMethod !== 'Mercado Pago' && order.paymentStatus !== 'confirmado'
                         ? `<button type="button" onclick="confirmOrderPayment('${order.id}')" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-leaf-600 font-bold text-xs border border-emerald-200">✅ Confirmar pagamento recebido</button>`
                         : '';
 
@@ -2334,6 +2420,84 @@
                     `;
                 }).join('');
             });
+        }
+
+        function renderDriverBoard() {
+            if (!window.firebaseOrderStore || !window.firebaseOrderStore.isDriver()) return;
+
+            const driverUid = window.firebaseOrderStore.currentUserId();
+            const activeOrders = storeOrders.filter(order =>
+                order.mode === 'delivery'
+                && ['novo', 'preparo', 'pronto', 'em_entrega'].includes(order.status)
+            );
+            document.getElementById('driver-order-count').innerText = String(activeOrders.length);
+            const container = document.getElementById('driver-orders');
+
+            if (activeOrders.length === 0) {
+                container.innerHTML = '<p class="col-span-full rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">Nenhum pedido ativo de entrega.</p>';
+                return;
+            }
+
+            const statusLabels = {
+                novo: 'Novo pedido',
+                preparo: 'Em preparo',
+                pronto: 'Aguardando motoboy',
+                em_entrega: 'Em entrega'
+            };
+
+            container.innerHTML = activeOrders.map(order => {
+                const isAssignedToMe = order.driverUid === driverUid;
+                let action = '<p class="rounded-xl bg-slate-50 p-3 text-center text-xs font-semibold text-slate-500">A loja atualizará quando o pedido estiver pronto.</p>';
+
+                if (order.status === 'pronto' && !order.driverUid) {
+                    action = `<button type="button" onclick="claimDeliveryOrder('${escapeHtml(order.id)}')" class="w-full rounded-xl bg-acai-600 py-2.5 text-xs font-extrabold text-energy-400 hover:bg-acai-800">Assumir entrega</button>`;
+                } else if (order.status === 'em_entrega' && isAssignedToMe) {
+                    action = `
+                        <button type="button" onclick="openMotoboyRouteModal('${escapeHtml(order.id)}')" class="w-full rounded-xl bg-energy-100 py-2.5 text-xs font-extrabold text-acai-900 hover:bg-energy-400">Abrir rota até o cliente</button>
+                        <button type="button" onclick="completeDeliveryOrder('${escapeHtml(order.id)}')" class="w-full rounded-xl bg-leaf-500 py-2.5 text-xs font-extrabold text-white hover:bg-leaf-600">Confirmar entrega concluída</button>
+                    `;
+                } else if (order.status === 'em_entrega') {
+                    action = '<p class="rounded-xl bg-slate-50 p-3 text-center text-xs font-semibold text-slate-500">Este pedido já está com outro motoboy.</p>';
+                }
+
+                return `
+                    <article class="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="font-display text-base font-bold text-acai-900">Pedido #${formatOrderNumber(order.id)}</h3>
+                            <span class="shrink-0 rounded-md bg-acai-100 px-2 py-1 text-[11px] font-bold text-acai-700">${escapeHtml(statusLabels[order.status] || order.status)}</span>
+                        </div>
+                        <div class="space-y-1 text-xs">
+                            <p class="font-bold text-slate-800">${escapeHtml(order.customer)} <span class="font-normal text-slate-500">(${escapeHtml(order.phone)})</span></p>
+                            <p class="rounded-lg border border-slate-100 bg-slate-50 p-2 text-slate-700">${escapeHtml(order.itemsText)}</p>
+                            <p class="font-semibold text-acai-700">📍 ${escapeHtml(order.address)}</p>
+                            ${order.deliveryFee ? `<p class="text-slate-500">Taxa de entrega: ${formatBRL(order.deliveryFee)}</p>` : ''}
+                        </div>
+                        <div class="flex items-center justify-between border-t border-slate-100 pt-2 text-xs">
+                            <span class="font-bold text-leaf-600">${escapeHtml(order.payment)}</span>
+                            <span class="font-display text-sm font-bold text-acai-900">${formatBRL(order.total)}</span>
+                        </div>
+                        <div class="space-y-2">${action}</div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        async function claimDeliveryOrder(orderId) {
+            try {
+                await window.firebaseOrderStore.claimDeliveryOrder(orderId);
+                showToast(`🛵 Pedido #${formatOrderNumber(orderId)} assumido para entrega.`);
+            } catch (error) {
+                window.handleFirebaseError(error, 'assunção da entrega');
+            }
+        }
+
+        async function completeDeliveryOrder(orderId) {
+            try {
+                await window.firebaseOrderStore.completeDeliveryOrder(orderId);
+                showToast(`✅ Entrega do pedido #${formatOrderNumber(orderId)} concluída.`);
+            } catch (error) {
+                window.handleFirebaseError(error, 'conclusão da entrega');
+            }
         }
 
         async function advanceOrderStatus(orderId, nextStatus) {
@@ -2882,6 +3046,7 @@
                     measurementId: 'G-R7HK5YCYY9'
                 };
                 const merchantEmail = 'ianitalocorp@gmail.com'.toLowerCase();
+                const storeCheckoutEndpoint = 'https://gentle-mud-b7cd.ianitalocorp.workers.dev/store-checkout';
                 const app = appSdk.initializeApp(firebaseConfig);
                 const auth = authSdk.getAuth(app);
                 const db = firestoreSdk.getFirestore(app);
@@ -2896,6 +3061,7 @@
                 }
 
                 let currentUser = null;
+                let currentDriver = null;
                 let authInitializationError = null;
                 let orderUnsubscribe = null;
                 let anonymousSignInPending = false;
@@ -2906,6 +3072,8 @@
 
                 function isMerchant() {
                     return Boolean(
+                        activeInterface === 'production'
+                        &&
                         currentUser
                         && !currentUser.isAnonymous
                         && currentUser.email
@@ -2913,60 +3081,134 @@
                     );
                 }
 
+                function isDriver() {
+                    return Boolean(
+                        activeInterface === 'driver'
+                        && currentUser
+                        && !currentUser.isAnonymous
+                        && currentDriver
+                        && currentDriver.active === true
+                    );
+                }
+
                 window.firebaseOrderStore = {
                     isMerchant,
+                    isDriver,
+                    currentUserId() {
+                        return currentUser ? currentUser.uid : null;
+                    },
                     async signInMerchant(email, password) {
                         if (email.toLowerCase() !== merchantEmail) {
                             throw new Error('Use o e-mail da loja configurado no aplicativo e nas regras do Firestore.');
                         }
                         await authSdk.signInWithEmailAndPassword(auth, email, password);
                     },
-                    async signOutMerchant() {
+                    async signInDriver(email, password) {
+                        await authSdk.signInWithEmailAndPassword(auth, email, password);
+                    },
+                    async signOut() {
                         await authSdk.signOut(auth);
                     },
-                    createOrderId() {
-                        return firestoreSdk.doc(firestoreSdk.collection(db, 'orders')).id;
+                    createCheckoutRequestId() {
+                        return crypto.randomUUID();
                     },
-                    async createOrder(orderData, orderId) {
+                    async createPaidOrder(orderData) {
                         const readyUser = await authReady;
                         if (authInitializationError) throw authInitializationError;
                         const user = auth.currentUser || readyUser;
                         if (!user) throw new Error('A sessão segura do cliente não foi iniciada.');
-
-                        const orderRef = firestoreSdk.doc(db, 'orders', orderId);
-                        const data = {
-                            ...orderData,
-                            id: orderRef.id,
-                            customerUid: user.uid,
-                            createdAt: firestoreSdk.serverTimestamp()
-                        };
+                        const idToken = await user.getIdToken();
+                        const response = await fetch(storeCheckoutEndpoint, {
+                            method: 'POST',
+                            headers: {
+                                Authorization: `Bearer ${idToken}`,
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(orderData)
+                        });
+                        let result;
                         try {
-                            await firestoreSdk.setDoc(orderRef, data);
-                        } catch (writeError) {
-                            try {
-                                const existingOrder = await firestoreSdk.getDoc(orderRef);
-                                if (existingOrder.exists() && existingOrder.data().customerUid === user.uid) {
-                                    return { ...existingOrder.data(), id: existingOrder.id };
-                                }
-                            } catch (readError) {
-                                console.error('Não foi possível verificar se o pedido já foi gravado:', readError);
-                            }
-                            throw writeError;
+                            result = await response.json();
+                        } catch (error) {
+                            throw new Error('O serviço de pagamento retornou uma resposta inválida.');
                         }
-                        return { ...data, id: orderRef.id, createdAt: new Date() };
+                        if (!response.ok) {
+                            throw new Error(result.error || 'Não foi possível iniciar o pagamento.');
+                        }
+                        if (typeof result.checkoutUrl !== 'string'
+                            || !/^store_[0-9a-f]{32}$/i.test(result.orderId || '')
+                            || !Number.isFinite(result.total)) {
+                            throw new Error('O serviço de pagamento retornou dados incompletos.');
+                        }
+                        const checkoutUrl = new URL(result.checkoutUrl);
+                        if (checkoutUrl.protocol !== 'https:'
+                            || (checkoutUrl.hostname !== 'mercadopago.com.br'
+                                && !checkoutUrl.hostname.endsWith('.mercadopago.com.br'))) {
+                            throw new Error('O serviço de pagamento retornou um endereço inesperado.');
+                        }
+                        return result;
                     },
                     async updateOrder(orderId, changes) {
                         if (!isMerchant()) throw new Error('Somente a conta autorizada da loja pode atualizar pedidos.');
                         await firestoreSdk.updateDoc(firestoreSdk.doc(db, 'orders', orderId), changes);
+                    },
+                    async claimDeliveryOrder(orderId) {
+                        if (!isDriver()) throw new Error('Somente uma conta autorizada de motoboy pode assumir entregas.');
+                        const orderRef = firestoreSdk.doc(db, 'orders', orderId);
+                        await firestoreSdk.runTransaction(db, async transaction => {
+                            const snapshot = await transaction.get(orderRef);
+                            const order = snapshot.data();
+                            if (!snapshot.exists()
+                                || order.mode !== 'delivery'
+                                || order.status !== 'pronto'
+                                || order.driverUid) {
+                                throw new Error('Este pedido não está mais disponível para assumir.');
+                            }
+                            transaction.update(orderRef, {
+                                status: 'em_entrega',
+                                driverUid: currentUser.uid,
+                                driverAssignedAt: firestoreSdk.serverTimestamp()
+                            });
+                        });
+                    },
+                    async completeDeliveryOrder(orderId) {
+                        if (!isDriver()) throw new Error('Somente uma conta autorizada de motoboy pode concluir entregas.');
+                        const orderRef = firestoreSdk.doc(db, 'orders', orderId);
+                        await firestoreSdk.runTransaction(db, async transaction => {
+                            const snapshot = await transaction.get(orderRef);
+                            const order = snapshot.data();
+                            if (!snapshot.exists()
+                                || order.mode !== 'delivery'
+                                || order.status !== 'em_entrega'
+                                || order.driverUid !== currentUser.uid) {
+                                throw new Error('Este pedido não está atribuído à sua conta ou já foi atualizado.');
+                            }
+                            transaction.update(orderRef, {
+                                status: 'entregue',
+                                deliveredAt: firestoreSdk.serverTimestamp()
+                            });
+                        });
                     }
                 };
 
                 authSdk.onAuthStateChanged(auth, async user => {
                     if (!user) {
                         currentUser = null;
+                        currentDriver = null;
                         if (orderUnsubscribe) {
                             orderUnsubscribe();
                             orderUnsubscribe = null;
+                        }
+                        if (activeInterface !== 'customer') {
+                            anonymousSignInPending = false;
+                            resolveAuthReady(null);
+                            window.handleFirebaseAuthChange({
+                                isMerchant: false,
+                                isDriver: false,
+                                isAnonymous: false,
+                                email: ''
+                            });
+                            return;
                         }
                         if (anonymousSignInPending) return;
                         anonymousSignInPending = true;
@@ -2983,23 +3225,56 @@
 
                     anonymousSignInPending = false;
                     currentUser = user;
+                    currentDriver = null;
                     authInitializationError = null;
                     resolveAuthReady(user);
 
                     if (orderUnsubscribe) orderUnsubscribe();
                     const merchant = isMerchant();
+                    if (activeInterface === 'driver' && !user.isAnonymous) {
+                        try {
+                            const driverSnapshot = await firestoreSdk.getDoc(
+                                firestoreSdk.doc(db, 'deliveryDrivers', user.uid)
+                            );
+                            const profile = driverSnapshot.exists() ? driverSnapshot.data() : null;
+                            currentDriver = profile && profile.active === true ? profile : null;
+                        } catch (error) {
+                            window.handleFirebaseAuthChange({
+                                isMerchant: false,
+                                isDriver: false,
+                                isAnonymous: user.isAnonymous,
+                                email: user.email || ''
+                            });
+                            window.handleFirebaseError(error, 'autorização do motoboy');
+                            return;
+                        }
+                    }
+                    const driver = isDriver();
                     window.handleFirebaseAuthChange({
                         isMerchant: merchant,
+                        isDriver: driver,
+                        driverName: currentDriver && currentDriver.displayName,
                         isAnonymous: user.isAnonymous,
                         email: user.email || ''
                     });
 
-                    const ordersQuery = merchant
-                        ? firestoreSdk.collection(db, 'orders')
-                        : firestoreSdk.query(
+                    if (activeInterface !== 'customer' && !merchant && !driver) return;
+
+                    let ordersQuery;
+                    if (merchant) {
+                        ordersQuery = firestoreSdk.collection(db, 'orders');
+                    } else if (driver) {
+                        ordersQuery = firestoreSdk.query(
+                            firestoreSdk.collection(db, 'orders'),
+                            firestoreSdk.where('mode', '==', 'delivery'),
+                            firestoreSdk.where('status', 'in', ['novo', 'preparo', 'pronto', 'em_entrega'])
+                        );
+                    } else {
+                        ordersQuery = firestoreSdk.query(
                             firestoreSdk.collection(db, 'orders'),
                             firestoreSdk.where('customerUid', '==', user.uid)
                         );
+                    }
 
                     orderUnsubscribe = firestoreSdk.onSnapshot(ordersQuery, snapshot => {
                         const orders = snapshot.docs
