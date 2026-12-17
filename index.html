@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estação do Açaí | Cardápio Digital & Pedidos Online</title>
+    <link rel="icon" type="image/png" sizes="64x64" href="imagens/favicon-estacao-acai.png">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,6 +162,45 @@
             </div>
         </section>
 
+        <section class="overflow-hidden bg-gradient-to-br from-acai-900 via-acai-800 to-acai-600 text-white">
+            <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-2 lg:gap-12">
+                <div class="space-y-5">
+                    <span class="inline-flex items-center gap-2 rounded-full border border-energy-400/40 bg-white/10 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-energy-400">
+                        <span class="h-2 w-2 rounded-full bg-leaf-400"></span>
+                        Estação do Açaí • Alto Garças
+                    </span>
+                    <div class="space-y-3">
+                        <h2 class="font-display max-w-xl text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
+                            Seu próximo momento favorito tem sabor de açaí.
+                        </h2>
+                        <p class="max-w-xl text-sm leading-relaxed text-acai-50 sm:text-base">
+                            Escolha seu tamanho, monte do seu jeito e receba em casa ou retire fresquinho no balcão.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3">
+                        <button type="button" onclick="document.getElementById('menu-grid').scrollIntoView({ behavior: 'smooth', block: 'start' })" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-energy-400 px-5 py-3 text-sm font-extrabold text-acai-900 shadow-lg transition hover:bg-energy-300">
+                            Explorar cardápio <span aria-hidden="true">↓</span>
+                        </button>
+                        <button type="button" onclick="openStoreRouteModal()" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/40 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20">
+                            📍 Visitar a loja
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap gap-x-4 gap-y-2 border-t border-white/15 pt-4 text-xs font-semibold text-acai-100">
+                        <span>🛵 Entrega em Alto Garças</span>
+                        <span>🏪 Retirada no balcão</span>
+                        <span>🍓 Acompanhamentos inclusos</span>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="imagens/batida-400ml.png" alt="Batidas de açaí servidas em copos plásticos transparentes" class="aspect-[4/3] w-full rounded-3xl border-4 border-white/15 object-cover shadow-2xl">
+                    <div class="absolute bottom-4 left-4 rounded-2xl border border-white/20 bg-acai-900/85 px-4 py-3 shadow-xl backdrop-blur-sm">
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-energy-400">Do seu jeito</p>
+                        <p class="mt-0.5 text-sm font-bold text-white">Mais fruta, mais energia, mais sabor.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Navegação por Categorias Reais do Cardápio -->
         <nav class="bg-white/95 backdrop-blur-xs border-b border-slate-200 sm:sticky sm:top-[94px] z-20">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
@@ -201,10 +241,16 @@
             </div>
 
             <!-- Grid / Seções de Produtos -->
-            <div id="menu-grid" class="space-y-10">
+            <div id="menu-grid" class="scroll-mt-32 space-y-10">
                 <!-- Preenchido via JS -->
             </div>
         </main>
+
+        <footer class="border-t border-slate-200 bg-white">
+            <div class="mx-auto max-w-6xl px-4 py-5 text-xs text-slate-500 sm:px-6">
+                Estação do Açaí • Alto Garças - MT
+            </div>
+        </footer>
     </div>
 
     <!-- ===================================================================== -->
@@ -498,7 +544,16 @@
                     <p class="font-bold text-acai-900"><span id="route-modal-origin-label">🟣 Saída:</span> <span id="route-modal-store-address" class="font-normal text-slate-600">Estação do Açaí</span></p>
                     <p class="font-bold text-acai-900">🏁 Destino: <span id="route-modal-dest" class="font-semibold text-acai-600">Endereço do Cliente</span></p>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <label id="route-travel-mode-wrap" class="hidden">
+                        <span class="sr-only">Meio de transporte</span>
+                        <select id="route-travel-mode" onchange="changeStoreTravelMode(this.value)" aria-label="Escolha como ir até a loja" class="rounded-xl border border-acai-200 bg-white px-2.5 py-1.5 text-xs font-bold text-acai-900">
+                            <option value="walking">🚶 A pé</option>
+                            <option value="bicycle">🚴 Bicicleta</option>
+                            <option value="motorcycle">🛵 Moto</option>
+                            <option value="car">🚗 Carro</option>
+                        </select>
+                    </label>
                     <span id="route-distance-badge" class="px-3 py-1.5 rounded-xl bg-acai-600 text-energy-400 font-extrabold text-xs">Calculando rota...</span>
                 </div>
             </div>
@@ -793,6 +848,31 @@
         let navigationRouteRequestPending = false;
         let nextManeuverCoords = null;
         let isMotoboyNavigationActive = false;
+        let selectedStoreTravelMode = 'walking';
+        let lastDriverCoords = null;
+
+        const ROUTE_TRAVEL_MODES = Object.freeze({
+            walking: Object.freeze({
+                label: 'a pé',
+                icon: '🚶',
+                endpoint: 'https://routing.openstreetmap.de/routed-foot/route/v1/driving'
+            }),
+            bicycle: Object.freeze({
+                label: 'de bicicleta',
+                icon: '🚴',
+                endpoint: 'https://routing.openstreetmap.de/routed-bike/route/v1/driving'
+            }),
+            motorcycle: Object.freeze({
+                label: 'de moto',
+                icon: '🛵',
+                endpoint: 'https://router.project-osrm.org/route/v1/driving'
+            }),
+            car: Object.freeze({
+                label: 'de carro',
+                icon: '🚗',
+                endpoint: 'https://router.project-osrm.org/route/v1/driving'
+            })
+        });
 
         let storeOrders = [];
         let virtualAssistantHasOpened = false;
@@ -847,8 +927,12 @@
                 return {
                     key: `route-${isMotoboyNavigationActive ? 'active' : 'ready'}`,
                     message: isMotoboyNavigationActive
-                        ? 'A navegação está ativa dentro do sistema. O ponto vermelho é o cliente; o GPS verde acompanha o entregador. A rota é recalculada conforme o aparelho se desloca.'
-                        : 'Confira se o destino é o endereço do cliente e toque em Iniciar rota. Permita o GPS para acompanhar o entregador sem sair do sistema.'
+                        ? (activeRouteMode === 'store'
+                            ? 'A navegação está ativa. O marcador acompanha sua localização e a rota é atualizada enquanto você se desloca.'
+                            : 'A navegação está ativa. O marcador da moto acompanha o GPS do entregador e a rota é atualizada durante o trajeto até o cliente.')
+                        : (activeRouteMode === 'store'
+                            ? 'Escolha se vai a pé, de bicicleta, moto ou carro. Toque em Iniciar rota e permita o GPS para acompanhar o trajeto dentro do sistema.'
+                            : 'Confira se o destino é o endereço do cliente e toque em Iniciar rota. Permita o GPS para acompanhar o entregador sem sair do sistema.')
                 };
             }
 
@@ -1155,7 +1239,7 @@
 
         // =====================================================================
         // DADOS REAIS DO CARDÁPIO (ESTAÇÃO DO AÇAÍ - ALTO GARÇAS)
-        // Fotos enviadas para o cardápio, na ordem escolhida
+        // Imagens locais distintas para as opções de açaí e batida
         // =====================================================================
         const menuItems = [
             // Açaís Tradicionais
@@ -1164,7 +1248,7 @@
                 category: 'acai',
                 type: 'acai',
                 image: 'imagens/acai-400ml.png',
-                imageScale: 0.9,
+                imageScale: 1,
                 name: 'Açaí 300ml',
                 desc: 'Leite em pó, leite condensado, morango, kiwi, uva, banana e granola inclusos.',
                 price: 12.00
@@ -1184,7 +1268,7 @@
                 category: 'acai',
                 type: 'acai',
                 image: 'imagens/acai-400ml.png',
-                imageScale: 1.1,
+                imageScale: 1,
                 name: 'Açaí 500ml',
                 desc: 'O mais pedido! Camadas generosas com morango, leite condensado e acompanhamentos.',
                 price: 21.00
@@ -1194,7 +1278,7 @@
                 category: 'acai',
                 type: 'acai',
                 image: 'imagens/acai-400ml.png',
-                imageScale: 1.2,
+                imageScale: 1,
                 name: 'Açaí 700ml',
                 desc: 'Copão reforçado em camadas com bola de açaí no topo, kiwi, morango e granola.',
                 price: 25.00
@@ -1206,7 +1290,7 @@
                 category: 'batidas',
                 type: 'batida',
                 image: 'imagens/batida-400ml.png',
-                imageScale: 0.9,
+                imageScale: 1,
                 name: 'Batida de Açaí 300ml',
                 desc: 'Batida cremosa com leite em pó, leite condensado, banana e paçoca inclusos.',
                 price: 13.00
@@ -1226,7 +1310,7 @@
                 category: 'batidas',
                 type: 'batida',
                 image: 'imagens/batida-400ml.png',
-                imageScale: 1.1,
+                imageScale: 1,
                 name: 'Batida de Açaí 500ml',
                 desc: 'Copo grande de batida cremosa com fios de leite condensado e cobertura de leite em pó.',
                 price: 22.00
@@ -1236,7 +1320,7 @@
                 category: 'batidas',
                 type: 'batida',
                 image: 'imagens/batida-400ml.png',
-                imageScale: 1.2,
+                imageScale: 1,
                 name: 'Batida de Açaí 700ml',
                 desc: 'Tamanho máximo de batida de açaí para energia total.',
                 price: 27.00
@@ -2305,18 +2389,48 @@
             return true;
         }
 
-        async function requestDrivingRoute(origin, destination) {
-            const url = `https://router.project-osrm.org/route/v1/driving/${origin.lng},${origin.lat};${destination.lng},${destination.lat}?overview=full&geometries=geojson&steps=true`;
+        function getActiveTravelMode() {
+            return activeRouteMode === 'store' ? selectedStoreTravelMode : 'motorcycle';
+        }
+
+        async function requestRoute(origin, destination, travelMode = getActiveTravelMode()) {
+            const routeMode = ROUTE_TRAVEL_MODES[travelMode] || ROUTE_TRAVEL_MODES.motorcycle;
+            const url = `${routeMode.endpoint}/${origin.lng},${origin.lat};${destination.lng},${destination.lat}?overview=full&geometries=geojson&steps=true`;
             const response = await fetch(url);
             if (!response.ok) {
                 throw new Error(`O serviço de rotas respondeu com status ${response.status}.`);
             }
 
             const data = await response.json();
-            if (!data.routes || data.routes.length === 0) {
+            if (data.code !== 'Ok' || !data.routes || data.routes.length === 0) {
                 throw new Error('O serviço não encontrou uma rota entre esses pontos.');
             }
             return data.routes[0];
+        }
+
+        function getVehicleBearing(previous, current, reportedHeading) {
+            if (Number.isFinite(reportedHeading)) return reportedHeading;
+            if (!previous) return 0;
+
+            const toRadians = value => value * Math.PI / 180;
+            const toDegrees = value => value * 180 / Math.PI;
+            const lat1 = toRadians(previous.lat);
+            const lat2 = toRadians(current.lat);
+            const longitudeDifference = toRadians(current.lng - previous.lng);
+            const y = Math.sin(longitudeDifference) * Math.cos(lat2);
+            const x = Math.cos(lat1) * Math.sin(lat2)
+                - Math.sin(lat1) * Math.cos(lat2) * Math.cos(longitudeDifference);
+            return (toDegrees(Math.atan2(y, x)) + 360) % 360;
+        }
+
+        function createVehicleMarkerIcon(bearing) {
+            const mode = ROUTE_TRAVEL_MODES[getActiveTravelMode()];
+            return L.divIcon({
+                className: 'navigation-vehicle-marker',
+                html: `<span aria-hidden="true" style="display:grid;width:40px;height:40px;place-items:center;border:2px solid #fff;border-radius:50%;background:#15803d;box-shadow:0 2px 8px #0006;font-size:23px;transform:rotate(${bearing}deg)">${mode.icon}</span>`,
+                iconSize: [40, 40],
+                iconAnchor: [20, 20]
+            });
         }
 
         function formatRouteDistance(meters) {
@@ -2404,17 +2518,22 @@
                 return;
             }
 
-            const locationLabel = activeRouteMode === 'store' ? 'Sua localização atual' : 'Localização atual do entregador';
+            const previousCoords = lastDriverCoords;
+            const bearing = getVehicleBearing(previousCoords, coords, position.coords.heading);
+            lastDriverCoords = coords;
+            const routeMode = ROUTE_TRAVEL_MODES[getActiveTravelMode()];
+            const locationLabel = activeRouteMode === 'store'
+                ? `Sua localização atual ${routeMode.label}`
+                : 'Localização atual do entregador';
             if (!driverLocationMarker) {
-                driverLocationMarker = L.circleMarker([coords.lat, coords.lng], {
-                    radius: 9,
-                    color: '#ffffff',
-                    weight: 3,
-                    fillColor: '#16a34a',
-                    fillOpacity: 1
+                driverLocationMarker = L.marker([coords.lat, coords.lng], {
+                    icon: createVehicleMarkerIcon(bearing),
+                    zIndexOffset: 1000
                 }).bindPopup(locationLabel).addTo(motoboyLeafletMap);
             } else {
                 driverLocationMarker.setLatLng([coords.lat, coords.lng]);
+                driverLocationMarker.setIcon(createVehicleMarkerIcon(bearing));
+                driverLocationMarker.setPopupContent(locationLabel);
             }
 
             const center = motoboyLeafletMap.getCenter();
@@ -2439,8 +2558,8 @@
                 )
                 : Infinity;
             if (!navigationRouteRequestPending
-                && moved >= 100
-                && now - lastNavigationRouteRequestAt >= 5000) {
+                && moved >= 50
+                && now - lastNavigationRouteRequestAt >= 4000) {
                 refreshNavigationRoute(coords);
             }
         }
@@ -2454,7 +2573,7 @@
             lastNavigationRouteRequestAt = Date.now();
 
             try {
-                const route = await requestDrivingRoute(origin, activeRouteDestination);
+                const route = await requestRoute(origin, activeRouteDestination);
                 if (requestId !== navigationRouteRequestId || !isMotoboyNavigationActive) return;
 
                 if (navigationRouteLayer) motoboyLeafletMap.removeLayer(navigationRouteLayer);
@@ -2470,8 +2589,9 @@
                 nextManeuverCoords = guidance.location;
                 updateNavigationGuidance(guidance.text, guidance.distance);
                 const minutes = Math.max(1, Math.round(route.duration / 60));
+                const routeMode = ROUTE_TRAVEL_MODES[getActiveTravelMode()];
                 document.getElementById('route-distance-badge').innerText =
-                    `${activeRouteMode === 'store' ? '📍' : '🛵'} ${formatRouteDistance(route.distance)} • ~${minutes} min`;
+                    `${routeMode.icon} ${formatRouteDistance(route.distance)} • ~${minutes} min`;
             } catch (error) {
                 if (requestId !== navigationRouteRequestId || !isMotoboyNavigationActive) return;
                 console.error('Não foi possível recalcular a rota:', error);
@@ -2544,6 +2664,7 @@
             driverLocationWatchId = null;
             isMotoboyNavigationActive = false;
             lastNavigationRouteOrigin = null;
+            lastDriverCoords = null;
             nextManeuverCoords = null;
             navigationRouteRequestId++;
             navigationRouteRequestPending = false;
@@ -2575,6 +2696,7 @@
             stopMotoboyNavigation();
             activeRouteMode = 'delivery';
             activeRouteOrderId = String(order.id);
+            document.getElementById('route-travel-mode-wrap').classList.add('hidden');
             document.getElementById('start-route-btn').innerText = '🛵 Iniciar rota';
             const rawCoords = order.coords;
             activeRouteDestination = rawCoords
@@ -2586,7 +2708,7 @@
                 : null;
 
             document.getElementById('route-modal-context').innerText = 'Navegação Interna • Motoboy';
-            document.getElementById('route-modal-origin-label').innerText = '🟣 Saída:';
+            document.getElementById('route-modal-origin-label').innerText = '🛵 Saída:';
             document.getElementById('route-modal-title').innerText =
                 `Rota Pedido #${formatOrderNumber(order.id)} • ${order.customer}`;
             document.getElementById('route-modal-dest').innerText = order.address;
@@ -2628,7 +2750,7 @@
                 motoboyLeafletMap.fitBounds(activeRouteBounds);
                 if (!activeRouteDestination) return;
 
-                requestDrivingRoute(STORE_COORDS, activeRouteDestination)
+                requestRoute(STORE_COORDS, activeRouteDestination, 'motorcycle')
                     .then(route => {
                         if (activeRouteOrderId !== String(order.id) || motoboyRouteLayer !== group) return;
                         const latLngs = route.geometry.coordinates.map(point => [point[1], point[0]]);
@@ -2654,9 +2776,11 @@
             activeRouteMode = 'store';
             activeRouteOrderId = 'store';
             activeRouteDestination = { lat: STORE_COORDS.lat, lng: STORE_COORDS.lng };
+            selectedStoreTravelMode = document.getElementById('route-travel-mode').value;
+            document.getElementById('route-travel-mode-wrap').classList.remove('hidden');
 
             document.getElementById('route-modal-context').innerText = 'Navegação Interna • Visita à loja';
-            document.getElementById('route-modal-origin-label').innerText = '🟢 Saída:';
+            document.getElementById('route-modal-origin-label').innerText = `${ROUTE_TRAVEL_MODES[selectedStoreTravelMode].icon} Saída:`;
             document.getElementById('route-modal-title').innerText = 'Como chegar à Estação do Açaí';
             document.getElementById('route-modal-store-address').innerText = 'Sua localização atual (GPS)';
             document.getElementById('route-modal-dest').innerText = STORE_ADDRESS;
@@ -2664,8 +2788,8 @@
                 `Destino fixo da loja: ${STORE_ADDRESS}`;
             document.getElementById('route-coords-info').innerText =
                 'Sua localização será usada como origem quando você iniciar a navegação.';
-            document.getElementById('route-distance-badge').innerText = 'Pronto para iniciar';
-            document.getElementById('start-route-btn').innerText = '📍 Iniciar navegação';
+            document.getElementById('route-distance-badge').innerText = `${ROUTE_TRAVEL_MODES[selectedStoreTravelMode].icon} Pronto para iniciar`;
+            document.getElementById('start-route-btn').innerText = `📍 Iniciar rota ${ROUTE_TRAVEL_MODES[selectedStoreTravelMode].label}`;
             document.getElementById('start-route-btn').disabled = false;
             document.getElementById('motoboy-route-modal').classList.remove('hidden');
 
@@ -2680,6 +2804,27 @@
                 activeRouteBounds = null;
                 motoboyLeafletMap.setView([STORE_COORDS.lat, STORE_COORDS.lng], 15);
             }, 150);
+        }
+
+        function changeStoreTravelMode(mode) {
+            if (!Object.hasOwn(ROUTE_TRAVEL_MODES, mode)) return;
+            selectedStoreTravelMode = mode;
+            if (activeRouteMode !== 'store') return;
+
+            const routeMode = ROUTE_TRAVEL_MODES[mode];
+            document.getElementById('route-modal-origin-label').innerText = `${routeMode.icon} Saída:`;
+            document.getElementById('route-distance-badge').innerText = `${routeMode.icon} ${isMotoboyNavigationActive ? 'Atualizando rota...' : 'Pronto para iniciar'}`;
+            document.getElementById('start-route-btn').innerText = `📍 Iniciar rota ${routeMode.label}`;
+
+            if (isMotoboyNavigationActive && driverLocationMarker) {
+                const location = driverLocationMarker.getLatLng();
+                navigationRouteRequestId++;
+                navigationRouteRequestPending = false;
+                lastNavigationRouteOrigin = null;
+                driverLocationMarker.setIcon(createVehicleMarkerIcon(0));
+                driverLocationMarker.setPopupContent(`Sua localização atual ${routeMode.label}`);
+                refreshNavigationRoute({ lat: location.lat, lng: location.lng });
+            }
         }
 
         function recenterMotoboyRoute() {
