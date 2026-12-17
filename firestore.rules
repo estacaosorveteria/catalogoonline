@@ -11,60 +11,15 @@ service cloud.firestore {
         && request.auth.token.email == 'ianitalocorp@gmail.com';
     }
 
-    function validNewOrder(orderId) {
-      let data = request.resource.data;
-      return data.keys().hasAll([
-          'id', 'customerUid', 'customer', 'phone', 'rawPhone', 'mode',
-          'address', 'coords', 'itemsText', 'deliveryFee', 'total', 'paymentMethod',
-          'paymentStatus', 'payment', 'status', 'time', 'createdAt'
-        ])
-        && data.keys().hasOnly([
-          'id', 'customerUid', 'customer', 'phone', 'rawPhone', 'mode',
-          'address', 'coords', 'itemsText', 'deliveryFee', 'total', 'paymentMethod',
-          'paymentStatus', 'payment', 'status', 'time', 'createdAt'
-        ])
-        && data.id == orderId
-        && data.customerUid == request.auth.uid
-        && data.customer is string
-        && data.customer.size() > 0
-        && data.customer.size() <= 100
-        && data.phone is string
-        && data.phone.size() <= 20
-        && data.rawPhone is string
-        && data.rawPhone.size() <= 30
-        && data.mode in ['delivery', 'pickup']
-        && data.address is string
-        && data.address.size() <= 300
-        && (
-          (data.mode == 'pickup' && data.coords == null)
-          || (data.mode == 'delivery'
-            && data.coords is map
-            && data.coords.keys().hasAll(['lat', 'lng'])
-            && data.coords.lat is number
-            && data.coords.lat >= -90
-            && data.coords.lat <= 90
-            && data.coords.lng is number
-            && data.coords.lng >= -180
-            && data.coords.lng <= 180)
-        )
-        && data.itemsText is string
-        && data.itemsText.size() > 0
-        && data.itemsText.size() <= 2000
-        && data.deliveryFee is number
-        && data.deliveryFee == (data.mode == 'delivery' ? 4 : 0)
-        && data.total is number
-        && data.total > data.deliveryFee
-        && data.total <= 100000
-        && data.paymentMethod in ['Pix', 'Cartão', 'Dinheiro']
-        && data.payment is string
-        && data.payment.size() <= 150
-        && data.paymentStatus == (data.paymentMethod == 'Pix'
-          ? 'aguardando_conferencia'
-          : 'pagar_na_entrega')
-        && data.status == 'novo'
-        && data.time is string
-        && data.time.size() <= 5
-        && data.createdAt is timestamp;
+    function isActiveDriver() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/deliveryDrivers/$(request.auth.uid))
+        && get(/databases/$(database)/documents/deliveryDrivers/$(request.auth.uid)).data.active == true;
+    }
+
+    function isActiveDeliveryOrder() {
+      return resource.data.mode == 'delivery'
+        && resource.data.status in ['novo', 'preparo', 'pronto', 'em_entrega'];
     }
 
     function validOrderUpdate() {
@@ -91,16 +46,54 @@ service cloud.firestore {
             && data.payment == previous.payment)
           || (data.status == previous.status
             && previous.paymentStatus in ['aguardando_conferencia', 'pagar_na_entrega']
+            && previous.paymentMethod != 'Mercado Pago'
             && data.paymentStatus == 'confirmado')
         );
     }
 
+    function validDriverOrderUpdate() {
+      let data = request.resource.data;
+      let previous = resource.data;
+      let changed = data.diff(previous).affectedKeys();
+      return isActiveDriver()
+        && previous.mode == 'delivery'
+        && data.mode == previous.mode
+        && data.customerUid == previous.customerUid
+        && data.paymentMethod == previous.paymentMethod
+        && data.paymentStatus == previous.paymentStatus
+        && data.payment == previous.payment
+        && (
+          (previous.status == 'pronto'
+            && data.status == 'em_entrega'
+            && !previous.keys().hasAny(['driverUid'])
+            && data.driverUid == request.auth.uid
+            && data.driverAssignedAt == request.time
+            && changed.hasOnly(['status', 'driverUid', 'driverAssignedAt']))
+          || (previous.status == 'em_entrega'
+            && previous.driverUid == request.auth.uid
+            && data.status == 'entregue'
+            && data.driverUid == previous.driverUid
+            && data.driverAssignedAt == previous.driverAssignedAt
+            && data.deliveredAt == request.time
+            && changed.hasOnly(['status', 'deliveredAt']))
+        );
+    }
+
     match /orders/{orderId} {
-      allow create: if signedIn() && validNewOrder(orderId);
+      allow create: if false;
       allow get, list: if signedIn()
-        && (isMerchant() || resource.data.customerUid == request.auth.uid);
-      allow update: if isMerchant() && validOrderUpdate();
+        && (isMerchant()
+          || resource.data.customerUid == request.auth.uid
+          || (isActiveDriver() && isActiveDeliveryOrder()));
+      allow update: if (isMerchant() && validOrderUpdate()) || validDriverOrderUpdate();
       allow delete: if false;
+    }
+
+    match /deliveryDrivers/{driverUid} {
+      allow get: if signedIn()
+        && (isMerchant() || request.auth.uid == driverUid);
+      allow list: if isMerchant();
+      allow create, update, delete: if isMerchant();
     }
   }
 }
