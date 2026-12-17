@@ -47,6 +47,7 @@ service cloud.firestore {
           || (data.status == previous.status
             && previous.paymentStatus in ['aguardando_conferencia', 'pagar_na_entrega']
             && previous.paymentMethod != 'Mercado Pago'
+            && previous.paymentMethod != 'Pagar na entrega'
             && data.paymentStatus == 'confirmado')
         );
     }
@@ -60,11 +61,11 @@ service cloud.firestore {
         && data.mode == previous.mode
         && data.customerUid == previous.customerUid
         && data.paymentMethod == previous.paymentMethod
-        && data.paymentStatus == previous.paymentStatus
-        && data.payment == previous.payment
         && (
           (previous.status == 'pronto'
             && data.status == 'em_entrega'
+            && data.paymentStatus == previous.paymentStatus
+            && data.payment == previous.payment
             && !previous.keys().hasAny(['driverUid'])
             && data.driverUid == request.auth.uid
             && data.driverAssignedAt == request.time
@@ -75,7 +76,16 @@ service cloud.firestore {
             && data.driverUid == previous.driverUid
             && data.driverAssignedAt == previous.driverAssignedAt
             && data.deliveredAt == request.time
-            && changed.hasOnly(['status', 'deliveredAt']))
+            && (
+              (previous.paymentMethod == 'Pagar na entrega'
+                && previous.paymentStatus == 'pagar_na_entrega'
+                && data.paymentStatus == 'confirmado'
+                && data.payment == 'Pagamento recebido na entrega'
+                && changed.hasOnly(['status', 'deliveredAt', 'paymentStatus', 'payment']))
+              || (data.paymentStatus == previous.paymentStatus
+                && data.payment == previous.payment
+                && changed.hasOnly(['status', 'deliveredAt']))
+            ))
         );
     }
 
