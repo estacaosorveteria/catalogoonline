@@ -56,7 +56,7 @@
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <span class="flex items-center gap-2 font-medium">
                 <span class="w-2 h-2 rounded-full bg-energy-400 animate-pulse"></span>
-                <span><strong>Estação do Açaí</strong> • Alto Garças - MT • Gestão de Pedidos & Fluxo</span>
+                <span><strong>🎄 Estação do Açaí</strong> • Edição Especial de Natal • Alto Garças - MT</span>
             </span>
             <button onclick="toggleViewMode()" id="mode-switch-btn" class="bg-energy-400 hover:bg-energy-500 text-acai-900 px-3.5 py-1.5 rounded-lg font-bold transition-colors flex items-center gap-1.5 shadow-sm">
                 <span>📋</span> <span id="mode-switch-text">Painel de Produção & Caixa</span>
@@ -75,14 +75,8 @@
                 
                 <!-- Emblema Oficial Estação do Açaí -->
                 <div class="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
-                    <div class="w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-acai-900 border-[3px] border-energy-400 flex flex-col items-center justify-center p-1.5 shadow-xl shrink-0 relative">
-                        <img src="imagens/logo-estacao-acai.png" alt="Logo Estação do Açaí" class="w-full h-full object-contain rounded-full" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');">
-                        <div class="hidden flex-col items-center justify-center text-center w-full h-full px-1">
-                            <span class="text-[8px] sm:text-[9px] font-extrabold tracking-widest uppercase text-white leading-tight">ESTAÇÃO</span>
-                            <span class="text-[7px] sm:text-[8px] font-bold text-energy-400 leading-none my-0.5">DO</span>
-                            <span class="font-display text-lg sm:text-xl font-bold text-white leading-none tracking-tight">Açaí</span>
-                            <span class="text-[6.5px] sm:text-[7px] text-energy-400 italic leading-tight mt-0.5">energia que fica!</span>
-                        </div>
+                    <div class="w-24 h-16 sm:w-32 sm:h-20 lg:w-36 lg:h-24 rounded-2xl bg-acai-900 border-2 border-energy-400 p-0.5 shadow-xl shrink-0 ring-4 ring-white/10 overflow-hidden">
+                        <img src="imagens/logo-estacao-acai.png" alt="Logo natalina da Estação do Açaí" class="w-full h-full object-cover rounded-[0.8rem]">
                     </div>
 
                     <div class="min-w-0">
@@ -93,12 +87,12 @@
                             </span>
                         </div>
                         <p class="text-xs sm:text-sm text-energy-400 font-medium mt-0.5">
-                            "Sabor que vicia, qualidade que conquista!"
+                            "Sabor que vicia, energia que fica!"
                         </p>
                         <p class="text-[10px] sm:text-xs text-acai-100 mt-0.5 flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1">
                             <span>📍 Alto Garças - MT</span>
-                            <span class="font-bold text-energy-400">🛵 SEM TAXA DE ENTREGA!</span>
-                            <span>📱 (66) 99725-7296</span>
+                            <span class="font-bold text-energy-400">🛵 Entrega R$ 4,00</span>
+                            <a href="https://wa.me/5566997257296?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Esta%C3%A7%C3%A3o%20do%20A%C3%A7a%C3%AD." target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline" aria-label="Falar com a Estação do Açaí pelo WhatsApp">📱 (66) 99725-7296</a>
                         </p>
                     </div>
                 </div>
@@ -122,14 +116,14 @@
             </div>
         </header>
 
-        <!-- Barra Operacional: Modalidade de Pedido e Destaque Entrega Grátis -->
+        <!-- Barra Operacional: Modalidade de Pedido e Taxa de Entrega -->
         <section class="bg-white border-b border-slate-200">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 
-                <!-- Seletor Entrega Grátis vs Retirar no Balcão -->
+                <!-- Seletor Entrega vs Retirar no Balcão -->
                 <div class="inline-flex p-1 bg-acai-100 rounded-xl w-full md:w-auto">
                     <button onclick="setDeliveryMode('delivery')" id="btn-mode-delivery" class="flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-bold bg-acai-600 text-white shadow-2xs transition-all flex items-center justify-center gap-2">
-                        <span>🛵</span> Entrega Grátis (Alto Garças)
+                        <span>🛵</span> Entrega R$ 4,00 (Alto Garças)
                     </button>
                     <button onclick="setDeliveryMode('pickup')" id="btn-mode-pickup" class="flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold text-acai-800 hover:text-acai-900 transition-all flex items-center justify-center gap-2">
                         <span>🏪</span> Retirar no Balcão (Fila Rápida)
@@ -143,6 +137,26 @@
                     <span class="text-leaf-600">✔ MAIS ENERGIA</span>
                     <span>•</span>
                     <span class="text-leaf-600">✔ MAIS SABOR</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="border-b border-acai-100 bg-acai-50">
+            <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                <div class="flex min-w-0 items-start gap-3">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-energy-100 text-xl" aria-hidden="true">📍</span>
+                    <div class="min-w-0">
+                        <h2 class="font-display text-base font-bold text-acai-900">Quer tomar seu açaí aqui na loja?</h2>
+                        <address class="mt-0.5 text-xs not-italic leading-relaxed text-slate-600">Abaixo do Posto Monte Sinai, Av. 7 de Setembro, 1226 - Centro, Alto Garças - MT, 78770-000</address>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
+                    <button type="button" onclick="openStoreRouteModal()" class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-acai-600 px-3 py-2 text-xs font-extrabold text-energy-400 shadow-sm transition-colors hover:bg-acai-800" aria-label="Traçar rota até a Estação do Açaí dentro do sistema">
+                        📍 Traçar rota
+                    </button>
+                    <a href="https://wa.me/5566997257296?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Esta%C3%A7%C3%A3o%20do%20A%C3%A7a%C3%AD." target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-leaf-500 px-3 py-2 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-leaf-600" aria-label="Conversar com a Estação do Açaí no WhatsApp">
+                        💬 WhatsApp
+                    </a>
                 </div>
             </div>
         </section>
@@ -182,7 +196,7 @@
                     <p class="text-sm text-slate-600">Escolha o tamanho e personalize com frutas, acompanhamentos e adicionais premium.</p>
                 </div>
                 <span class="text-xs font-extrabold uppercase tracking-wider bg-leaf-100 text-leaf-600 px-3 py-1.5 rounded-lg self-start">
-                    🚚 Taxa de Entrega: R$ 0,00
+                    🚚 Taxa de entrega: R$ 4,00
                 </span>
             </div>
 
@@ -467,13 +481,13 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MODAL DE ROTA DO MOTOBOY (MAPA INTERATIVO 100% DENTRO DA INTERFACE)   -->
+    <!-- MODAL DE NAVEGAÇÃO INTERNA (MAPA INTERATIVO DENTRO DA INTERFACE)     -->
     <!-- ===================================================================== -->
-    <div id="motoboy-route-modal" class="fixed inset-0 bg-acai-900/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div id="motoboy-route-modal" class="fixed inset-0 bg-acai-900/80 backdrop-blur-xs z-[70] hidden flex items-center justify-center p-3 sm:p-4">
         <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-t-4 border-energy-400 flex flex-col max-h-[92vh]">
             <div class="p-4 sm:p-5 bg-acai-900 text-white flex items-center justify-between gap-3">
                 <div>
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-energy-400">Navegação Interna • Motoboy</span>
+                    <span id="route-modal-context" class="text-[10px] font-extrabold uppercase tracking-wider text-energy-400">Navegação Interna • Motoboy</span>
                     <h3 id="route-modal-title" class="font-display text-lg sm:text-xl font-bold">Trajeto até o Cliente</h3>
                 </div>
                 <button onclick="closeMotoboyRouteModal()" class="p-2 rounded-xl hover:bg-acai-800 text-energy-400 font-bold">✕</button>
@@ -481,7 +495,7 @@
 
             <div class="p-3.5 bg-acai-50 border-b border-acai-100 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div class="space-y-0.5">
-                    <p class="font-bold text-acai-900">🟣 Saída: <span id="route-modal-store-address" class="font-normal text-slate-600">Estação do Açaí</span></p>
+                    <p class="font-bold text-acai-900"><span id="route-modal-origin-label">🟣 Saída:</span> <span id="route-modal-store-address" class="font-normal text-slate-600">Estação do Açaí</span></p>
                     <p class="font-bold text-acai-900">🏁 Destino: <span id="route-modal-dest" class="font-semibold text-acai-600">Endereço do Cliente</span></p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -494,7 +508,7 @@
                 <div id="motoboy-leaflet-map" class="w-full h-full z-10"></div>
                 <div id="navigation-guidance" class="hidden absolute top-3 left-3 right-3 z-[1000] rounded-2xl bg-white/95 p-3 shadow-xl border border-acai-100">
                     <p class="text-[10px] font-extrabold uppercase tracking-wide text-acai-600">Próxima instrução</p>
-                    <p id="navigation-instruction" class="mt-1 text-sm font-bold text-acai-900">Aguardando localização do entregador...</p>
+                    <p id="navigation-instruction" class="mt-1 text-sm font-bold text-acai-900">Aguardando localização...</p>
                     <p id="navigation-step-distance" class="mt-1 text-xs font-semibold text-slate-500"></p>
                     <p id="navigation-destination" class="mt-2 border-t border-slate-200 pt-2 text-[11px] font-semibold text-rose-700"></p>
                 </div>
@@ -622,7 +636,7 @@
                 </div>
                 <div class="flex justify-between text-leaf-600 font-semibold" id="summary-fee-row">
                     <span>Taxa de entrega (Alto Garças)</span>
-                    <span id="summary-fee">GRÁTIS</span>
+                    <span id="summary-fee">R$ 4,00</span>
                 </div>
                 <div class="flex justify-between font-bold text-base text-acai-900 pt-2 border-t border-slate-200">
                     <span>Total a pagar</span>
@@ -634,6 +648,73 @@
             </button>
         </div>
     </aside>
+
+    <!-- Assistente contextual Açaizinho -->
+    <div id="virtual-assistant" class="fixed bottom-4 right-4 z-[60] flex flex-col items-end gap-3">
+        <section id="virtual-assistant-panel" class="hidden w-80 max-w-[calc(100vw-2rem)] max-h-[75vh] overflow-hidden rounded-3xl bg-white shadow-2xl border border-acai-100 flex-col" role="dialog" aria-modal="false" aria-labelledby="virtual-assistant-title">
+            <div class="flex items-center justify-between gap-3 bg-acai-900 px-4 py-3 text-white">
+                <div class="flex items-center gap-2.5">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full border border-energy-400 bg-acai-600">
+                        <svg viewBox="0 0 80 80" class="h-9 w-9" aria-hidden="true">
+                            <path d="M17 33h46l-5 25c-1 6-7 10-18 10S23 64 22 58l-5-25Z" fill="#6B3B87" stroke="#E8C9F0" stroke-width="2" />
+                            <path d="M18 34h44" stroke="#F3C64F" stroke-width="5" stroke-linecap="round" />
+                            <path d="M31 31c-5-7-11-8-16-6 2 6 8 10 15 10m18-6c4-7 11-9 16-6-2 6-7 10-15 11" fill="#6C9C4B" stroke="#B6D98A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <circle cx="31" cy="27" r="8" fill="#582B75" />
+                            <circle cx="43" cy="23" r="9" fill="#75418D" />
+                            <circle cx="54" cy="28" r="7" fill="#582B75" />
+                            <path d="M29 12c8-8 21-7 29-1l7 14c-8-3-15-2-22 2-4-7-9-11-16-12Z" fill="#C93636" stroke="#F6D6D6" stroke-width="2" stroke-linejoin="round" />
+                            <path d="m27 14 29 1 4 7-29 1Z" fill="#FFF8EC" />
+                            <circle cx="65" cy="25" r="5" fill="#FFF8EC" />
+                            <ellipse cx="32" cy="44" rx="2.2" ry="3" fill="#FFF8EC" />
+                            <ellipse cx="49" cy="44" rx="2.2" ry="3" fill="#FFF8EC" />
+                            <path d="M35 51c3 4 8 4 11 0" fill="none" stroke="#FFF8EC" stroke-width="2" stroke-linecap="round" />
+                            <circle cx="27" cy="50" r="2" fill="#E9A0C0" />
+                            <circle cx="54" cy="50" r="2" fill="#E9A0C0" />
+                        </svg>
+                    </span>
+                    <div>
+                        <h2 id="virtual-assistant-title" class="font-display text-base font-bold">Açaizinho</h2>
+                        <p class="text-[10px] text-energy-400">Seu guia da Estação</p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleVirtualAssistant(false)" class="rounded-lg p-2 text-slate-300 hover:bg-acai-800 hover:text-white" aria-label="Fechar assistente">✕</button>
+            </div>
+            <div id="virtual-assistant-chat" class="min-h-0 flex-1 space-y-3 overflow-y-auto bg-acai-50/70 p-3" role="log" aria-live="polite" aria-relevant="additions"></div>
+            <div class="border-t border-slate-100 bg-white p-3">
+                <div class="mb-2 flex flex-wrap gap-1.5">
+                    <button type="button" onclick="askVirtualAssistant('Como uso esta tela?')" class="rounded-full bg-acai-100 px-2.5 py-1 text-[10px] font-bold text-acai-800 hover:bg-acai-200">Dica desta tela</button>
+                    <button type="button" onclick="askVirtualAssistant('Como faço um pedido?')" class="rounded-full bg-energy-100 px-2.5 py-1 text-[10px] font-bold text-acai-900 hover:bg-energy-400">Fazer pedido</button>
+                    <button type="button" onclick="askVirtualAssistant('Como funciona a entrega?')" class="rounded-full bg-leaf-100 px-2.5 py-1 text-[10px] font-bold text-leaf-600 hover:bg-leaf-500 hover:text-white">Entrega</button>
+                </div>
+                <form class="flex items-center gap-2" onsubmit="sendVirtualAssistantMessage(event)">
+                    <label class="sr-only" for="virtual-assistant-input">Pergunte ao Açaizinho</label>
+                    <input id="virtual-assistant-input" type="text" maxlength="240" autocomplete="off" placeholder="Escreva sua dúvida..." class="min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-acai-600 focus:outline-none">
+                    <button type="submit" class="rounded-xl bg-acai-600 px-3 py-2 text-xs font-extrabold text-energy-400 hover:bg-acai-800" aria-label="Enviar pergunta">Enviar</button>
+                </form>
+                <p class="mt-2 text-center text-[9px] text-slate-400">Ajuda pronta para esta aplicação. Suas mensagens não são enviadas a terceiros.</p>
+            </div>
+        </section>
+
+        <button id="virtual-assistant-toggle" type="button" onclick="toggleVirtualAssistant()" class="group relative flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-energy-400 bg-acai-900 shadow-xl ring-4 ring-white/70 transition-transform hover:scale-105 active:scale-95" aria-label="Abrir assistente Açaizinho" aria-controls="virtual-assistant-panel" aria-expanded="false">
+            <svg viewBox="0 0 80 80" class="h-14 w-14" role="img" aria-label="Personagem Açaizinho, um copo de açaí sorridente com gorro de Natal">
+                <path d="M17 33h46l-5 25c-1 6-7 10-18 10S23 64 22 58l-5-25Z" fill="#6B3B87" stroke="#E8C9F0" stroke-width="2" />
+                <path d="M18 34h44" stroke="#F3C64F" stroke-width="5" stroke-linecap="round" />
+                <path d="M31 31c-5-7-11-8-16-6 2 6 8 10 15 10m18-6c4-7 11-9 16-6-2 6-7 10-15 11" fill="#6C9C4B" stroke="#B6D98A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="31" cy="27" r="8" fill="#582B75" />
+                <circle cx="43" cy="23" r="9" fill="#75418D" />
+                <circle cx="54" cy="28" r="7" fill="#582B75" />
+                <path d="M29 11c9-9 22-7 30-1l8 15c-8-3-15-2-23 2-4-7-8-11-15-12Z" fill="#C93636" stroke="#F6D6D6" stroke-width="2" stroke-linejoin="round" />
+                <path d="m27 13 30 1 4 7-30 1Z" fill="#FFF8EC" />
+                <circle cx="67" cy="25" r="5" fill="#FFF8EC" />
+                <ellipse cx="32" cy="44" rx="2.5" ry="3.5" fill="#FFF8EC" />
+                <ellipse cx="49" cy="44" rx="2.5" ry="3.5" fill="#FFF8EC" />
+                <path d="M35 51c3 4 8 4 11 0" fill="none" stroke="#FFF8EC" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="27" cy="50" r="2.5" fill="#E9A0C0" />
+                <circle cx="54" cy="50" r="2.5" fill="#E9A0C0" />
+            </svg>
+            <span class="absolute -right-0.5 -top-0.5 h-4 w-4 rounded-full border-2 border-white bg-leaf-500" aria-hidden="true"></span>
+        </button>
+    </div>
 
     <!-- Notificação Toast -->
     <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-acai-900 text-energy-400 border border-energy-400/30 px-5 py-3 rounded-xl shadow-xl text-sm font-bold z-50 opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
@@ -650,6 +731,7 @@
         const CUSTOMER_GPS_TARGET_ACCURACY_METERS = 40;
         const CUSTOMER_GPS_MAX_ACCEPTABLE_ACCURACY_METERS = 100;
         const CUSTOMER_GPS_TIMEOUT_MS = 20000;
+        const DELIVERY_FEE = 4;
 
         const acaiIncludedToppings = [
             'Leite em pó',
@@ -703,6 +785,7 @@
         let activeRouteBounds = null;
         let activeRouteOrderId = null;
         let activeRouteDestination = null;
+        let activeRouteMode = 'delivery';
         let driverLocationWatchId = null;
         let lastNavigationRouteOrigin = null;
         let lastNavigationRouteRequestAt = 0;
@@ -712,6 +795,39 @@
         let isMotoboyNavigationActive = false;
 
         let storeOrders = [];
+        let virtualAssistantHasOpened = false;
+        let virtualAssistantContextKey = '';
+
+        const assistantCategoryGuides = {
+            todos: {
+                name: 'cardápio completo',
+                message: 'Aqui você encontra todas as categorias. Toque numa categoria para filtrar o cardápio e depois escolha um produto para ver os detalhes.'
+            },
+            acai: {
+                name: 'açaí',
+                message: 'Escolha o tamanho do açaí, toque em Montar e selecione acompanhamentos. Os adicionais premium são opcionais e aparecem com seus preços.'
+            },
+            batidas: {
+                name: 'batidas',
+                message: 'Escolha o tamanho da batida, personalize os adicionais se quiser e toque em Adicionar para colocar na sacola.'
+            },
+            copos: {
+                name: 'copos e linha kids',
+                message: 'Esta categoria reúne as porções de 180 ml. Abra um produto para conferir os detalhes e adicionar à sacola.'
+            },
+            especiais: {
+                name: 'especiais',
+                message: 'Aqui está o pote de 1 litro. Toque no produto para conferir as opções, quantidade e adicionar ao pedido.'
+            },
+            picoles: {
+                name: 'picolés',
+                message: 'Escolha um picolé e selecione um dos sabores disponíveis antes de adicionar à sacola.'
+            },
+            sorvetes: {
+                name: 'sorvete self-service',
+                message: 'O sorvete é vendido por quilo. Escolha o sabor no cartão do produto; o preço exibido é por kg.'
+            }
+        };
 
         function formatBRL(value) {
             return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -719,6 +835,169 @@
 
         function formatOrderNumber(id) {
             return String(id).slice(0, 6).toUpperCase();
+        }
+
+        function getVirtualAssistantContext() {
+            const isVisible = id => {
+                const element = document.getElementById(id);
+                return Boolean(element && !element.classList.contains('hidden'));
+            };
+
+            if (isVisible('motoboy-route-modal')) {
+                return {
+                    key: `route-${isMotoboyNavigationActive ? 'active' : 'ready'}`,
+                    message: isMotoboyNavigationActive
+                        ? 'A navegação está ativa dentro do sistema. O ponto vermelho é o cliente; o GPS verde acompanha o entregador. A rota é recalculada conforme o aparelho se desloca.'
+                        : 'Confira se o destino é o endereço do cliente e toque em Iniciar rota. Permita o GPS para acompanhar o entregador sem sair do sistema.'
+                };
+            }
+
+            if (isVisible('payment-gate-modal')) {
+                return {
+                    key: 'payment-confirmation',
+                    message: `Confira o total antes de confirmar. ${deliveryMode === 'delivery' ? 'Ele inclui a taxa de entrega de R$ 4,00.' : 'A retirada no balcão não tem taxa.'} No Pix, copie a chave e aguarde a loja confirmar o recebimento.`
+                };
+            }
+
+            if (isVisible('order-tracking-modal')) {
+                return {
+                    key: 'order-tracking',
+                    message: 'Nesta tela você acompanha o pedido: recebido, em preparo e pronto/saindo para entrega. O botão do pedido também fica no cabeçalho.'
+                };
+            }
+
+            if (isVisible('product-modal')) {
+                const title = document.getElementById('modal-title').innerText;
+                const isFlavorSelection = !document.getElementById('modal-flavors-section').classList.contains('hidden');
+                return {
+                    key: `product-${title}`,
+                    message: isFlavorSelection
+                        ? `Você está escolhendo ${title}. Selecione um sabor, ajuste a quantidade e toque em Adicionar.`
+                        : `Você está montando ${title}. Escolha os acompanhamentos, confira os adicionais pagos se desejar e toque em Adicionar.`
+                };
+            }
+
+            const cartDrawer = document.getElementById('cart-drawer');
+            if (cartDrawer && !cartDrawer.classList.contains('translate-x-full')) {
+                return cart.length === 0
+                    ? {
+                        key: 'cart-empty',
+                        message: 'Sua sacola ainda está vazia. Feche esta lateral, escolha uma categoria e toque em Montar ou Escolher num produto.'
+                    }
+                    : {
+                        key: `cart-${deliveryMode}-${cart.length}`,
+                        message: `Revise os itens, preencha nome e WhatsApp e escolha entrega ou retirada. ${deliveryMode === 'delivery' ? 'A entrega custa R$ 4,00; informe o endereço pelo GPS ou marque o pino no mapa.' : 'A retirada no balcão não tem taxa.'} Depois selecione a forma de pagamento.`
+                    };
+            }
+
+            if (isVisible('merchant-view')) {
+                if (isVisible('merchant-auth-panel')) {
+                    return {
+                        key: 'merchant-login',
+                        message: 'Esta área é exclusiva da loja. Entre com a conta autorizada para acessar os pedidos, a produção e o caixa.'
+                    };
+                }
+                return {
+                    key: 'merchant-board',
+                    message: 'No painel, acompanhe os pedidos nas colunas Novos, Em preparo e Prontos. Confira o Pix antes de iniciar a produção; em pedidos de entrega, use Abrir Rota de Entrega Aqui.'
+                };
+            }
+
+            const category = assistantCategoryGuides[currentCategory] || assistantCategoryGuides.todos;
+            return {
+                key: `menu-${currentCategory}-${deliveryMode}`,
+                message: `${category.message} ${deliveryMode === 'delivery' ? 'Entrega em Alto Garças: R$ 4,00.' : 'Retirada no balcão: sem taxa.'}`
+            };
+        }
+
+        function appendVirtualAssistantMessage(message, sender) {
+            const chat = document.getElementById('virtual-assistant-chat');
+            const bubble = document.createElement('div');
+            bubble.className = sender === 'user'
+                ? 'ml-auto max-w-[88%] rounded-2xl rounded-br-md bg-acai-600 px-3 py-2 text-xs leading-relaxed text-white'
+                : 'mr-auto max-w-[92%] rounded-2xl rounded-bl-md border border-acai-100 bg-white px-3 py-2 text-xs leading-relaxed text-slate-700 shadow-sm';
+            bubble.textContent = message;
+            chat.appendChild(bubble);
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        function refreshVirtualAssistantContext() {
+            const panel = document.getElementById('virtual-assistant-panel');
+            if (!panel || panel.classList.contains('hidden')) return;
+
+            const context = getVirtualAssistantContext();
+            if (context.key === virtualAssistantContextKey) return;
+            appendVirtualAssistantMessage(context.message, 'assistant');
+            virtualAssistantContextKey = context.key;
+        }
+
+        function toggleVirtualAssistant(forceOpen) {
+            const panel = document.getElementById('virtual-assistant-panel');
+            const button = document.getElementById('virtual-assistant-toggle');
+            const open = typeof forceOpen === 'boolean'
+                ? forceOpen
+                : panel.classList.contains('hidden');
+
+            panel.classList.toggle('hidden', !open);
+            button.setAttribute('aria-expanded', String(open));
+            button.setAttribute('aria-label', open ? 'Fechar assistente Açaizinho' : 'Abrir assistente Açaizinho');
+
+            if (open) {
+                if (!virtualAssistantHasOpened) {
+                    appendVirtualAssistantMessage('Oi! Eu sou o Açaizinho 🎄 Posso mostrar como usar cada parte do sistema. Pergunte ou escolha uma dica.', 'assistant');
+                    virtualAssistantHasOpened = true;
+                }
+                refreshVirtualAssistantContext();
+                document.getElementById('virtual-assistant-input').focus();
+            } else {
+                button.focus();
+            }
+        }
+
+        function getVirtualAssistantAnswer(question) {
+            const normalized = String(question).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const context = getVirtualAssistantContext();
+
+            if (/onde fica|visitar|loja fisica|ir ate a loja|localizacao da loja|endereco da loja/.test(normalized)) {
+                return `A Estação do Açaí fica em ${STORE_ADDRESS}. Toque em Traçar rota para ver o caminho e as instruções aqui mesmo no sistema, ou em WhatsApp para falar com a loja.`;
+            }
+            if (context.key.startsWith('route-') && /rota|gps|mapa|entregador/.test(normalized)) {
+                return context.message;
+            }
+            if (/acompan|rastre|status|andamento/.test(normalized)) {
+                return 'Depois de confirmar o pedido, toque no botão com o número do pedido no cabeçalho. Ali você acompanha o recebimento, o preparo e a entrega ou retirada.';
+            }
+            if (/entreg|taxa|gps|localiz|endereco|mapa/.test(normalized)) {
+                return 'Para receber, escolha Entrega R$ 4,00 e defina o endereço pelo GPS ou pelo pino no mapa. Para retirar na loja, escolha Retirar no Balcão e não há taxa.';
+            }
+            if (/pix|pagamento|cartao|dinheiro|troco/.test(normalized)) {
+                return 'No checkout, escolha Pix, cartão ou dinheiro. O Pix deve ser conferido pela loja antes do preparo; cartão e dinheiro são pagos na entrega ou retirada.';
+            }
+            if (/fazer.*pedido|comprar|pedido/.test(normalized) && !/painel|loja|producao/.test(normalized)) {
+                return 'Para pedir: escolha uma categoria, abra um produto, personalize e toque em Adicionar. Depois revise a sacola, informe seus dados e escolha entrega ou retirada e a forma de pagamento.';
+            }
+            if (/painel|loja|producao|caixa|entregador|rota/.test(normalized)) {
+                return 'O painel da loja é acessado pelo botão no topo e exige a conta autorizada. Os pedidos passam por Novos, Em preparo e Prontos; a rota do entregador abre no próprio sistema.';
+            }
+            if (/tela|aba|categoria|dica|aqui/.test(normalized)) {
+                return context.message;
+            }
+            return `Posso orientar sobre cardápio, personalização, entrega, pagamento, acompanhamento e painel da loja. ${context.message}`;
+        }
+
+        function askVirtualAssistant(question) {
+            appendVirtualAssistantMessage(question, 'user');
+            appendVirtualAssistantMessage(getVirtualAssistantAnswer(question), 'assistant');
+            virtualAssistantContextKey = getVirtualAssistantContext().key;
+        }
+
+        function sendVirtualAssistantMessage(event) {
+            event.preventDefault();
+            const input = document.getElementById('virtual-assistant-input');
+            const question = input.value.trim();
+            if (!question) return;
+            input.value = '';
+            askVirtualAssistant(question);
         }
 
         function showToast(msg) {
@@ -769,6 +1048,7 @@
                     'Esta conta não está autorizada como conta da loja. Confira o e-mail configurado.';
                 document.getElementById('merchant-auth-error').classList.remove('hidden');
             }
+            refreshVirtualAssistantContext();
         };
 
         window.handleFirebaseOrders = function (orders, isMerchant) {
@@ -1064,6 +1344,7 @@
                 addressFields.classList.add('hidden');
                 feeRow.classList.add('hidden');
             }
+            updateCartUI();
         }
 
         function filterMenu(category, btnEl) {
@@ -1349,11 +1630,18 @@
             const checkoutForm = document.getElementById('checkout-form');
             const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
             const subtotal = cart.reduce((acc, i) => acc + (i.unitPrice * i.qty), 0);
+            const deliveryFee = cart.length > 0 && deliveryMode === 'delivery' ? DELIVERY_FEE : 0;
+            const total = subtotal + deliveryFee;
 
             document.getElementById('header-cart-count').innerText = totalItems;
-            document.getElementById('header-cart-total').innerText = formatBRL(subtotal);
+            document.getElementById('header-cart-total').innerText = formatBRL(total);
             document.getElementById('summary-subtotal').innerText = formatBRL(subtotal);
-            document.getElementById('summary-total').innerText = formatBRL(subtotal);
+            document.getElementById('summary-fee').innerText = formatBRL(deliveryFee);
+            document.getElementById('summary-fee-row').classList.toggle(
+                'hidden',
+                deliveryFee === 0
+            );
+            document.getElementById('summary-total').innerText = formatBRL(total);
 
             if (cart.length === 0) {
                 checkoutForm.classList.add('hidden');
@@ -1678,6 +1966,8 @@
             }
 
             const subtotal = cart.reduce((acc, i) => acc + (i.unitPrice * i.qty), 0);
+            const deliveryFee = deliveryMode === 'delivery' ? DELIVERY_FEE : 0;
+            const total = subtotal + deliveryFee;
             const paymentMethod = payment.startsWith('Pix')
                 ? 'Pix'
                 : (payment.startsWith('Cartão') ? 'Cartão' : 'Dinheiro');
@@ -1697,13 +1987,14 @@
                     : 'Retirar no Balcão',
                 coords: deliveryMode === 'delivery' ? currentCustomerLocation : null,
                 itemsText,
-                total: subtotal,
+                deliveryFee,
+                total,
                 paymentMethod,
                 payment: payment === 'Dinheiro' && change ? `Dinheiro (Troco p/ ${change})` : payment
             };
             pendingOrderRequestId = null;
 
-            document.getElementById('gate-total-amount').innerText = formatBRL(subtotal);
+            document.getElementById('gate-total-amount').innerText = formatBRL(total);
             document.getElementById('gate-payment-method').innerText = pendingOrderDraft.payment;
             document.getElementById('gate-confirm-btn-label').innerText = paymentMethod === 'Pix'
                 ? '✅ Confirmar Pedido • Pix aguardando conferência'
@@ -1809,7 +2100,9 @@
                     ? 'A equipe precisa confirmar o recebimento do Pix antes de iniciar o preparo.'
                     : 'O pagamento será realizado na entrega ou retirada.');
             document.getElementById('track-delivery-info').innerText =
-                order.mode === 'delivery' ? `🛵 Entrega Grátis: ${order.address}` : '🏪 Retirar no Balcão (Estação do Açaí)';
+                order.mode === 'delivery'
+                    ? `🛵 Entrega: ${order.address}${order.deliveryFee ? ` • Taxa ${formatBRL(order.deliveryFee)}` : ''}`
+                    : '🏪 Retirar no Balcão (Estação do Açaí)';
             document.getElementById('track-items-list').innerText = order.itemsText;
             document.getElementById('track-payment-badge').innerText = `💳 ${order.payment}`;
             document.getElementById('track-phone-label').innerText = `WhatsApp cadastrado: ${order.rawPhone || order.phone}`;
@@ -1858,6 +2151,7 @@
             }
 
             document.getElementById('order-tracking-modal').classList.remove('hidden');
+            refreshVirtualAssistantContext();
         }
 
         function closeOrderTrackingModal() {
@@ -1875,6 +2169,7 @@
                 `Atualização do seu *Pedido #${formatOrderNumber(order.id)}*:\n` +
                 `${statusMsg}\n\n` +
                 `*Resumo:* ${order.itemsText}\n` +
+                `${order.deliveryFee ? `*Taxa de entrega:* ${formatBRL(order.deliveryFee)}\n` : ''}` +
                 `*Total:* ${formatBRL(order.total)} (${order.payment})\n\n` +
                 `_Sabor que vicia, energia que fica!_`;
 
@@ -1940,6 +2235,7 @@
                                 <p class="font-bold text-slate-800">${escapeHtml(order.customer)} <span class="font-normal text-slate-500">(${escapeHtml(order.phone)})</span></p>
                                 <p class="text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100">${escapeHtml(order.itemsText)}</p>
                                 <p class="font-semibold text-acai-700">${order.mode === 'delivery' ? `🛵 ${escapeHtml(order.address)}` : '🏪 Retirar no Balcão'}</p>
+                                ${order.deliveryFee ? `<p class="text-slate-500">Taxa de entrega: ${formatBRL(order.deliveryFee)}</p>` : ''}
                             </div>
                             <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
                                 <span class="font-bold text-leaf-600">${escapeHtml(order.payment)}</span>
@@ -2108,6 +2404,7 @@
                 return;
             }
 
+            const locationLabel = activeRouteMode === 'store' ? 'Sua localização atual' : 'Localização atual do entregador';
             if (!driverLocationMarker) {
                 driverLocationMarker = L.circleMarker([coords.lat, coords.lng], {
                     radius: 9,
@@ -2115,7 +2412,7 @@
                     weight: 3,
                     fillColor: '#16a34a',
                     fillOpacity: 1
-                }).bindPopup('Localização atual do entregador').addTo(motoboyLeafletMap);
+                }).bindPopup(locationLabel).addTo(motoboyLeafletMap);
             } else {
                 driverLocationMarker.setLatLng([coords.lat, coords.lng]);
             }
@@ -2174,10 +2471,10 @@
                 updateNavigationGuidance(guidance.text, guidance.distance);
                 const minutes = Math.max(1, Math.round(route.duration / 60));
                 document.getElementById('route-distance-badge').innerText =
-                    `🛵 ${formatRouteDistance(route.distance)} • ~${minutes} min`;
+                    `${activeRouteMode === 'store' ? '📍' : '🛵'} ${formatRouteDistance(route.distance)} • ~${minutes} min`;
             } catch (error) {
                 if (requestId !== navigationRouteRequestId || !isMotoboyNavigationActive) return;
-                console.error('Não foi possível recalcular a rota do entregador:', error);
+                console.error('Não foi possível recalcular a rota:', error);
                 updateNavigationGuidance('Não foi possível atualizar a rota. Verifique a conexão.', 0);
                 document.getElementById('route-distance-badge').innerText = 'Rota indisponível';
             } finally {
@@ -2218,7 +2515,12 @@
             stopMotoboyNavigation();
             isMotoboyNavigationActive = true;
             document.getElementById('navigation-guidance').classList.remove('hidden');
-            updateNavigationGuidance('Buscando a localização do entregador...', 0);
+            updateNavigationGuidance(
+                activeRouteMode === 'store'
+                    ? 'Buscando sua localização atual...'
+                    : 'Buscando a localização do entregador...',
+                0
+            );
             document.getElementById('start-route-btn').classList.add('hidden');
             document.getElementById('stop-route-btn').classList.remove('hidden');
 
@@ -2271,7 +2573,9 @@
             if (!order) return;
 
             stopMotoboyNavigation();
+            activeRouteMode = 'delivery';
             activeRouteOrderId = String(order.id);
+            document.getElementById('start-route-btn').innerText = '🛵 Iniciar rota';
             const rawCoords = order.coords;
             activeRouteDestination = rawCoords
                 && typeof rawCoords.lat === 'number'
@@ -2281,6 +2585,8 @@
                 ? { lat: rawCoords.lat, lng: rawCoords.lng }
                 : null;
 
+            document.getElementById('route-modal-context').innerText = 'Navegação Interna • Motoboy';
+            document.getElementById('route-modal-origin-label').innerText = '🟣 Saída:';
             document.getElementById('route-modal-title').innerText =
                 `Rota Pedido #${formatOrderNumber(order.id)} • ${order.customer}`;
             document.getElementById('route-modal-dest').innerText = order.address;
@@ -2343,6 +2649,39 @@
             }, 150);
         }
 
+        function openStoreRouteModal() {
+            stopMotoboyNavigation();
+            activeRouteMode = 'store';
+            activeRouteOrderId = 'store';
+            activeRouteDestination = { lat: STORE_COORDS.lat, lng: STORE_COORDS.lng };
+
+            document.getElementById('route-modal-context').innerText = 'Navegação Interna • Visita à loja';
+            document.getElementById('route-modal-origin-label').innerText = '🟢 Saída:';
+            document.getElementById('route-modal-title').innerText = 'Como chegar à Estação do Açaí';
+            document.getElementById('route-modal-store-address').innerText = 'Sua localização atual (GPS)';
+            document.getElementById('route-modal-dest').innerText = STORE_ADDRESS;
+            document.getElementById('navigation-destination').innerText =
+                `Destino fixo da loja: ${STORE_ADDRESS}`;
+            document.getElementById('route-coords-info').innerText =
+                'Sua localização será usada como origem quando você iniciar a navegação.';
+            document.getElementById('route-distance-badge').innerText = 'Pronto para iniciar';
+            document.getElementById('start-route-btn').innerText = '📍 Iniciar navegação';
+            document.getElementById('start-route-btn').disabled = false;
+            document.getElementById('motoboy-route-modal').classList.remove('hidden');
+
+            setTimeout(() => {
+                if (activeRouteMode !== 'store' || activeRouteOrderId !== 'store' || !ensureMotoboyMap()) return;
+                if (motoboyRouteLayer) motoboyLeafletMap.removeLayer(motoboyRouteLayer);
+
+                const storeMarker = L.marker([STORE_COORDS.lat, STORE_COORDS.lng])
+                    .bindPopup(`<b>Estação do Açaí</b><br>${escapeHtml(STORE_ADDRESS)}`)
+                    .addTo(motoboyLeafletMap);
+                motoboyRouteLayer = storeMarker;
+                activeRouteBounds = null;
+                motoboyLeafletMap.setView([STORE_COORDS.lat, STORE_COORDS.lng], 15);
+            }, 150);
+        }
+
         function recenterMotoboyRoute() {
             if (!motoboyLeafletMap) return;
             if (isMotoboyNavigationActive && driverLocationMarker) {
@@ -2354,8 +2693,10 @@
 
         function closeMotoboyRouteModal() {
             activeRouteOrderId = null;
-            activeRouteDestination = null;
             stopMotoboyNavigation();
+            activeRouteMode = 'delivery';
+            activeRouteDestination = null;
+            document.getElementById('start-route-btn').innerText = '🛵 Iniciar rota';
             document.getElementById('motoboy-route-modal').classList.add('hidden');
         }
 
@@ -2367,6 +2708,10 @@
                 renderMenu();
                 updateCartUI();
                 renderMerchantBoard();
+                document.addEventListener('click', event => {
+                    if (event.target instanceof Element && event.target.closest('#virtual-assistant')) return;
+                    window.setTimeout(refreshVirtualAssistantContext, 0);
+                });
             } catch (err) {
                 console.error('Erro ao inicializar Estação do Açaí:', err);
             }

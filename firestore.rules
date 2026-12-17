@@ -15,12 +15,12 @@ service cloud.firestore {
       let data = request.resource.data;
       return data.keys().hasAll([
           'id', 'customerUid', 'customer', 'phone', 'rawPhone', 'mode',
-          'address', 'coords', 'itemsText', 'total', 'paymentMethod',
+          'address', 'coords', 'itemsText', 'deliveryFee', 'total', 'paymentMethod',
           'paymentStatus', 'payment', 'status', 'time', 'createdAt'
         ])
         && data.keys().hasOnly([
           'id', 'customerUid', 'customer', 'phone', 'rawPhone', 'mode',
-          'address', 'coords', 'itemsText', 'total', 'paymentMethod',
+          'address', 'coords', 'itemsText', 'deliveryFee', 'total', 'paymentMethod',
           'paymentStatus', 'payment', 'status', 'time', 'createdAt'
         ])
         && data.id == orderId
@@ -50,8 +50,10 @@ service cloud.firestore {
         && data.itemsText is string
         && data.itemsText.size() > 0
         && data.itemsText.size() <= 2000
+        && data.deliveryFee is number
+        && data.deliveryFee == (data.mode == 'delivery' ? 4 : 0)
         && data.total is number
-        && data.total > 0
+        && data.total > data.deliveryFee
         && data.total <= 100000
         && data.paymentMethod in ['Pix', 'Cartão', 'Dinheiro']
         && data.payment is string
