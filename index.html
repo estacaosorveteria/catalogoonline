@@ -49,6 +49,7 @@
             }
         }
     </script>
+    <script src="whatsapp-worker-config.js"></script>
     <style>
         html {
             -webkit-text-size-adjust: 100%;
@@ -781,13 +782,13 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
             <div>
                 <span class="text-xs font-extrabold uppercase tracking-wider text-acai-600 bg-acai-100 px-2.5 py-1 rounded-md">Operação Sem Gargalos • Estação do Açaí</span>
-                <h2 class="font-display text-2xl font-bold text-acai-900 mt-2">Fila Única de Produção & Controle de Caixa</h2>
-                <p class="text-sm text-slate-500">Pedidos sincronizados em tempo real. Confira o recebimento do Pix antes de iniciar a montagem.</p>
+                <h2 class="font-display text-2xl font-bold text-acai-900 mt-2">Central de Produção</h2>
+                <p class="text-sm text-slate-500">Acompanhe cada pedido por etapa. Pagamentos são confirmados pelo checkout ou na entrega.</p>
                 <p id="firebase-status" class="text-xs text-amber-700 mt-1" role="status">Conectando ao Firebase...</p>
             </div>
             <div class="flex items-center gap-3">
                 <div class="bg-energy-100 border border-energy-400 px-4 py-2.5 rounded-xl text-right">
-                    <span class="block text-xs text-acai-800 font-bold">Pagamentos Conferidos</span>
+                    <span class="block text-xs text-acai-800 font-bold">Pagamentos Confirmados</span>
                     <span id="merchant-revenue" class="font-display text-xl font-bold text-acai-900">R$ 0,00</span>
                 </div>
                 <a href="?interface=admin" class="rounded-xl bg-acai-900 px-3 py-2.5 text-xs font-extrabold text-energy-400 hover:bg-acai-800">📊 Administração</a>
@@ -811,8 +812,8 @@
         </div>
 
         <!-- Colunas Kanban de Fluxo -->
-        <div id="merchant-board" class="hidden grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
-            <!-- Coluna 1: Novos (Pagos / Confirmados) -->
+        <div id="merchant-board" class="hidden grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <!-- Coluna 1: Novos pedidos -->
             <div class="bg-slate-100/80 p-4 rounded-2xl border border-slate-200">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="font-bold text-acai-900 flex items-center gap-2">
@@ -1112,7 +1113,7 @@
     <!-- MODAL DE ESCOLHA DA FORMA DE PAGAMENTO                               -->
     <!-- ===================================================================== -->
     <div id="payment-gate-modal" class="fixed inset-0 bg-acai-900/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border-t-4 border-leaf-500">
+        <div class="bg-white rounded-3xl max-h-[90vh] max-w-md w-full overflow-y-auto shadow-2xl border-t-4 border-leaf-500">
             <div class="p-5 bg-acai-900 text-white flex items-center justify-between">
                 <div>
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-energy-400">Etapa Final • Escolha como pagar</span>
@@ -1132,6 +1133,49 @@
 
                 <div id="gate-payment-description" class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-slate-600" aria-live="polite">
                     O pedido será liberado para a loja após a confirmação automática do Mercado Pago.
+                </div>
+
+                <div id="delivery-payment-details" class="hidden space-y-3 rounded-2xl border border-acai-100 bg-acai-50 p-3">
+                    <fieldset class="space-y-2">
+                        <legend class="text-xs font-extrabold text-acai-900">Você vai pagar com:</legend>
+                        <div class="grid grid-cols-3 gap-2">
+                            <label id="delivery-method-cash-label" class="flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs font-bold text-acai-900">
+                                <input type="radio" name="delivery-payment-method" value="cash" onchange="selectDeliveryPaymentMethod('cash')" class="accent-acai-600">
+                                Dinheiro
+                            </label>
+                            <label id="delivery-method-card-label" class="flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs font-bold text-acai-900">
+                                <input type="radio" name="delivery-payment-method" value="card" onchange="selectDeliveryPaymentMethod('card')" class="accent-acai-600">
+                                Cartão
+                            </label>
+                            <label id="delivery-method-pix-label" class="flex min-h-11 cursor-pointer items-center justify-center gap-1 rounded-xl border border-slate-200 bg-white px-2 py-2 text-xs font-bold text-acai-900">
+                                <input type="radio" name="delivery-payment-method" value="pix" onchange="selectDeliveryPaymentMethod('pix')" class="accent-acai-600">
+                                Pix
+                            </label>
+                        </div>
+                    </fieldset>
+                    <div id="delivery-cash-details" class="hidden space-y-2 rounded-xl bg-white p-3">
+                        <label class="flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-700">
+                            <input id="delivery-cash-needs-change" type="checkbox" onchange="toggleCashChangeFields()" class="h-4 w-4 accent-acai-600">
+                            Precisa de troco?
+                        </label>
+                        <div id="delivery-cash-change-fields" class="hidden space-y-1">
+                            <label for="delivery-cash-change-for" class="text-xs font-semibold text-slate-600">Troco para quanto?</label>
+                            <input id="delivery-cash-change-for" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Ex.: 50,00" oninput="clearDeliveryPaymentError(); updatePaymentOptionSelection()" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-acai-600 focus:outline-none">
+                            <p id="delivery-cash-change-help" class="text-[11px] text-slate-500"></p>
+                        </div>
+                    </div>
+                    <div id="delivery-card-details" class="hidden space-y-1 rounded-xl bg-white p-3">
+                        <label for="delivery-card-type" class="text-xs font-semibold text-slate-600">Tipo do cartão</label>
+                        <select id="delivery-card-type" onchange="clearDeliveryPaymentError(); updatePaymentOptionSelection()" class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:border-acai-600 focus:outline-none">
+                            <option value="">Selecione</option>
+                            <option value="credit">Crédito</option>
+                            <option value="debit">Débito</option>
+                        </select>
+                    </div>
+                    <div id="delivery-pix-details" class="hidden rounded-xl bg-white p-3 text-xs leading-relaxed text-slate-600">
+                        Você pode fazer o Pix pelo app do seu banco ao receber. Para pagar online pelo site, escolha <strong>Pagar pelo site</strong>. Também aceitamos cartão de crédito ou débito na entrega.
+                    </div>
+                    <p id="delivery-payment-error" class="hidden text-xs font-semibold text-rose-700" role="alert"></p>
                 </div>
 
                 <div class="pt-2 space-y-2">
@@ -1183,7 +1227,7 @@
                         <div id="step-3-icon" class="w-7 h-7 rounded-full bg-slate-300 text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</div>
                         <div>
                             <h4 id="step-3-title" class="font-bold text-sm text-acai-900">3. Saiu para Entrega!</h4>
-                            <p id="step-3-desc" class="text-xs text-slate-600">Quando o pedido sair, será possível abrir uma mensagem no WhatsApp para envio manual.</p>
+                            <p id="step-3-desc" class="text-xs text-slate-600">Com sua autorização, você receberá a atualização de saída para entrega pelo WhatsApp.</p>
                         </div>
                     </div>
                 </div>
@@ -1209,12 +1253,9 @@
                 <!-- Aviso de Notificação WhatsApp -->
                 <div id="track-whatsapp-box" class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-2xl flex items-center justify-between gap-3">
                     <div class="text-xs">
-                        <span class="block font-bold text-leaf-600">📲 Aviso pelo WhatsApp</span>
-                        <span id="track-phone-label" class="text-slate-600">A mensagem será preparada para envio manual.</span>
+                        <span class="block font-bold text-leaf-600">📲 Atualização automática</span>
+                        <span id="track-phone-label" class="text-slate-600">Com sua autorização, avisaremos pelo WhatsApp cadastrado.</span>
                     </div>
-                    <a id="track-whatsapp-link" href="#" target="_blank" class="hidden shrink-0 bg-leaf-500 hover:bg-leaf-600 text-white text-xs font-bold px-3 py-2 rounded-xl transition-all">
-                        Abrir WhatsApp
-                    </a>
                 </div>
             </div>
         </div>
@@ -1304,6 +1345,48 @@
         </div>
     </div>
 
+    <div id="delivery-proof-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-acai-900/80 p-3 backdrop-blur-xs sm:p-4">
+        <section class="max-h-[94dvh] w-full max-w-lg overflow-y-auto rounded-3xl border-t-4 border-energy-400 bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="delivery-proof-title">
+            <header class="flex items-start justify-between gap-3 bg-acai-900 p-4 text-white sm:p-5">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-energy-400">Finalização da entrega</span>
+                    <h2 id="delivery-proof-title" class="mt-1 font-display text-xl font-bold">Comprovante de pagamento</h2>
+                    <p id="delivery-proof-order-label" class="mt-1 text-xs text-white/75"></p>
+                </div>
+                <button type="button" onclick="closeDeliveryProofModal()" class="rounded-xl p-2 font-bold text-energy-400 hover:bg-acai-800" aria-label="Fechar comprovante">✕</button>
+            </header>
+            <div class="space-y-4 p-4 sm:p-5">
+                <p class="text-sm leading-relaxed text-slate-600">Tire ou escolha uma foto do comprovante, compartilhe com o WhatsApp da loja e só então confirme que o pagamento e a entrega foram concluídos. A imagem é compartilhada pelo seu aparelho e não fica salva no sistema.</p>
+                <label for="delivery-proof-input" class="flex min-h-12 cursor-pointer items-center justify-center rounded-xl border-2 border-dashed border-acai-200 bg-acai-50 px-4 py-3 text-center text-sm font-extrabold text-acai-700 hover:bg-acai-100">
+                    📷 Tirar foto ou escolher comprovante
+                </label>
+                <input id="delivery-proof-input" type="file" accept="image/*" capture="environment" class="sr-only" onchange="handleDeliveryProofChange(this)">
+                <p id="delivery-proof-error" class="hidden text-sm font-semibold text-rose-700" role="alert"></p>
+                <div id="delivery-proof-preview-wrap" class="hidden overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+                    <img id="delivery-proof-preview" class="max-h-64 w-full object-contain" alt="Prévia do comprovante selecionado">
+                    <p id="delivery-proof-filename" class="truncate border-t border-slate-200 px-3 py-2 text-xs text-slate-600"></p>
+                </div>
+                <div id="delivery-proof-actions" class="hidden space-y-2">
+                    <button id="delivery-proof-share-button" type="button" onclick="shareDeliveryProof()" class="w-full rounded-xl bg-leaf-500 px-4 py-3 text-sm font-extrabold text-white hover:bg-leaf-600">📤 Compartilhar foto</button>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a id="delivery-proof-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" onclick="markDeliveryProofShareStarted()" class="flex min-h-11 items-center justify-center rounded-xl bg-emerald-100 px-3 py-2 text-center text-xs font-extrabold text-leaf-700 hover:bg-emerald-200">Abrir WhatsApp da loja</a>
+                        <a id="delivery-proof-download-link" class="flex min-h-11 items-center justify-center rounded-xl border border-slate-200 px-3 py-2 text-center text-xs font-extrabold text-slate-700 hover:bg-slate-50">Baixar foto</a>
+                    </div>
+                    <p class="text-xs leading-relaxed text-slate-500">Se o compartilhamento não abrir, baixe a foto, abra o WhatsApp da loja e anexe o arquivo manualmente na conversa.</p>
+                </div>
+                <p id="delivery-proof-share-status" class="text-xs font-semibold text-acai-700" aria-live="polite"></p>
+                <label class="flex items-start gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs font-semibold leading-relaxed text-slate-700">
+                    <input id="delivery-proof-confirmed" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-leaf-600" disabled onchange="updateDeliveryProofConfirmation()">
+                    <span>Confirmo que enviei a foto do comprovante pelo WhatsApp para a loja.</span>
+                </label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="closeDeliveryProofModal()" class="min-h-12 rounded-xl border border-slate-200 px-3 py-2 text-sm font-bold text-slate-600 hover:bg-slate-50">Voltar</button>
+                    <button id="delivery-proof-complete-button" type="button" onclick="completeDeliveryOrder(pendingDeliveryProofOrderId, true)" disabled class="min-h-12 rounded-xl bg-leaf-500 px-3 py-2 text-sm font-extrabold text-white enabled:hover:bg-leaf-600 disabled:cursor-not-allowed disabled:opacity-50">Concluir entrega</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
     <!-- ===================================================================== -->
     <!-- GAVETA LATERAL: SACOLA & CHECKOUT                                     -->
     <!-- ===================================================================== -->
@@ -1330,6 +1413,10 @@
                     <div>
                         <input type="tel" id="cust-phone" placeholder="Seu WhatsApp com DDD * (Ex: 66 99999-9999)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-acai-600">
                         <span class="block text-[11px] text-leaf-600 font-semibold mt-1">📲 Este WhatsApp será usado para contato sobre seu pedido.</span>
+                        <label id="cust-whatsapp-consent-wrap" class="mt-2 flex cursor-pointer items-start gap-2 rounded-xl bg-emerald-50 p-2.5 text-xs leading-relaxed text-slate-700">
+                            <input id="cust-whatsapp-consent" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-leaf-600">
+                            <span>Autorizo receber atualizações deste pedido de entrega pelo WhatsApp.</span>
+                        </label>
                     </div>
                 </div>
 
@@ -1346,7 +1433,7 @@
                         <input id="cart-payment-delivery" type="radio" name="payment-option" value="delivery" onchange="selectPaymentOption('delivery')" class="mt-1 accent-acai-600">
                         <span class="space-y-0.5">
                             <span class="block text-sm font-bold text-acai-900">Pagar ao receber</span>
-                            <span class="block text-xs text-slate-600">Faça o pagamento diretamente ao motoboy quando o pedido chegar.</span>
+                            <span class="block text-xs text-slate-600">Escolha dinheiro, cartão ou Pix para pagar quando o pedido chegar.</span>
                         </span>
                     </label>
                     <p id="cart-payment-description" class="text-[11px] text-slate-500" aria-live="polite">O pagamento será confirmado pelo Mercado Pago.</p>
@@ -1503,6 +1590,8 @@
         // VARIÁVEIS DE ESTADO GLOBAIS E REGRAS DE COMPLEMENTOS
         // =====================================================================
         const STORE_ADDRESS = 'Abaixo do Posto Monte Sinai, Av. 7 de Setembro, 1226 - Centro, Alto Garças - MT, 78770-000';
+        const STORE_WHATSAPP = '5566996884580';
+        const DELIVERY_PROOF_MAX_BYTES = 10 * 1024 * 1024;
         // Pino da ficha do Google Maps associada ao endereço da sorveteria.
         const STORE_COORDS = { lat: -16.9503009, lng: -53.5276301 };
         const CUSTOMER_GPS_TARGET_ACCURACY_METERS = 40;
@@ -1548,6 +1637,7 @@
         let currentCategory = 'todos';
         let deliveryMode = 'delivery';
         let selectedPaymentOption = 'online';
+        let selectedDeliveryPaymentMethod = '';
         let selectedProduct = null;
         let modalQuantity = 1;
         let cart = [];
@@ -1559,6 +1649,10 @@
             : null;
         let activeClientOrderId = paymentReturnOrderId;
         let currentCustomerLocation = null;
+        let pendingDeliveryProofOrderId = null;
+        let pendingDeliveryProofFile = null;
+        let pendingDeliveryProofPreviewUrl = null;
+        let deliveryProofShareStarted = false;
 
         let checkoutLeafletMap = null;
         let checkoutMarker = null;
@@ -1720,7 +1814,7 @@
                 }
                 return {
                     key: 'merchant-board',
-                    message: 'No painel, acompanhe os pedidos nas colunas Novos, Em preparo e Prontos. Confira o Pix antes de iniciar a produção; em pedidos de entrega, use Abrir Rota de Entrega Aqui.'
+                    message: 'No painel, acompanhe os pedidos nas colunas Novos, Em preparo e Prontos. Pagamentos online são confirmados pelo checkout; pagamentos recebidos na entrega são confirmados pelo motoboy.'
                 };
             }
 
@@ -1805,7 +1899,7 @@
                 return 'Para receber, escolha Entrega R$ 4,00 e defina o endereço pelo GPS ou pelo pino no mapa. Para retirar na loja, escolha Retirar no Balcão e não há taxa.';
             }
             if (/pix|pagamento|cartao|dinheiro|troco/.test(normalized)) {
-                return 'No checkout, escolha Pix, cartão ou dinheiro. O Pix deve ser conferido pela loja antes do preparo; cartão e dinheiro são pagos na entrega ou retirada.';
+                return 'Pelo site, você pode pagar no checkout seguro. Se escolher pagar ao receber, selecione dinheiro, cartão de crédito ou débito, ou Pix. No Pix, você pode usar o app do seu banco; cartão também é aceito na entrega.';
             }
             if (/fazer.*pedido|comprar|pedido/.test(normalized) && !/painel|loja|producao/.test(normalized)) {
                 return 'Para pedir: escolha uma categoria, abra um produto, personalize e toque em Adicionar. Depois revise a sacola, informe seus dados e escolha entrega ou retirada e a forma de pagamento.';
@@ -2904,6 +2998,123 @@
         // =====================================================================
         // FLUXO DE PAGAMENTO ANTES DA ABA DE PEDIDO E ACOMPANHAMENTO
         // =====================================================================
+        function getDeliveryPaymentDetailsLabel(details) {
+            if (!details) return '';
+            if (details.method === 'cash') {
+                return details.cashNeedsChange
+                    ? (Number.isFinite(details.changeFor)
+                        ? `Dinheiro • troco para ${formatBRL(details.changeFor)}`
+                        : 'Dinheiro • precisa de troco')
+                    : 'Dinheiro • sem troco';
+            }
+            if (details.method === 'card') {
+                if (details.cardType === 'credit') return 'Cartão de crédito';
+                if (details.cardType === 'debit') return 'Cartão de débito';
+                return 'Cartão';
+            }
+            return details.method === 'pix' ? 'Pix na entrega' : '';
+        }
+
+        function getCurrentDeliveryPaymentDetails() {
+            const needsChange = document.getElementById('delivery-cash-needs-change').checked;
+            return {
+                method: selectedDeliveryPaymentMethod,
+                cashNeedsChange: selectedDeliveryPaymentMethod === 'cash' && needsChange,
+                changeFor: selectedDeliveryPaymentMethod === 'cash' && needsChange
+                    ? Number(document.getElementById('delivery-cash-change-for').value)
+                    : null,
+                cardType: selectedDeliveryPaymentMethod === 'card'
+                    ? document.getElementById('delivery-card-type').value || null
+                    : null
+            };
+        }
+
+        function updateDeliveryPaymentDetailsUI() {
+            const isPayingAtDelivery = selectedPaymentOption === 'delivery' && deliveryMode === 'delivery';
+            const detailsPanel = document.getElementById('delivery-payment-details');
+            detailsPanel.classList.toggle('hidden', !isPayingAtDelivery);
+
+            const methodLabels = {
+                cash: document.getElementById('delivery-method-cash-label'),
+                card: document.getElementById('delivery-method-card-label'),
+                pix: document.getElementById('delivery-method-pix-label')
+            };
+            Object.keys(methodLabels).forEach(method => {
+                const input = methodLabels[method].querySelector('input');
+                input.checked = selectedDeliveryPaymentMethod === method;
+                methodLabels[method].classList.toggle('border-acai-600', input.checked);
+                methodLabels[method].classList.toggle('bg-acai-100', input.checked);
+                methodLabels[method].classList.toggle('border-slate-200', !input.checked);
+            });
+
+            document.getElementById('delivery-cash-details').classList.toggle('hidden', selectedDeliveryPaymentMethod !== 'cash');
+            document.getElementById('delivery-card-details').classList.toggle('hidden', selectedDeliveryPaymentMethod !== 'card');
+            document.getElementById('delivery-pix-details').classList.toggle('hidden', selectedDeliveryPaymentMethod !== 'pix');
+
+            const needsChange = selectedDeliveryPaymentMethod === 'cash'
+                && document.getElementById('delivery-cash-needs-change').checked;
+            const changeFields = document.getElementById('delivery-cash-change-fields');
+            const changeAmount = document.getElementById('delivery-cash-change-for');
+            changeFields.classList.toggle('hidden', !needsChange);
+            changeAmount.required = needsChange;
+
+            const orderTotal = cart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0)
+                + (deliveryMode === 'delivery' ? DELIVERY_FEE : 0);
+            changeAmount.min = (orderTotal + 0.01).toFixed(2);
+            document.getElementById('delivery-cash-change-help').innerText =
+                `Informe o valor que você vai entregar (total do pedido: ${formatBRL(orderTotal)}).`;
+        }
+
+        function selectDeliveryPaymentMethod(method) {
+            selectedDeliveryPaymentMethod = ['cash', 'card', 'pix'].includes(method) ? method : '';
+            updatePaymentOptionSelection();
+            clearDeliveryPaymentError();
+        }
+
+        function toggleCashChangeFields() {
+            updatePaymentOptionSelection();
+            clearDeliveryPaymentError();
+        }
+
+        function resetDeliveryPaymentMethod() {
+            selectedDeliveryPaymentMethod = '';
+            document.getElementById('delivery-cash-needs-change').checked = false;
+            document.getElementById('delivery-cash-change-for').value = '';
+            document.getElementById('delivery-card-type').value = '';
+            clearDeliveryPaymentError();
+            updatePaymentOptionSelection();
+        }
+
+        function clearDeliveryPaymentError() {
+            const errorElement = document.getElementById('delivery-payment-error');
+            errorElement.innerText = '';
+            errorElement.classList.add('hidden');
+        }
+
+        function getValidatedDeliveryPaymentDetails(total) {
+            const details = getCurrentDeliveryPaymentDetails();
+            const errorElement = document.getElementById('delivery-payment-error');
+            let errorMessage = '';
+
+            if (!['cash', 'card', 'pix'].includes(details.method)) {
+                errorMessage = 'Escolha dinheiro, cartão ou Pix para pagar ao receber.';
+            } else if (details.method === 'cash' && details.cashNeedsChange
+                && (!Number.isFinite(details.changeFor) || details.changeFor <= total)) {
+                errorMessage = `Informe um valor para troco maior que o total de ${formatBRL(total)}.`;
+            } else if (details.method === 'card' && !['credit', 'debit'].includes(details.cardType)) {
+                errorMessage = 'Escolha se o cartão será de crédito ou débito.';
+            }
+
+            if (errorMessage) {
+                errorElement.innerText = errorMessage;
+                errorElement.classList.remove('hidden');
+                showToast(`⚠️ ${errorMessage}`);
+                return null;
+            }
+            clearDeliveryPaymentError();
+            return details;
+        }
+
         function updatePaymentOptionSelection() {
             const onlineOption = document.getElementById('cart-payment-online');
             const deliveryOption = document.getElementById('cart-payment-delivery');
@@ -2911,6 +3122,7 @@
             const deliveryLabel = document.getElementById('cart-payment-delivery-option');
             const deliveryAvailable = deliveryMode === 'delivery';
 
+            document.getElementById('cust-whatsapp-consent-wrap').classList.toggle('hidden', !deliveryAvailable);
             deliveryLabel.classList.toggle('hidden', !deliveryAvailable);
             if (!deliveryAvailable && selectedPaymentOption === 'delivery') {
                 selectedPaymentOption = 'online';
@@ -2926,23 +3138,33 @@
             deliveryLabel.classList.toggle('border-slate-200', !deliveryOption.checked);
 
             const isPayingAtDelivery = selectedPaymentOption === 'delivery';
+            updateDeliveryPaymentDetailsUI();
+            const deliveryDetails = isPayingAtDelivery
+                ? getDeliveryPaymentDetailsLabel(getCurrentDeliveryPaymentDetails())
+                : '';
             document.getElementById('gate-payment-method').innerText = isPayingAtDelivery
-                ? 'Pagamento ao receber'
+                ? (deliveryDetails || 'Pagamento ao receber')
                 : 'Checkout seguro • Mercado Pago';
             document.getElementById('checkout-button-label').innerText = isPayingAtDelivery
                 ? 'Confirmar pedido →'
                 : 'Continuar para pagamento →';
             document.getElementById('cart-payment-description').innerText = isPayingAtDelivery
-                ? 'O pedido seguirá para preparo; o pagamento será confirmado pelo motoboy na entrega.'
+                ? (deliveryDetails
+                    ? `${deliveryDetails}. O motoboy confirmará o recebimento ao entregar.`
+                    : 'Escolha dinheiro, cartão ou Pix para pagar ao receber.')
                 : 'O pagamento será confirmado pelo Mercado Pago.';
             document.getElementById('gate-confirm-btn-label').innerText = isPayingAtDelivery
                 ? 'Confirmar pedido • pagar ao receber'
                 : '🔒 Pagar com Mercado Pago';
             document.getElementById('gate-confirm-note').innerText = isPayingAtDelivery
-                ? 'O pedido seguirá para preparo; o pagamento será confirmado pelo motoboy na entrega.'
+                ? (deliveryDetails
+                    ? `${deliveryDetails}. O pagamento será confirmado pelo motoboy na entrega.`
+                    : 'O pagamento será confirmado pelo motoboy na entrega.')
                 : 'O pagamento será confirmado pelo Mercado Pago.';
             document.getElementById('gate-payment-description').innerText = isPayingAtDelivery
-                ? 'Você pagará diretamente ao motoboy quando receber o pedido.'
+                ? (deliveryDetails
+                    ? `Você pagará com ${deliveryDetails.toLowerCase()} quando receber o pedido.`
+                    : 'Você pagará diretamente ao motoboy quando receber o pedido.')
                 : 'O pedido será liberado para a loja após a confirmação automática do Mercado Pago.';
         }
 
@@ -2953,6 +3175,7 @@
                 selectedPaymentOption = option;
             }
             updatePaymentOptionSelection();
+            clearDeliveryPaymentError();
         }
 
         function submitOrder() {
@@ -2971,6 +3194,12 @@
                 return;
             }
 
+            if (deliveryMode === 'delivery' && !document.getElementById('cust-whatsapp-consent').checked) {
+                showToast('⚠️ Autorize as atualizações pelo WhatsApp para concluir um pedido de entrega.');
+                document.getElementById('cust-whatsapp-consent').focus();
+                return;
+            }
+
             if (deliveryMode === 'delivery' && !currentCustomerLocation) {
                 showToast('⚠️ Use o GPS ou marque o local de entrega no mapa para gerar a rota correta.');
                 return;
@@ -2979,6 +3208,9 @@
             const subtotal = cart.reduce((acc, i) => acc + (i.unitPrice * i.qty), 0);
             const deliveryFee = deliveryMode === 'delivery' ? DELIVERY_FEE : 0;
             const total = subtotal + deliveryFee;
+            const deliveryPaymentDetails = selectedPaymentOption === 'delivery'
+                ? getCurrentDeliveryPaymentDetails()
+                : null;
 
             pendingOrderDraft = {
                 customer: name,
@@ -2996,7 +3228,9 @@
                     isCompleto: item.isCompleto,
                     notes: item.notes
                 })),
-                total
+                total,
+                whatsappOptIn: deliveryMode === 'delivery',
+                deliveryPaymentDetails
             };
             pendingOrderRequestId = null;
 
@@ -3020,16 +3254,31 @@
                 return;
             }
 
+            const deliveryPaymentDetails = selectedPaymentOption === 'delivery'
+                ? getValidatedDeliveryPaymentDetails(pendingOrderDraft.total)
+                : null;
+            if (selectedPaymentOption === 'delivery' && !deliveryPaymentDetails) return;
+            pendingOrderDraft.deliveryPaymentDetails = deliveryPaymentDetails;
+
             const requestId = pendingOrderRequestId || window.firebaseOrderStore.createCheckoutRequestId();
             pendingOrderRequestId = requestId;
 
             button.disabled = true;
+            let orderCreated = false;
             try {
+                const { deliveryPaymentDetails, whatsappOptIn, ...checkoutDraft } = pendingOrderDraft;
                 const checkout = await window.firebaseOrderStore.createStoreOrder({
-                    ...pendingOrderDraft,
+                    ...checkoutDraft,
                     paymentOption: selectedPaymentOption,
                     requestId
                 });
+                orderCreated = true;
+                if (checkoutDraft.mode === 'delivery') {
+                    await window.firebaseOrderStore.saveCustomerDeliveryPreferences(
+                        checkout.orderId,
+                        { whatsappOptIn, deliveryPaymentDetails }
+                    );
+                }
                 if (Number.isFinite(checkout.total)) {
                     document.getElementById('gate-total-amount').innerText = formatBRL(checkout.total);
                 }
@@ -3037,6 +3286,8 @@
                 pendingOrderDraft = null;
                 pendingOrderRequestId = null;
                 cart = [];
+                document.getElementById('cust-whatsapp-consent').checked = false;
+                resetDeliveryPaymentMethod();
                 updateCartUI();
                 closePaymentGateModal();
                 if (checkout.paymentRequired) {
@@ -3046,7 +3297,9 @@
                 }
             } catch (error) {
                 console.error('Erro ao registrar pedido:', error);
-                showToast(`⚠️ ${error.message || 'Não foi possível registrar o pedido. Tente novamente.'}`);
+                showToast(orderCreated
+                        ? `⚠️ Pedido criado, mas as preferências de contato/pagamento não foram salvas. Tente confirmar novamente. ${error.message || ''}`
+                    : `⚠️ ${error.message || 'Não foi possível registrar o pedido. Tente novamente.'}`);
             } finally {
                 button.disabled = false;
             }
@@ -3111,8 +3364,11 @@
                     ? `🛵 Entrega: ${order.address}${order.deliveryFee ? ` • Taxa ${formatBRL(order.deliveryFee)}` : ''}`
                     : '🏪 Retirar no Balcão (Estação do Açaí)';
             document.getElementById('track-items-list').innerText = order.itemsText;
-            document.getElementById('track-payment-badge').innerText = `💳 ${order.payment}`;
-            document.getElementById('track-phone-label').innerText = `WhatsApp cadastrado: ${order.rawPhone || order.phone}`;
+            document.getElementById('track-payment-badge').innerText =
+                `💳 ${getDeliveryPaymentDetailsLabel(order.deliveryPaymentDetails) || order.payment}`;
+            document.getElementById('track-phone-label').innerText = order.whatsappOptIn
+                ? `Atualizações autorizadas para ${order.rawPhone || order.phone}.`
+                : 'Não há autorização para atualizações pelo WhatsApp.';
 
             const step2 = document.getElementById('step-2');
             const step2Icon = document.getElementById('step-2-icon');
@@ -3120,7 +3376,6 @@
             const step3Icon = document.getElementById('step-3-icon');
             const step3Title = document.getElementById('step-3-title');
             const step3Desc = document.getElementById('step-3-desc');
-            const waLink = document.getElementById('track-whatsapp-link');
 
             const isDelivery = order.mode === 'delivery';
             const isInTransit = order.status === 'em_entrega';
@@ -3155,13 +3410,7 @@
                 step3Icon.innerText = '✓';
                 step3Desc.innerText = isDelivered
                     ? 'O entregador confirmou a conclusão da entrega.'
-                    : 'Seu pedido está a caminho. Acompanhe as atualizações por aqui.';
-                if (!isDelivered) {
-                    waLink.href = buildClientWhatsAppUrl(order);
-                    waLink.classList.remove('hidden');
-                } else {
-                    waLink.classList.add('hidden');
-                }
+                    : 'Seu pedido saiu para entrega. Acompanhe o status por aqui e confira o WhatsApp cadastrado.';
             } else {
                 step3.classList.add('opacity-60', 'border-slate-200', 'bg-slate-50');
                 step3.classList.remove('border-leaf-500', 'bg-leaf-100/50');
@@ -3169,9 +3418,8 @@
                 step3Icon.classList.remove('bg-leaf-500');
                 step3Icon.innerText = '3';
                 step3Desc.innerText = isDelivery
-                    ? 'Assim que o motoboy iniciar a entrega, você verá a atualização aqui.'
+                    ? 'Quando o motoboy iniciar a entrega, você verá a atualização aqui e receberá um aviso pelo WhatsApp autorizado.'
                     : 'Quando o pedido ficar pronto, você verá a atualização aqui.';
-                waLink.classList.add('hidden');
             }
 
             document.getElementById('order-tracking-modal').classList.remove('hidden');
@@ -3428,7 +3676,10 @@
                     </td>
                     <td class="px-4 py-3 text-slate-600">${order.mode === 'delivery' ? '🛵 Entrega' : '🏪 Retirada'}</td>
                     <td class="max-w-xs px-4 py-3 text-slate-600"><span class="block truncate">${escapeHtml(order.itemsText || 'Itens não informados')}</span></td>
-                    <td class="px-4 py-3"><span class="rounded-lg bg-acai-100 px-2 py-1 font-bold text-acai-700">${statusLabels[order.status] || escapeHtml(order.status || 'Novo')}</span></td>
+                    <td class="px-4 py-3">
+                        <span class="rounded-lg bg-acai-100 px-2 py-1 font-bold text-acai-700">${statusLabels[order.status] || escapeHtml(order.status || 'Novo')}</span>
+                        ${order.paymentProofSharedAt ? '<span class="mt-1 block text-[10px] font-bold text-leaf-600" title="O motoboy confirmou o compartilhamento do comprovante com a loja">📲 Comprovante compartilhado</span>' : ''}
+                    </td>
                     <td class="px-4 py-3 text-right font-display font-bold text-acai-900">${formatBRL(order.total)}</td>
                 </tr>
             `).join('');
@@ -3463,61 +3714,78 @@
                 el.innerHTML = cols[status].map(order => {
                     let actionBtn = '';
                     if (status === 'novo') {
-                        const actionLabel = order.paymentMethod === 'Pix' && order.paymentStatus !== 'confirmado'
-                            ? '▶ Conferir Pix & Iniciar Montagem'
-                            : '▶ Iniciar Montagem';
-                        actionBtn = `<button onclick="advanceOrderStatus('${order.id}', 'preparo')" class="w-full py-2 rounded-xl bg-acai-600 hover:bg-acai-800 text-energy-400 font-bold text-xs transition-all">${actionLabel}</button>`;
+                        actionBtn = `<button type="button" onclick="advanceOrderStatus('${order.id}', 'preparo')" class="w-full rounded-xl bg-acai-600 py-2.5 text-xs font-extrabold text-energy-400 transition hover:bg-acai-800">▶ Iniciar preparo</button>`;
                     } else if (status === 'preparo') {
-                        actionBtn = `<button onclick="advanceOrderStatus('${order.id}', 'pronto')" class="w-full py-2 rounded-xl bg-leaf-500 hover:bg-leaf-600 text-white font-extrabold text-xs transition-all">🛵 Liberar Pedido</button>`;
+                        actionBtn = `<button type="button" onclick="advanceOrderStatus('${order.id}', 'pronto')" class="w-full rounded-xl bg-leaf-500 py-2.5 text-xs font-extrabold text-white transition hover:bg-leaf-600">✅ Marcar como pronto</button>`;
                     } else if (status === 'em_entrega') {
-                        actionBtn = '<p class="w-full rounded-xl bg-amber-50 p-2 text-center text-xs font-bold text-amber-800">🛵 Entrega em andamento pelo motoboy.</p>';
+                        actionBtn = '<p class="w-full rounded-xl bg-amber-50 p-2.5 text-center text-xs font-bold text-amber-800">🛵 Entrega em andamento</p>';
                     } else {
-                        actionBtn = `<a href="${buildClientWhatsAppUrl(order)}" target="_blank" rel="noopener noreferrer" class="block text-center w-full py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-leaf-600 font-bold text-xs transition-all">📲 Preparar aviso no WhatsApp</a>`;
+                        actionBtn = `<a href="${buildClientWhatsAppUrl(order)}" target="_blank" rel="noopener noreferrer" class="block w-full rounded-xl bg-emerald-100 py-2.5 text-center text-xs font-extrabold text-leaf-700 transition hover:bg-emerald-200">📲 Avisar cliente</a>`;
                     }
 
-                    const routeBtn = order.mode === 'delivery' && status !== 'em_entrega'
-                        ? `<button type="button" onclick="openMotoboyRouteModal('${order.id}')" class="w-full py-2 rounded-xl bg-energy-100 hover:bg-energy-400 text-acai-900 font-extrabold text-xs border border-energy-400 transition-all">🗺️ Abrir Rota de Entrega Aqui</button>`
-                        : '';
-
-                    const paymentAction = !['Mercado Pago', 'Pagar na entrega'].includes(order.paymentMethod) && order.paymentStatus !== 'confirmado'
-                        ? `<button type="button" onclick="confirmOrderPayment('${order.id}')" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-leaf-600 font-bold text-xs border border-emerald-200">✅ Confirmar pagamento recebido</button>`
+                    const routeBtn = order.mode === 'delivery' && status === 'pronto'
+                        ? `<button type="button" onclick="openMotoboyRouteModal('${order.id}')" class="w-full rounded-xl border border-energy-400 bg-energy-100 py-2.5 text-xs font-extrabold text-acai-900 transition hover:bg-energy-200">🗺️ Abrir rota</button>`
                         : '';
                     const cancelAction = ['novo', 'preparo', 'pronto'].includes(status)
-                        ? `<button type="button" onclick="cancelMerchantOrder('${order.id}')" class="w-full rounded-xl border border-rose-200 bg-white py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-50">Cancelar pedido</button>`
+                        ? `<button type="button" onclick="cancelMerchantOrder('${order.id}')" class="rounded-lg px-2 py-1 text-[11px] font-bold text-rose-600 transition hover:bg-rose-50">Cancelar pedido</button>`
                         : '';
+                    const actionGridClass = routeBtn
+                        ? 'grid grid-cols-1 gap-2 sm:grid-cols-2'
+                        : 'grid grid-cols-1 gap-2';
 
                     return `
-                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-2.5">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="font-display font-bold text-base text-acai-900">Pedido #${formatOrderNumber(order.id)}</span>
-                                <div class="flex shrink-0 items-center gap-1.5">
-                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-acai-50 text-acai-600">${escapeHtml(order.time)}</span>
-                                    <button type="button" onclick="deleteMerchantOrder('${order.id}')"
-                                        class="flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 bg-white text-sm text-rose-600 transition hover:bg-rose-50"
-                                        title="Excluir pedido permanentemente"
-                                        aria-label="Excluir pedido #${formatOrderNumber(order.id)}">🗑️</button>
+                        <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-acai-200 hover:shadow-md">
+                            <header class="flex items-center justify-between gap-2 border-b border-slate-100 bg-gradient-to-r from-white to-acai-50/70 px-3.5 py-3">
+                                <div class="min-w-0">
+                                    <h4 class="truncate font-display text-base font-bold text-acai-900">Pedido #${formatOrderNumber(order.id)}</h4>
+                                    <p class="truncate text-xs font-semibold text-slate-600">${escapeHtml(order.customer)}</p>
                                 </div>
+                                <div class="flex shrink-0 items-center gap-1.5">
+                                    <span class="rounded-lg bg-white px-2 py-1 text-[11px] font-bold text-slate-500">${escapeHtml(order.time)}</span>
+                                    <button type="button" onclick="deleteMerchantOrder('${order.id}')"
+                                        class="flex h-9 w-9 items-center justify-center rounded-xl border border-rose-200 bg-white text-base text-rose-600 transition hover:bg-rose-50"
+                                        title="Excluir pedido fictício de teste"
+                                        aria-label="Excluir pedido de teste #${formatOrderNumber(order.id)}">🗑️</button>
+                                </div>
+                            </header>
+                            <div class="space-y-3 p-3.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="rounded-lg ${order.mode === 'delivery' ? 'bg-energy-100 text-acai-800' : 'bg-leaf-100 text-leaf-700'} px-2.5 py-1 text-[11px] font-extrabold">
+                                        ${order.mode === 'delivery' ? '🛵 Entrega' : '🏪 Retirada'}
+                                    </span>
+                                    <span class="font-display text-base font-bold text-acai-900">${formatBRL(order.total)}</span>
+                                </div>
+                                <details class="group rounded-xl border border-slate-100 bg-slate-50">
+                                    <summary class="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-bold text-acai-700">
+                                        <span>Ver itens e dados do pedido</span>
+                                        <span class="transition group-open:rotate-180" aria-hidden="true">⌄</span>
+                                    </summary>
+                                    <div class="space-y-2 border-t border-slate-100 px-3 py-2.5 text-xs">
+                                        <p class="text-slate-700">${escapeHtml(order.itemsText)}</p>
+                                        <p class="text-slate-600">WhatsApp: ${escapeHtml(order.phone || '')}</p>
+                                        ${order.mode === 'delivery' ? `<p class="font-semibold text-acai-700">📍 ${escapeHtml(order.address || '')}</p>` : ''}
+                                        ${order.deliveryFee ? `<p class="text-slate-500">Taxa: ${formatBRL(order.deliveryFee)}</p>` : ''}
+                                        <p class="font-semibold text-slate-600">${escapeHtml(order.payment || '')}</p>
+                                        ${getDeliveryPaymentDetailsLabel(order.deliveryPaymentDetails)
+                                            ? `<p class="font-semibold text-acai-700">Forma ao receber: ${escapeHtml(getDeliveryPaymentDetailsLabel(order.deliveryPaymentDetails))}</p>`
+                                            : ''}
+                                    </div>
+                                </details>
+                                <div class="${actionGridClass}">
+                                    ${actionBtn}
+                                    ${routeBtn}
+                                </div>
+                                ${cancelAction ? `<div class="flex justify-end border-t border-slate-100 pt-1">${cancelAction}</div>` : ''}
                             </div>
-                            <div class="text-xs space-y-1">
-                                <p class="font-bold text-slate-800">${escapeHtml(order.customer)} <span class="font-normal text-slate-500">(${escapeHtml(order.phone)})</span></p>
-                                <p class="text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100">${escapeHtml(order.itemsText)}</p>
-                                <p class="font-semibold text-acai-700">${order.mode === 'delivery' ? `🛵 ${escapeHtml(order.address)}` : '🏪 Retirar no Balcão'}</p>
-                                ${order.deliveryFee ? `<p class="text-slate-500">Taxa de entrega: ${formatBRL(order.deliveryFee)}</p>` : ''}
-                            </div>
-                            <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-xs">
-                                <span class="font-bold text-leaf-600">${escapeHtml(order.payment)}</span>
-                                <span class="font-display font-bold text-sm text-acai-900">${formatBRL(order.total)}</span>
-                            </div>
-                            <div class="space-y-1.5 pt-1">
-                                ${routeBtn}
-                                ${actionBtn}
-                                ${paymentAction}
-                                ${cancelAction}
-                            </div>
-                        </div>
+                        </article>
                     `;
                 }).join('');
             });
+        }
+
+        function requiresDeliveryPaymentProof(order) {
+            return order.paymentMethod !== 'Mercado Pago'
+                && ['pagar_na_entrega', 'aguardando_conferencia'].includes(order.paymentStatus);
         }
 
         function renderDriverBoard() {
@@ -3550,12 +3818,13 @@
                 if (order.status === 'pronto' && !order.driverUid) {
                     action = `<button type="button" onclick="claimDeliveryOrder('${escapeHtml(order.id)}')" class="w-full rounded-xl bg-acai-600 py-2.5 text-xs font-extrabold text-energy-400 hover:bg-acai-800">Assumir entrega</button>`;
                 } else if (order.status === 'em_entrega' && isAssignedToMe) {
-                    const deliveryCompletionLabel = order.paymentStatus === 'pagar_na_entrega'
-                        ? 'Confirmar entrega e pagamento recebidos'
+                    const paymentDueAtDelivery = requiresDeliveryPaymentProof(order);
+                    const deliveryCompletionLabel = paymentDueAtDelivery
+                        ? 'Enviar comprovante e concluir'
                         : 'Confirmar entrega concluída';
                     action = `
                         <button type="button" onclick="openMotoboyRouteModal('${escapeHtml(order.id)}')" class="w-full rounded-xl bg-energy-100 py-2.5 text-xs font-extrabold text-acai-900 hover:bg-energy-400">Abrir rota até o cliente</button>
-                        <button type="button" onclick="completeDeliveryOrder('${escapeHtml(order.id)}')" class="w-full rounded-xl bg-leaf-500 py-2.5 text-xs font-extrabold text-white hover:bg-leaf-600">${deliveryCompletionLabel}</button>
+                        <button type="button" onclick="${paymentDueAtDelivery ? `openDeliveryProofModal('${escapeHtml(order.id)}')` : `completeDeliveryOrder('${escapeHtml(order.id)}')`}" class="w-full rounded-xl bg-leaf-500 py-2.5 text-xs font-extrabold text-white hover:bg-leaf-600">${deliveryCompletionLabel}</button>
                     `;
                 } else if (order.status === 'em_entrega') {
                     action = '<p class="rounded-xl bg-slate-50 p-3 text-center text-xs font-semibold text-slate-500">Este pedido já está com outro motoboy.</p>';
@@ -3574,7 +3843,7 @@
                             ${order.deliveryFee ? `<p class="text-slate-500">Taxa de entrega: ${formatBRL(order.deliveryFee)}</p>` : ''}
                         </div>
                         <div class="flex items-center justify-between border-t border-slate-100 pt-2 text-xs">
-                            <span class="font-bold text-leaf-600">${escapeHtml(order.payment)}</span>
+                            <span class="font-bold text-leaf-600">${escapeHtml(getDeliveryPaymentDetailsLabel(order.deliveryPaymentDetails) || order.payment)}</span>
                             <span class="font-display text-sm font-bold text-acai-900">${formatBRL(order.total)}</span>
                         </div>
                         <div class="space-y-2">${action}</div>
@@ -3592,19 +3861,181 @@
             }
         }
 
-        async function completeDeliveryOrder(orderId) {
+        async function completeDeliveryOrder(orderId, proofShared = false) {
+            const order = storeOrders.find(item => item.id === String(orderId));
+            const paymentDueAtDelivery = order && requiresDeliveryPaymentProof(order);
+            if (paymentDueAtDelivery
+                && (proofShared !== true
+                    || pendingDeliveryProofOrderId !== order.id
+                    || !pendingDeliveryProofFile
+                    || !deliveryProofShareStarted
+                    || !document.getElementById('delivery-proof-confirmed').checked)) {
+                showToast('⚠️ Compartilhe o comprovante com a loja e confirme o envio antes de concluir.');
+                return;
+            }
             try {
-                await window.firebaseOrderStore.completeDeliveryOrder(orderId);
+                await window.firebaseOrderStore.completeDeliveryOrder(orderId, proofShared);
+                if (paymentDueAtDelivery) closeDeliveryProofModal();
                 showToast(`✅ Entrega do pedido #${formatOrderNumber(orderId)} concluída.`);
             } catch (error) {
                 window.handleFirebaseError(error, 'conclusão da entrega');
             }
         }
 
+        function resetDeliveryProofState() {
+            if (pendingDeliveryProofPreviewUrl) {
+                URL.revokeObjectURL(pendingDeliveryProofPreviewUrl);
+            }
+            pendingDeliveryProofOrderId = null;
+            pendingDeliveryProofFile = null;
+            pendingDeliveryProofPreviewUrl = null;
+            deliveryProofShareStarted = false;
+        }
+
+        function openDeliveryProofModal(orderId) {
+            const order = storeOrders.find(item => item.id === String(orderId));
+            const modal = document.getElementById('delivery-proof-modal');
+            if (!order || order.status !== 'em_entrega' || order.driverUid !== window.firebaseOrderStore.currentUserId()) {
+                showToast('⚠️ Este pedido não está atribuído à sua conta.');
+                return;
+            }
+            if (!requiresDeliveryPaymentProof(order)) {
+                showToast('⚠️ Este pedido não exige comprovante de pagamento na entrega.');
+                return;
+            }
+
+            resetDeliveryProofState();
+            pendingDeliveryProofOrderId = order.id;
+            document.getElementById('delivery-proof-order-label').innerText =
+                `Pedido #${formatOrderNumber(order.id)} • ${order.customer} • ${formatBRL(order.total)}`;
+            document.getElementById('delivery-proof-input').value = '';
+            document.getElementById('delivery-proof-preview-wrap').classList.add('hidden');
+            document.getElementById('delivery-proof-actions').classList.add('hidden');
+            document.getElementById('delivery-proof-error').classList.add('hidden');
+            document.getElementById('delivery-proof-share-status').innerText = '';
+            document.getElementById('delivery-proof-confirmed').checked = false;
+            document.getElementById('delivery-proof-confirmed').disabled = true;
+            document.getElementById('delivery-proof-complete-button').disabled = true;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDeliveryProofModal() {
+            const modal = document.getElementById('delivery-proof-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            resetDeliveryProofState();
+        }
+
+        function handleDeliveryProofChange(input) {
+            const errorElement = document.getElementById('delivery-proof-error');
+            const file = input.files && input.files[0];
+            errorElement.classList.add('hidden');
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                input.value = '';
+                if (pendingDeliveryProofPreviewUrl) URL.revokeObjectURL(pendingDeliveryProofPreviewUrl);
+                pendingDeliveryProofPreviewUrl = null;
+                pendingDeliveryProofFile = null;
+                deliveryProofShareStarted = false;
+                document.getElementById('delivery-proof-preview-wrap').classList.add('hidden');
+                document.getElementById('delivery-proof-actions').classList.add('hidden');
+                document.getElementById('delivery-proof-confirmed').checked = false;
+                document.getElementById('delivery-proof-confirmed').disabled = true;
+                document.getElementById('delivery-proof-complete-button').disabled = true;
+                errorElement.innerText = 'Selecione uma imagem para comprovar o pagamento.';
+                errorElement.classList.remove('hidden');
+                return;
+            }
+            if (file.size > DELIVERY_PROOF_MAX_BYTES) {
+                input.value = '';
+                if (pendingDeliveryProofPreviewUrl) URL.revokeObjectURL(pendingDeliveryProofPreviewUrl);
+                pendingDeliveryProofPreviewUrl = null;
+                pendingDeliveryProofFile = null;
+                deliveryProofShareStarted = false;
+                document.getElementById('delivery-proof-preview-wrap').classList.add('hidden');
+                document.getElementById('delivery-proof-actions').classList.add('hidden');
+                document.getElementById('delivery-proof-confirmed').checked = false;
+                document.getElementById('delivery-proof-confirmed').disabled = true;
+                document.getElementById('delivery-proof-complete-button').disabled = true;
+                errorElement.innerText = 'A imagem deve ter no máximo 10 MB.';
+                errorElement.classList.remove('hidden');
+                return;
+            }
+
+            if (pendingDeliveryProofPreviewUrl) URL.revokeObjectURL(pendingDeliveryProofPreviewUrl);
+            pendingDeliveryProofFile = file;
+            pendingDeliveryProofPreviewUrl = URL.createObjectURL(file);
+            deliveryProofShareStarted = false;
+            document.getElementById('delivery-proof-preview').src = pendingDeliveryProofPreviewUrl;
+            document.getElementById('delivery-proof-filename').innerText = file.name;
+            document.getElementById('delivery-proof-preview-wrap').classList.remove('hidden');
+            document.getElementById('delivery-proof-actions').classList.remove('hidden');
+
+            const order = storeOrders.find(item => item.id === pendingDeliveryProofOrderId);
+            const message = order
+                ? `Comprovante do pagamento recebido do pedido #${formatOrderNumber(order.id)} (${order.customer}).`
+                : 'Comprovante de pagamento recebido na entrega.';
+            document.getElementById('delivery-proof-whatsapp-link').href =
+                `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
+            const downloadLink = document.getElementById('delivery-proof-download-link');
+            downloadLink.href = pendingDeliveryProofPreviewUrl;
+            downloadLink.download = file.name || 'comprovante-pagamento.jpg';
+            document.getElementById('delivery-proof-confirmed').checked = false;
+            document.getElementById('delivery-proof-confirmed').disabled = true;
+            document.getElementById('delivery-proof-complete-button').disabled = true;
+            document.getElementById('delivery-proof-share-status').innerText =
+                'Compartilhe a imagem e escolha a conversa da loja no WhatsApp.';
+        }
+
+        function markDeliveryProofShareStarted() {
+            if (!pendingDeliveryProofFile) return;
+            deliveryProofShareStarted = true;
+            document.getElementById('delivery-proof-confirmed').disabled = false;
+            document.getElementById('delivery-proof-share-status').innerText =
+                'Anexe e envie a foto na conversa da loja. Depois marque a confirmação abaixo.';
+        }
+
+        async function shareDeliveryProof() {
+            if (!pendingDeliveryProofFile) return;
+            const shareData = {
+                files: [pendingDeliveryProofFile],
+                title: `Comprovante do pedido #${formatOrderNumber(pendingDeliveryProofOrderId)}`,
+                text: `Comprovante do pagamento recebido do pedido #${formatOrderNumber(pendingDeliveryProofOrderId)}. Selecione a conversa da Estação do Açaí no WhatsApp.`
+            };
+
+            try {
+                const canShareFile = typeof navigator.share === 'function'
+                    && (!navigator.canShare || navigator.canShare({ files: shareData.files }));
+                if (!canShareFile) {
+                    document.getElementById('delivery-proof-share-status').innerText =
+                        'Este navegador não compartilha fotos diretamente. Baixe a imagem e anexe no WhatsApp da loja.';
+                    return;
+                }
+                await navigator.share(shareData);
+                markDeliveryProofShareStarted();
+                document.getElementById('delivery-proof-share-status').innerText =
+                    'Compartilhamento concluído. Confirme abaixo que enviou a foto para a loja.';
+            } catch (error) {
+                if (error.name === 'AbortError') return;
+                console.error('Erro ao compartilhar comprovante:', error);
+                document.getElementById('delivery-proof-share-status').innerText =
+                    'Não foi possível compartilhar automaticamente. Baixe a imagem e envie pelo WhatsApp da loja.';
+            }
+        }
+
+        function updateDeliveryProofConfirmation() {
+            const confirmed = document.getElementById('delivery-proof-confirmed').checked;
+            document.getElementById('delivery-proof-complete-button').disabled =
+                !pendingDeliveryProofFile || !deliveryProofShareStarted || !confirmed;
+        }
+
         async function deleteMerchantOrder(orderId) {
             const order = storeOrders.find(item => item.id === String(orderId));
             if (!order) return;
-            if (!window.confirm(`Excluir permanentemente o pedido #${formatOrderNumber(order.id)}? Esta ação remove o registro dos painéis.`)) {
+            if (!window.confirm(`Excluir permanentemente o pedido #${formatOrderNumber(order.id)}? Use esta ação somente para limpar pedidos fictícios de teste.`)) {
                 return;
             }
             try {
@@ -3639,39 +4070,23 @@
             const order = storeOrders.find(o => o.id === String(orderId));
             if (!order) return;
 
-            const updates = { status: nextStatus };
-            if (nextStatus === 'preparo' && order.paymentMethod === 'Pix' && order.paymentStatus !== 'confirmado') {
-                const paymentReceived = window.confirm('Confirme no aplicativo ou extrato bancário que o Pix deste pedido foi recebido antes de iniciar a montagem.');
-                if (!paymentReceived) return;
-                updates.paymentStatus = 'confirmado';
-                updates.payment = 'Pix (Conferido pela loja)';
-            }
-
             try {
-                await window.firebaseOrderStore.updateOrder(order.id, updates);
-                showToast(nextStatus === 'pronto'
-                    ? `🛵 Pedido #${formatOrderNumber(order.id)} liberado. Prepare o aviso pelo WhatsApp se necessário.`
-                    : `🍨 Pedido #${formatOrderNumber(order.id)} em montagem!`);
+                await window.firebaseOrderStore.updateOrder(order.id, { status: nextStatus });
+                if (nextStatus === 'pronto' && order.mode === 'delivery') {
+                    try {
+                        await window.firebaseOrderStore.sendDeliveryNotification(order.id);
+                        showToast(`🛵 Pedido #${formatOrderNumber(order.id)} liberado e aviso enviado pelo WhatsApp.`);
+                    } catch (notificationError) {
+                        console.error('Não foi possível enviar o aviso automático pelo WhatsApp:', notificationError);
+                        showToast(`✅ Pedido liberado, mas o aviso automático não foi enviado: ${notificationError.message || 'verifique a configuração do WhatsApp.'}`);
+                    }
+                } else {
+                    showToast(nextStatus === 'pronto'
+                        ? `🛵 Pedido #${formatOrderNumber(order.id)} liberado.`
+                        : `🍨 Pedido #${formatOrderNumber(order.id)} em montagem!`);
+                }
             } catch (error) {
                 window.handleFirebaseError(error, 'atualização do pedido');
-            }
-        }
-
-        async function confirmOrderPayment(orderId) {
-            const order = storeOrders.find(item => item.id === String(orderId));
-            if (!order || order.paymentStatus === 'confirmado') return;
-
-            const paymentReceived = window.confirm(`Confirma que recebeu o pagamento do pedido #${formatOrderNumber(order.id)}?`);
-            if (!paymentReceived) return;
-
-            try {
-                await window.firebaseOrderStore.updateOrder(order.id, {
-                    paymentStatus: 'confirmado',
-                    payment: `${order.paymentMethod} (Conferido pela loja)`
-                });
-                showToast(`✅ Pagamento do pedido #${formatOrderNumber(order.id)} conferido.`);
-            } catch (error) {
-                window.handleFirebaseError(error, 'confirmação do pagamento');
             }
         }
 
@@ -4559,6 +4974,55 @@
                         if (!isMerchant()) throw new Error('Somente a conta autorizada da loja pode atualizar pedidos.');
                         await firestoreSdk.updateDoc(firestoreSdk.doc(db, 'orders', orderId), changes);
                     },
+                    async saveCustomerDeliveryPreferences(orderId, preferences) {
+                        if (activeInterface !== 'customer' || !currentUser || preferences.whatsappOptIn !== true) {
+                            throw new Error('O consentimento do cliente para atualizações pelo WhatsApp não foi validado.');
+                        }
+                        if (typeof orderId !== 'string' || !/^store_[0-9a-f]{32}$/i.test(orderId)) {
+                            throw new Error('Identificador do pedido inválido.');
+                        }
+                        const changes = { whatsappOptIn: true };
+                        if (preferences.deliveryPaymentDetails) {
+                            changes.deliveryPaymentDetails = preferences.deliveryPaymentDetails;
+                        }
+                        await firestoreSdk.updateDoc(firestoreSdk.doc(db, 'orders', orderId), changes);
+                    },
+                    async sendDeliveryNotification(orderId) {
+                        if (!isMerchant()) {
+                            throw new Error('Somente a conta autorizada da loja pode enviar avisos de entrega.');
+                        }
+                        if (typeof orderId !== 'string' || !/^store_[0-9a-f]{32}$/i.test(orderId)) {
+                            throw new Error('Identificador do pedido inválido.');
+                        }
+                        const endpoint = window.ESTACAO_DELIVERY_NOTIFICATION_ENDPOINT;
+                        if (typeof endpoint !== 'string' || !endpoint.trim()) {
+                            throw new Error('O aviso automático exige o Worker do WhatsApp implantado e a URL configurada em whatsapp-worker-config.js.');
+                        }
+                        const notificationUrl = new URL(endpoint);
+                        if (notificationUrl.protocol !== 'https:') {
+                            throw new Error('O endpoint do WhatsApp precisa usar HTTPS.');
+                        }
+                        const user = auth.currentUser || await authReady;
+                        if (!user) throw new Error('A sessão segura da loja não está disponível.');
+                        const response = await fetch(notificationUrl.href, {
+                            method: 'POST',
+                            headers: {
+                                Authorization: `Bearer ${await user.getIdToken()}`,
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ orderId })
+                        });
+                        let result;
+                        try {
+                            result = await response.json();
+                        } catch (error) {
+                            throw new Error('O serviço de notificações retornou uma resposta inválida.');
+                        }
+                        if (!response.ok || result.accepted !== true) {
+                            throw new Error(result.error || 'O WhatsApp não aceitou o aviso de entrega.');
+                        }
+                        return result;
+                    },
                     async deleteStoreOrder(orderId) {
                         if (!isMerchant()) throw new Error('Somente a conta autorizada da loja pode excluir pedidos.');
                         if (typeof orderId !== 'string' || !orderId.trim()) {
@@ -4585,7 +5049,7 @@
                             });
                         });
                     },
-                    async completeDeliveryOrder(orderId) {
+                    async completeDeliveryOrder(orderId, proofShared = false) {
                         if (!isDriver()) throw new Error('Somente uma conta autorizada de motoboy pode concluir entregas.');
                         const orderRef = firestoreSdk.doc(db, 'orders', orderId);
                         await firestoreSdk.runTransaction(db, async transaction => {
@@ -4597,13 +5061,17 @@
                                 || order.driverUid !== currentUser.uid) {
                                 throw new Error('Este pedido não está atribuído à sua conta ou já foi atualizado.');
                             }
-                            const paymentCollectedAtDelivery = order.paymentStatus === 'pagar_na_entrega';
+                            const paymentCollectedAtDelivery = requiresDeliveryPaymentProof(order);
+                            if (paymentCollectedAtDelivery && proofShared !== true) {
+                                throw new Error('Compartilhe o comprovante com a loja antes de concluir esta entrega.');
+                            }
                             transaction.update(orderRef, {
                                 status: 'entregue',
                                 deliveredAt: firestoreSdk.serverTimestamp(),
                                 ...(paymentCollectedAtDelivery ? {
                                     paymentStatus: 'confirmado',
-                                    payment: 'Pagamento recebido na entrega'
+                                    payment: 'Pagamento recebido na entrega',
+                                    paymentProofSharedAt: firestoreSdk.serverTimestamp()
                                 } : {})
                             });
                         });

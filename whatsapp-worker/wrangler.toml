@@ -1,0 +1,12 @@
+name = "estacao-whatsapp-notifications"
+main = "src/index.js"
+compatibility_date = "2025-10-01"
+workers_dev = true
+
+[vars]
+FIREBASE_PROJECT_ID = "sorveteria-81b7d"
+MERCHANT_EMAIL = "ianitalocorp@gmail.com"
+ALLOWED_ORIGINS = "https://estacaosorveteria.github.io"
+WHATSAPP_API_VERSION = "v23.0"
+WHATSAPP_TEMPLATE_NAME = "pedido_saiu_para_entrega"
+WHATSAPP_TEMPLATE_LANGUAGE = "pt_BR"
