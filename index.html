@@ -836,7 +836,7 @@
 
         <section id="driver-auth-panel" class="mb-6 max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
             <h3 class="font-display text-xl font-bold text-acai-900">Acesso do motoboy</h3>
-            <p class="mt-1 text-sm text-slate-600">Use sua conta individual autorizada pela loja.</p>
+            <p class="mt-1 text-sm text-slate-600">Entre com a conta ativa do motoboy ou com a conta do proprietário.</p>
             <form class="mt-4 space-y-3" onsubmit="event.preventDefault(); signInDriver();">
                 <input id="driver-email" type="email" autocomplete="username" required placeholder="E-mail" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-acai-600 focus:outline-none">
                 <input id="driver-password" type="password" autocomplete="current-password" required placeholder="Senha" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-acai-600 focus:outline-none">
@@ -1397,6 +1397,7 @@
         let navigationVoiceEnabled = true;
         let lastSpokenNavigationInstruction = '';
         let lastNavigationVoiceDistanceBucket = '';
+        let lastNavigationVoiceManeuver = '';
 
         const ROUTE_TRAVEL_MODES = Object.freeze({
             walking: Object.freeze({
@@ -1710,7 +1711,7 @@
                     document.getElementById('driver-auth-error').classList.add('hidden');
                 } else {
                     document.getElementById('driver-auth-error').innerText =
-                        'A conta foi autenticada, mas ainda não foi autorizada pela loja para acessar as entregas.';
+                        'Esta conta não tem um cadastro ativo de motoboy. Entre com a conta do proprietário ou peça à loja para ativar seu acesso.';
                     document.getElementById('driver-auth-error').classList.remove('hidden');
                 }
             } else if (activeInterface === 'production') {
@@ -2985,11 +2986,9 @@
         }
 
         function canCancelCustomerOrder(order) {
-            return (order.status === 'pagamento_pendente'
-                && order.paymentStatus === 'aguardando_pagamento'
-                && order.paymentMethod === 'Mercado Pago'
-                && typeof order.providerOrderId === 'string'
-                && typeof order.checkoutUrl === 'string')
+            return (['pagamento_pendente', 'novo'].includes(order.status)
+                && ['aguardando_pagamento', 'aguardando_conferencia'].includes(order.paymentStatus)
+                && order.paymentMethod === 'Mercado Pago')
                 || (order.status === 'novo'
                     && order.paymentStatus === 'pagar_na_entrega'
                     && order.paymentMethod === 'Pagar na entrega');
@@ -3290,6 +3289,9 @@
                     const paymentAction = !['Mercado Pago', 'Pagar na entrega'].includes(order.paymentMethod) && order.paymentStatus !== 'confirmado'
                         ? `<button type="button" onclick="confirmOrderPayment('${order.id}')" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-leaf-600 font-bold text-xs border border-emerald-200">✅ Confirmar pagamento recebido</button>`
                         : '';
+                    const cancelAction = ['novo', 'preparo', 'pronto'].includes(status)
+                        ? `<button type="button" onclick="cancelMerchantOrder('${order.id}')" class="w-full rounded-xl border border-rose-200 bg-white py-2 text-xs font-bold text-rose-700 transition hover:bg-rose-50">Cancelar pedido</button>`
+                        : '';
 
                     return `
                         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-2.5">
@@ -3317,6 +3319,7 @@
                                 ${routeBtn}
                                 ${actionBtn}
                                 ${paymentAction}
+                                ${cancelAction}
                             </div>
                         </div>
                     `;
@@ -3417,6 +3420,25 @@
             } catch (error) {
                 console.error('Erro ao excluir pedido:', error);
                 showToast(`⚠️ ${error.message || 'Não foi possível excluir o pedido.'}`);
+            }
+        }
+
+        async function cancelMerchantOrder(orderId) {
+            const order = storeOrders.find(item => item.id === String(orderId));
+            if (!order || !['novo', 'preparo', 'pronto'].includes(order.status)) return;
+            if (!window.confirm(`Cancelar o pedido #${formatOrderNumber(order.id)}? Ele ficará no histórico. Se já foi pago, faça o estorno no Mercado Pago separadamente.`)) {
+                return;
+            }
+            try {
+                await window.firebaseOrderStore.updateOrder(order.id, {
+                    status: 'cancelado',
+                    paymentStatus: 'cancelado',
+                    payment: 'Pedido cancelado pela loja'
+                });
+                showToast(`Pedido #${formatOrderNumber(order.id)} cancelado.`);
+            } catch (error) {
+                console.error('Erro ao cancelar pedido pela loja:', error);
+                showToast(`⚠️ ${error.message || 'Não foi possível cancelar o pedido.'}`);
             }
         }
 
@@ -3532,13 +3554,18 @@
             }
 
             const departureIndex = steps.findIndex(step => step.maneuver && step.maneuver.type === 'depart');
-            const stepIndex = departureIndex >= 0 && steps[departureIndex + 1]
-                ? departureIndex
-                : Math.max(0, steps.findIndex(step => step.maneuver && step.maneuver.type !== 'arrive'));
+            const stepIndex = steps.findIndex(step => step.maneuver && step.maneuver.type !== 'depart');
+            if (stepIndex < 0) {
+                const roadName = steps[departureIndex]?.name;
+                return {
+                    text: roadName ? `Siga pela ${roadName}` : 'Siga em frente pela rota indicada.',
+                    distance: steps[departureIndex]?.distance || 0,
+                    location: null
+                };
+            }
             const step = steps[stepIndex];
-            const nextStep = steps[stepIndex + 1] || step;
+            const previousStep = steps[stepIndex - 1];
             const maneuver = step.maneuver || {};
-            const nextManeuver = nextStep.maneuver || {};
             const name = step.name && step.name.trim();
             const modifier = {
                 left: 'à esquerda',
@@ -3560,6 +3587,8 @@
                 instruction = maneuver.exit
                     ? `Na rotatória, pegue a saída ${maneuver.exit}`
                     : 'Siga pela rotatória';
+            } else if (maneuver.type === 'turn' && maneuver.modifier === 'straight') {
+                instruction = name ? `Siga em frente pela ${name}` : 'Siga em frente';
             } else {
                 const action = {
                     turn: 'Vire',
@@ -3578,10 +3607,17 @@
                 instruction += ` em ${name}`;
             }
 
-            const location = nextManeuver.location && nextManeuver.location.length === 2
-                ? { lat: nextManeuver.location[1], lng: nextManeuver.location[0] }
+            const location = maneuver.location && maneuver.location.length === 2
+                ? { lat: maneuver.location[1], lng: maneuver.location[0] }
                 : null;
-            return { text: instruction, distance: step.distance || 0, location };
+            return {
+                text: instruction,
+                distance: previousStep && previousStep.maneuver
+                    && previousStep.maneuver.type === 'depart'
+                    ? previousStep.distance || 0
+                    : step.distance || 0,
+                location
+            };
         }
 
         function updateNavigationGuidance(instruction, distance) {
@@ -3589,7 +3625,14 @@
             document.getElementById('navigation-step-distance').innerText = distance
                 ? `Próxima manobra em ${formatRouteDistance(distance)}`
                 : '';
-            announceNavigationInstruction(instruction, distance);
+            if (instruction !== lastNavigationVoiceManeuver) {
+                lastNavigationVoiceManeuver = instruction;
+                lastNavigationVoiceDistanceBucket = '';
+                announceNavigationInstruction(
+                    distance ? `A seguir, ${instruction}. Em ${formatRouteDistance(distance)}.` : instruction,
+                    0
+                );
+            }
         }
 
         function toggleNavigationVoice() {
@@ -3785,13 +3828,14 @@
             stopMotoboyNavigation();
             isMotoboyNavigationActive = true;
             lastSpokenNavigationInstruction = '';
+            lastNavigationVoiceManeuver = '';
+            lastNavigationVoiceDistanceBucket = '';
+            announceNavigationInstruction('Navegação iniciada. Buscando sua localização.', 0);
             document.getElementById('navigation-guidance').classList.remove('hidden');
-            updateNavigationGuidance(
-                activeRouteMode === 'store'
-                    ? 'Buscando sua localização atual...'
-                    : 'Buscando a localização do entregador...',
-                0
-            );
+            document.getElementById('navigation-instruction').innerText = activeRouteMode === 'store'
+                ? 'Buscando sua localização atual...'
+                : 'Buscando a localização do entregador...';
+            document.getElementById('navigation-step-distance').innerText = '';
             document.getElementById('start-route-btn').classList.add('hidden');
             document.getElementById('stop-route-btn').classList.remove('hidden');
 
@@ -4036,7 +4080,6 @@
                 };
                 const merchantEmail = 'ianitalocorp@gmail.com'.toLowerCase();
                 const storeCheckoutEndpoint = 'https://gentle-mud-b7cd.ianitalocorp.workers.dev/store-checkout';
-                const storeCancelEndpoint = 'https://gentle-mud-b7cd.ianitalocorp.workers.dev/store-cancel';
                 const app = appSdk.initializeApp(firebaseConfig);
                 const auth = authSdk.getAuth(app);
                 const db = firestoreSdk.getFirestore(app);
@@ -4166,40 +4209,16 @@
                         if (!/^store_[0-9a-f]{32}$/i.test(orderId)) {
                             throw new Error('Identificador do pedido inválido.');
                         }
-                        const localOrder = storeOrders.find(order => order.id === orderId);
-                        if (localOrder
-                            && localOrder.status === 'novo'
-                            && localOrder.paymentStatus === 'pagar_na_entrega'
-                            && localOrder.paymentMethod === 'Pagar na entrega') {
-                            await firestoreSdk.updateDoc(firestoreSdk.doc(db, 'orders', orderId), {
-                                status: 'cancelado',
-                                paymentStatus: 'cancelado',
-                                payment: 'Pedido cancelado pelo cliente'
-                            });
-                            return { orderId, status: 'cancelado' };
+                        const order = storeOrders.find(item => item.id === orderId);
+                        if (!order || !canCancelCustomerOrder(order)) {
+                            throw new Error('Este pedido não pode mais ser cancelado pelo site.');
                         }
-                        const idToken = await user.getIdToken();
-                        const response = await fetch(storeCancelEndpoint, {
-                            method: 'POST',
-                            headers: {
-                                Authorization: `Bearer ${idToken}`,
-                                'Content-Type': 'application/json'
-                            },
-                            body: JSON.stringify({ orderId })
+                        await firestoreSdk.updateDoc(firestoreSdk.doc(db, 'orders', orderId), {
+                            status: 'cancelado',
+                            paymentStatus: 'cancelado',
+                            payment: 'Pedido cancelado pelo cliente'
                         });
-                        let result;
-                        try {
-                            result = await response.json();
-                        } catch (error) {
-                            throw new Error('O serviço de cancelamento retornou uma resposta inválida.');
-                        }
-                        if (!response.ok) {
-                            throw new Error(result.error || 'Não foi possível cancelar o pedido.');
-                        }
-                        if (result?.orderId !== orderId || result.status !== 'cancelado') {
-                            throw new Error('O serviço não confirmou o cancelamento do pedido.');
-                        }
-                        return result;
+                        return { orderId, status: 'cancelado' };
                     },
                     async updateOrder(orderId, changes) {
                         if (!isMerchant()) throw new Error('Somente a conta autorizada da loja pode atualizar pedidos.');
@@ -4207,7 +4226,7 @@
                     },
                     async deleteStoreOrder(orderId) {
                         if (!isMerchant()) throw new Error('Somente a conta autorizada da loja pode excluir pedidos.');
-                        if (!/^store_[0-9a-f]{32}$/i.test(orderId)) {
+                        if (typeof orderId !== 'string' || !orderId.trim()) {
                             throw new Error('Identificador do pedido inválido.');
                         }
                         await firestoreSdk.deleteDoc(firestoreSdk.doc(db, 'orders', orderId));
@@ -4296,7 +4315,10 @@
 
                     if (orderUnsubscribe) orderUnsubscribe();
                     const merchant = isMerchant();
-                    if (activeInterface === 'driver' && !user.isAnonymous) {
+                    const isMerchantAccount = Boolean(
+                        user.email && user.email.toLowerCase() === merchantEmail
+                    );
+                    if (activeInterface === 'driver' && !user.isAnonymous && !isMerchantAccount) {
                         try {
                             const driverSnapshot = await firestoreSdk.getDoc(
                                 firestoreSdk.doc(db, 'deliveryDrivers', user.uid)
