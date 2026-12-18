@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Estação do Açaí | Cardápio Digital & Pedidos Online</title>
     <link rel="icon" type="image/png" sizes="64x64" href="imagens/favicon-estacao-acai.png">
     
@@ -57,6 +57,140 @@
 
         body {
             min-width: 280px;
+        }
+
+        html.route-navigation-open,
+        body.route-navigation-open {
+            overflow: hidden;
+        }
+
+        #motoboy-route-modal.route-navigation-active {
+            align-items: stretch;
+            padding: 0;
+        }
+
+        #motoboy-route-modal.route-navigation-active > div {
+            position: relative;
+            width: 100%;
+            max-width: none;
+            height: 100vh;
+            height: 100dvh;
+            max-height: none;
+            border: 0;
+            border-radius: 0;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        #motoboy-route-modal.route-navigation-active #route-modal-header,
+        #motoboy-route-modal.route-navigation-active #route-modal-info {
+            display: none;
+        }
+
+        #motoboy-route-modal.route-navigation-active #motoboy-map-container {
+            position: absolute;
+            inset: 0;
+            height: 100%;
+            min-height: 0;
+        }
+
+        #motoboy-route-modal.route-navigation-active #navigation-guidance {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            top: calc(env(safe-area-inset-top) + 1rem);
+            left: 1rem;
+            right: 1rem;
+            min-height: 8rem;
+            padding: 1.25rem;
+            border: 0;
+            border-radius: 1.25rem;
+            background: #00615f;
+            color: #fff;
+        }
+
+        #motoboy-route-modal.route-navigation-active #navigation-maneuver-icon {
+            display: grid;
+            flex: 0 0 3.5rem;
+            width: 3.5rem;
+            height: 3.5rem;
+            place-items: center;
+            border-radius: 9999px;
+            background: rgb(255 255 255 / 14%);
+            color: #fff;
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        #motoboy-route-modal.route-navigation-active #navigation-guidance-copy {
+            min-width: 0;
+        }
+
+        #motoboy-route-modal.route-navigation-active #navigation-guidance-label {
+            color: rgb(255 255 255 / 75%);
+        }
+
+        #motoboy-route-modal.route-navigation-active #navigation-instruction {
+            color: #fff;
+            font-size: clamp(1.25rem, 5vw, 2rem);
+            line-height: 1.2;
+        }
+
+        #motoboy-route-modal.route-navigation-active #navigation-step-distance {
+            color: rgb(255 255 255 / 85%);
+            font-size: 1rem;
+        }
+
+        #motoboy-route-modal.route-navigation-active #navigation-destination {
+            display: none;
+        }
+
+        #motoboy-route-modal.route-navigation-active #route-modal-footer {
+            position: absolute;
+            z-index: 1100;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            align-items: stretch;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+            border: 0;
+            border-radius: 1.5rem 1.5rem 0 0;
+            box-shadow: 0 -8px 30px rgb(15 23 42 / 18%);
+        }
+
+        #motoboy-route-modal.route-navigation-active #navigation-trip-summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            width: 100%;
+            gap: 0.5rem;
+            text-align: center;
+        }
+
+        #motoboy-route-modal.route-navigation-active #navigation-trip-summary > div {
+            min-width: 0;
+        }
+
+        #motoboy-route-modal.route-navigation-active #navigation-trip-status {
+            grid-column: 1 / -1;
+            text-align: left;
+        }
+
+        #motoboy-route-modal.route-navigation-active #route-coords-info {
+            display: none;
+        }
+
+        #motoboy-route-modal.route-navigation-active #route-modal-footer > .route-actions {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            width: 100%;
+            margin-left: 0;
+        }
+
+        #motoboy-route-modal.route-navigation-active #route-modal-footer > .route-actions button {
+            min-width: 0;
+            min-height: 3rem;
         }
 
         .no-scrollbar {
@@ -394,6 +528,38 @@
 
             #motoboy-leaflet-map {
                 height: 12rem;
+            }
+
+            #motoboy-route-modal.route-navigation-active #navigation-guidance {
+                top: calc(env(safe-area-inset-top) + 0.5rem);
+                left: 0.75rem;
+                right: 0.75rem;
+                min-height: 0;
+                padding: 0.75rem 1rem;
+            }
+
+            #motoboy-route-modal.route-navigation-active #navigation-maneuver-icon {
+                flex-basis: 2.5rem;
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1.75rem;
+            }
+
+            #motoboy-route-modal.route-navigation-active #navigation-instruction {
+                font-size: clamp(1rem, 3vw, 1.5rem);
+            }
+
+            #motoboy-route-modal.route-navigation-active #route-modal-footer {
+                gap: 0.5rem;
+                padding: 0.5rem 1rem calc(0.5rem + env(safe-area-inset-bottom));
+            }
+
+            #motoboy-route-modal.route-navigation-active #navigation-trip-summary p {
+                line-height: 1.15;
+            }
+
+            #motoboy-route-modal.route-navigation-active #route-modal-footer > .route-actions {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
             }
 
             #virtual-assistant-panel {
@@ -843,6 +1009,7 @@
                 <p id="driver-auth-error" class="hidden text-sm text-rose-600" role="alert"></p>
                 <button id="driver-login-button" type="submit" class="w-full rounded-xl bg-acai-600 py-3 text-sm font-extrabold text-energy-400 hover:bg-acai-800">Entrar nas entregas</button>
             </form>
+            <button id="driver-switch-account" type="button" onclick="signOutCurrentUser()" class="hidden mt-3 w-full rounded-xl border border-slate-200 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50">Sair da conta atual e trocar</button>
         </section>
 
         <div id="driver-account-bar" class="mb-4 hidden flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
@@ -1058,7 +1225,7 @@
     <!-- ===================================================================== -->
     <div id="motoboy-route-modal" class="fixed inset-0 bg-acai-900/80 backdrop-blur-xs z-[70] hidden flex items-center justify-center p-3 sm:p-4">
         <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border-t-4 border-energy-400 flex flex-col max-h-[92vh]">
-            <div class="p-4 sm:p-5 bg-acai-900 text-white flex items-center justify-between gap-3">
+            <div id="route-modal-header" class="p-4 sm:p-5 bg-acai-900 text-white flex items-center justify-between gap-3">
                 <div>
                     <span id="route-modal-context" class="text-[10px] font-extrabold uppercase tracking-wider text-energy-400">Navegação Interna • Motoboy</span>
                     <h3 id="route-modal-title" class="font-display text-lg sm:text-xl font-bold">Trajeto até o Cliente</h3>
@@ -1066,7 +1233,7 @@
                 <button onclick="closeMotoboyRouteModal()" class="p-2 rounded-xl hover:bg-acai-800 text-energy-400 font-bold">✕</button>
             </div>
 
-            <div class="p-3.5 bg-acai-50 border-b border-acai-100 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div id="route-modal-info" class="p-3.5 bg-acai-50 border-b border-acai-100 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div class="space-y-0.5">
                     <p class="font-bold text-acai-900"><span id="route-modal-origin-label">🟣 Saída:</span> <span id="route-modal-store-address" class="font-normal text-slate-600">Estação do Açaí</span></p>
                     <p class="font-bold text-acai-900">🏁 Destino: <span id="route-modal-dest" class="font-semibold text-acai-600">Endereço do Cliente</span></p>
@@ -1086,18 +1253,36 @@
             </div>
 
             <!-- Mapa Interativo com Rota Traçada Direto na Interface -->
-            <div class="w-full h-80 sm:h-96 bg-slate-100 relative">
+            <div id="motoboy-map-container" class="w-full h-80 sm:h-96 bg-slate-100 relative">
                 <div id="motoboy-leaflet-map" class="w-full h-full z-10"></div>
-                <div id="navigation-guidance" class="hidden absolute top-3 left-3 right-3 z-[1000] rounded-2xl bg-white/95 p-3 shadow-xl border border-acai-100">
-                    <p class="text-[10px] font-extrabold uppercase tracking-wide text-acai-600">Próxima instrução</p>
-                    <p id="navigation-instruction" class="mt-1 text-sm font-bold text-acai-900">Aguardando localização...</p>
-                    <p id="navigation-step-distance" class="mt-1 text-xs font-semibold text-slate-500"></p>
-                    <p id="navigation-destination" class="mt-2 border-t border-slate-200 pt-2 text-[11px] font-semibold text-rose-700"></p>
+                <div id="navigation-guidance" class="hidden absolute top-3 left-3 right-3 z-[1000] rounded-2xl bg-white/95 p-3 shadow-xl border border-acai-100" aria-live="polite">
+                    <span id="navigation-maneuver-icon" aria-hidden="true">↑</span>
+                    <div id="navigation-guidance-copy">
+                        <p id="navigation-guidance-label" class="text-[10px] font-extrabold uppercase tracking-wide text-acai-600">Próxima instrução</p>
+                        <p id="navigation-instruction" class="mt-1 text-sm font-bold text-acai-900">Aguardando localização...</p>
+                        <p id="navigation-step-distance" class="mt-1 text-xs font-semibold text-slate-500"></p>
+                        <p id="navigation-destination" class="mt-2 border-t border-slate-200 pt-2 text-[11px] font-semibold text-rose-700"></p>
+                    </div>
                 </div>
             </div>
 
             <div id="route-modal-footer" class="p-4 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                 <span id="route-coords-info" class="text-[11px] font-semibold text-slate-500">Rota traçada diretamente no sistema</span>
+                <div id="navigation-trip-summary" class="hidden">
+                    <p id="navigation-trip-status" class="col-span-3 text-[10px] font-semibold text-slate-500" aria-live="polite">Aguardando localização...</p>
+                    <div>
+                        <p class="text-[10px] font-extrabold uppercase tracking-wide text-slate-500">Chegada</p>
+                        <p id="navigation-eta" class="text-xl font-extrabold text-leaf-600">--:--</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-extrabold uppercase tracking-wide text-slate-500">Tempo</p>
+                        <p id="navigation-trip-duration" class="text-base font-bold text-slate-800">Calculando</p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-extrabold uppercase tracking-wide text-slate-500">Distância</p>
+                        <p id="navigation-trip-distance" class="text-base font-bold text-slate-800">Calculando</p>
+                    </div>
+                </div>
                 <div class="route-actions flex items-center gap-2 ml-auto">
                     <button id="voice-navigation-btn" type="button" onclick="toggleNavigationVoice()" class="px-4 py-2.5 rounded-xl bg-acai-100 hover:bg-acai-200 text-acai-900 font-extrabold text-xs shadow-md transition-all" aria-pressed="true">
                         🔊 Voz ativa
@@ -1379,11 +1564,15 @@
         let checkoutMarker = null;
         let motoboyLeafletMap = null;
         let motoboyRouteLayer = null;
+        let plannedDeliveryRouteLayer = null;
+        let plannedDeliveryStoreMarker = null;
         let navigationRouteLayer = null;
         let driverLocationMarker = null;
         let activeRouteBounds = null;
         let activeRouteOrderId = null;
         let activeRouteDestination = null;
+        let hasNavigationTripEstimate = false;
+        let lastNavigationRouteEstimate = null;
         let activeRouteMode = 'delivery';
         let driverLocationWatchId = null;
         let lastNavigationRouteOrigin = null;
@@ -1688,6 +1877,10 @@
             document.getElementById('driver-auth-panel').classList.toggle('hidden', isDriver);
             document.getElementById('driver-board').classList.toggle('hidden', !isDriver);
             document.getElementById('driver-account-bar').classList.toggle('hidden', !isDriver);
+            document.getElementById('driver-switch-account').classList.toggle(
+                'hidden',
+                isDriver || authState.isAnonymous || !authState.email
+            );
             document.getElementById('admin-auth-panel').classList.toggle('hidden', isMerchant);
             document.getElementById('admin-dashboard').classList.toggle('hidden', !isMerchant);
             document.getElementById('admin-signout-button').classList.toggle('hidden', !isMerchant);
@@ -1711,7 +1904,7 @@
                     document.getElementById('driver-auth-error').classList.add('hidden');
                 } else {
                     document.getElementById('driver-auth-error').innerText =
-                        'Esta conta não tem um cadastro ativo de motoboy. Entre com a conta do proprietário ou peça à loja para ativar seu acesso.';
+                        `A conta ${authState.email} não tem um cadastro ativo de motoboy. Entre com a conta do proprietário ou peça à loja para ativar seu acesso.`;
                     document.getElementById('driver-auth-error').classList.remove('hidden');
                 }
             } else if (activeInterface === 'production') {
@@ -3502,16 +3695,27 @@
         async function requestRoute(origin, destination, travelMode = getActiveTravelMode()) {
             const routeMode = ROUTE_TRAVEL_MODES[travelMode] || ROUTE_TRAVEL_MODES.motorcycle;
             const url = `${routeMode.endpoint}/${origin.lng},${origin.lat};${destination.lng},${destination.lat}?overview=full&geometries=geojson&steps=true`;
-            const response = await fetch(url);
-            if (!response.ok) {
-                throw new Error(`O serviço de rotas respondeu com status ${response.status}.`);
-            }
+            const controller = new AbortController();
+            const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+            try {
+                const response = await fetch(url, { signal: controller.signal });
+                if (!response.ok) {
+                    throw new Error(`O serviço de rotas respondeu com status ${response.status}.`);
+                }
 
-            const data = await response.json();
-            if (data.code !== 'Ok' || !data.routes || data.routes.length === 0) {
-                throw new Error('O serviço não encontrou uma rota entre esses pontos.');
+                const data = await response.json();
+                if (data.code !== 'Ok' || !data.routes || data.routes.length === 0) {
+                    throw new Error('O serviço não encontrou uma rota entre esses pontos.');
+                }
+                return data.routes[0];
+            } catch (error) {
+                if (controller.signal.aborted) {
+                    throw new Error('O cálculo da rota excedeu o tempo limite de 15 segundos.');
+                }
+                throw error;
+            } finally {
+                window.clearTimeout(timeoutId);
             }
-            return data.routes[0];
         }
 
         function getVehicleBearing(previous, current, reportedHeading) {
@@ -3550,7 +3754,7 @@
                 ? route.legs[0].steps
                 : [];
             if (steps.length === 0) {
-                return { text: 'Siga pela rota indicada no mapa.', distance: 0, location: null };
+                return { text: 'Siga pela rota indicada no mapa.', distance: 0, location: null, icon: '↑' };
             }
 
             const departureIndex = steps.findIndex(step => step.maneuver && step.maneuver.type === 'depart');
@@ -3560,7 +3764,8 @@
                 return {
                     text: roadName ? `Siga pela ${roadName}` : 'Siga em frente pela rota indicada.',
                     distance: steps[departureIndex]?.distance || 0,
-                    location: null
+                    location: null,
+                    icon: '↑'
                 };
             }
             const step = steps[stepIndex];
@@ -3610,17 +3815,28 @@
             const location = maneuver.location && maneuver.location.length === 2
                 ? { lat: maneuver.location[1], lng: maneuver.location[0] }
                 : null;
+            const icon = maneuver.type === 'arrive'
+                ? '⚑'
+                : maneuver.modifier === 'left' || maneuver.modifier === 'slight left' || maneuver.modifier === 'sharp left'
+                    ? '↰'
+                    : maneuver.modifier === 'right' || maneuver.modifier === 'slight right' || maneuver.modifier === 'sharp right'
+                        ? '↱'
+                        : maneuver.modifier === 'uturn'
+                            ? '↶'
+                            : '↑';
             return {
                 text: instruction,
                 distance: previousStep && previousStep.maneuver
                     && previousStep.maneuver.type === 'depart'
                     ? previousStep.distance || 0
                     : step.distance || 0,
-                location
+                location,
+                icon
             };
         }
 
-        function updateNavigationGuidance(instruction, distance) {
+        function updateNavigationGuidance(instruction, distance, icon = '↑') {
+            document.getElementById('navigation-maneuver-icon').innerText = icon;
             document.getElementById('navigation-instruction').innerText = instruction;
             document.getElementById('navigation-step-distance').innerText = distance
                 ? `Próxima manobra em ${formatRouteDistance(distance)}`
@@ -3636,6 +3852,11 @@
         }
 
         function toggleNavigationVoice() {
+            if (!navigationVoiceEnabled
+                && (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined')) {
+                showToast('⚠️ Este navegador não oferece suporte à orientação por voz.');
+                return;
+            }
             navigationVoiceEnabled = !navigationVoiceEnabled;
             const button = document.getElementById('voice-navigation-btn');
             if (navigationVoiceEnabled) {
@@ -3666,7 +3887,6 @@
                 : instruction;
             if (spokenText === lastSpokenNavigationInstruction) return;
             lastSpokenNavigationInstruction = spokenText;
-            window.speechSynthesis.cancel();
 
             const utterance = new SpeechSynthesisUtterance(spokenText);
             utterance.lang = 'pt-BR';
@@ -3678,7 +3898,32 @@
                 || /^pt/i.test(voice.lang)
             );
             if (portugueseVoice) utterance.voice = portugueseVoice;
+            window.speechSynthesis.resume();
             window.speechSynthesis.speak(utterance);
+        }
+
+        function updateNavigationTripSummary(route, status) {
+            const durationMinutes = Math.max(1, Math.round(route.duration / 60));
+            const hours = Math.floor(durationMinutes / 60);
+            const remainingMinutes = durationMinutes % 60;
+            const durationLabel = hours
+                ? `${hours}h ${remainingMinutes}min`
+                : `${durationMinutes} min`;
+            const arrival = new Date(Date.now() + route.duration * 1000);
+            const arrivalLabel = new Intl.DateTimeFormat('pt-BR', {
+                hour: '2-digit',
+                minute: '2-digit'
+            }).format(arrival);
+
+            document.getElementById('navigation-eta').innerText = arrivalLabel;
+            document.getElementById('navigation-trip-duration').innerText = durationLabel;
+            document.getElementById('navigation-trip-distance').innerText = formatRouteDistance(route.distance);
+            document.getElementById('navigation-trip-status').innerText = status;
+            hasNavigationTripEstimate = true;
+            lastNavigationRouteEstimate = {
+                duration: route.duration,
+                distance: route.distance
+            };
         }
 
         function updateDriverPosition(position) {
@@ -3764,6 +4009,8 @@
             navigationRouteRequestPending = true;
             lastNavigationRouteOrigin = origin;
             lastNavigationRouteRequestAt = Date.now();
+            document.getElementById('navigation-trip-status').innerText =
+                'Calculando a rota pela localização atual...';
 
             try {
                 const route = await requestRoute(origin, activeRouteDestination);
@@ -3780,15 +4027,31 @@
 
                 const guidance = getNextRouteInstruction(route);
                 nextManeuverCoords = guidance.location;
-                updateNavigationGuidance(guidance.text, guidance.distance);
+                updateNavigationGuidance(guidance.text, guidance.distance, guidance.icon);
                 const minutes = Math.max(1, Math.round(route.duration / 60));
                 const routeMode = ROUTE_TRAVEL_MODES[getActiveTravelMode()];
                 document.getElementById('route-distance-badge').innerText =
                     `${routeMode.icon} ${formatRouteDistance(route.distance)} • ~${minutes} min`;
+                updateNavigationTripSummary(route, 'Previsão atualizada pelo GPS');
             } catch (error) {
                 if (requestId !== navigationRouteRequestId || !isMotoboyNavigationActive) return;
                 console.error('Não foi possível recalcular a rota:', error);
-                updateNavigationGuidance('Não foi possível atualizar a rota. Verifique a conexão.', 0);
+                if (navigationRouteLayer) motoboyLeafletMap.removeLayer(navigationRouteLayer);
+                navigationRouteLayer = null;
+                nextManeuverCoords = null;
+                updateNavigationGuidance(
+                    'Rota indisponível. Siga a sinalização viária e confirme o destino.',
+                    0,
+                    '⚠'
+                );
+                document.getElementById('navigation-trip-status').innerText = hasNavigationTripEstimate
+                    ? 'Não foi possível atualizar pelo GPS; última estimativa exibida.'
+                    : 'Rota indisponível. Verifique a conexão e o GPS.';
+                if (!hasNavigationTripEstimate) {
+                    document.getElementById('navigation-eta').innerText = '—';
+                    document.getElementById('navigation-trip-duration').innerText = 'Indisponível';
+                    document.getElementById('navigation-trip-distance').innerText = 'Indisponível';
+                }
                 document.getElementById('route-distance-badge').innerText = 'Rota indisponível';
             } finally {
                 if (requestId === navigationRouteRequestId) {
@@ -3830,14 +4093,53 @@
             lastSpokenNavigationInstruction = '';
             lastNavigationVoiceManeuver = '';
             lastNavigationVoiceDistanceBucket = '';
+            const routeModal = document.getElementById('motoboy-route-modal');
+            routeModal.classList.add('route-navigation-active');
+            document.documentElement.classList.add('route-navigation-open');
+            document.body.classList.add('route-navigation-open');
+            if (activeRouteMode === 'delivery' && motoboyRouteLayer) {
+                if (plannedDeliveryRouteLayer) {
+                    motoboyRouteLayer.removeLayer(plannedDeliveryRouteLayer);
+                    plannedDeliveryRouteLayer = null;
+                }
+                if (plannedDeliveryStoreMarker) {
+                    motoboyRouteLayer.removeLayer(plannedDeliveryStoreMarker);
+                    plannedDeliveryStoreMarker = null;
+                }
+            }
+            document.getElementById('navigation-trip-summary').classList.remove('hidden');
+            document.getElementById('navigation-trip-status').innerText = hasNavigationTripEstimate
+                ? 'Buscando GPS para atualizar a estimativa...'
+                : 'Aguardando a localização do motoboy...';
+            if (lastNavigationRouteEstimate) {
+                updateNavigationTripSummary(
+                    lastNavigationRouteEstimate,
+                    'Atualizando estimativa inicial com a localização atual...'
+                );
+            } else {
+                document.getElementById('navigation-eta').innerText = '...';
+                document.getElementById('navigation-trip-duration').innerText = 'Aguardando GPS';
+                document.getElementById('navigation-trip-distance').innerText = 'Aguardando GPS';
+            }
+            if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+                navigationVoiceEnabled = false;
+                const voiceButton = document.getElementById('voice-navigation-btn');
+                voiceButton.innerText = '🔇 Voz indisponível';
+                voiceButton.setAttribute('aria-pressed', 'false');
+                showToast('⚠️ Este navegador não oferece suporte à orientação por voz.');
+            }
             announceNavigationInstruction('Navegação iniciada. Buscando sua localização.', 0);
             document.getElementById('navigation-guidance').classList.remove('hidden');
+            document.getElementById('navigation-maneuver-icon').innerText = '↑';
             document.getElementById('navigation-instruction').innerText = activeRouteMode === 'store'
                 ? 'Buscando sua localização atual...'
                 : 'Buscando a localização do entregador...';
             document.getElementById('navigation-step-distance').innerText = '';
             document.getElementById('start-route-btn').classList.add('hidden');
             document.getElementById('stop-route-btn').classList.remove('hidden');
+            window.requestAnimationFrame(() => {
+                if (motoboyLeafletMap) motoboyLeafletMap.invalidateSize({ pan: false });
+            });
 
             try {
                 driverLocationWatchId = navigator.geolocation.watchPosition(
@@ -3877,6 +4179,11 @@
             const guidance = document.getElementById('navigation-guidance');
             const startButton = document.getElementById('start-route-btn');
             const stopButton = document.getElementById('stop-route-btn');
+            const routeModal = document.getElementById('motoboy-route-modal');
+            if (routeModal) routeModal.classList.remove('route-navigation-active');
+            document.documentElement.classList.remove('route-navigation-open');
+            document.body.classList.remove('route-navigation-open');
+            document.getElementById('navigation-trip-summary').classList.add('hidden');
             if (guidance) guidance.classList.add('hidden');
             if (startButton) {
                 startButton.classList.remove('hidden');
@@ -3893,6 +4200,14 @@
             stopMotoboyNavigation();
             activeRouteMode = 'delivery';
             activeRouteOrderId = String(order.id);
+            if (motoboyLeafletMap && motoboyRouteLayer) {
+                motoboyLeafletMap.removeLayer(motoboyRouteLayer);
+            }
+            motoboyRouteLayer = null;
+            plannedDeliveryRouteLayer = null;
+            plannedDeliveryStoreMarker = null;
+            hasNavigationTripEstimate = false;
+            lastNavigationRouteEstimate = null;
             document.getElementById('route-travel-mode-wrap').classList.add('hidden');
             document.getElementById('start-route-btn').innerText = '🛵 Iniciar rota';
             const rawCoords = order.coords;
@@ -3922,11 +4237,13 @@
             document.getElementById('motoboy-route-modal').classList.remove('hidden');
 
             setTimeout(() => {
-                if (!ensureMotoboyMap()) return;
+                if (activeRouteOrderId !== String(order.id)
+                    || isMotoboyNavigationActive
+                    || !ensureMotoboyMap()) return;
                 if (motoboyRouteLayer) motoboyLeafletMap.removeLayer(motoboyRouteLayer);
 
                 const group = L.featureGroup();
-                L.marker([STORE_COORDS.lat, STORE_COORDS.lng])
+                plannedDeliveryStoreMarker = L.marker([STORE_COORDS.lat, STORE_COORDS.lng])
                     .bindPopup(`<b>Estação do Açaí</b><br>${escapeHtml(STORE_ADDRESS)}`)
                     .addTo(group);
                 if (activeRouteDestination) {
@@ -3949,14 +4266,21 @@
 
                 requestRoute(STORE_COORDS, activeRouteDestination, 'motorcycle')
                     .then(route => {
-                        if (activeRouteOrderId !== String(order.id) || motoboyRouteLayer !== group) return;
+                        if (activeRouteOrderId !== String(order.id)
+                            || motoboyRouteLayer !== group
+                            || isMotoboyNavigationActive) return;
                         const latLngs = route.geometry.coordinates.map(point => [point[1], point[0]]);
-                        L.polyline(latLngs, { color: '#3D325E', weight: 6, opacity: 0.9 }).addTo(group);
+                        plannedDeliveryRouteLayer = L.polyline(latLngs, {
+                            color: '#3D325E',
+                            weight: 6,
+                            opacity: 0.9
+                        }).addTo(group);
                         activeRouteBounds = group.getBounds().pad(0.25);
                         motoboyLeafletMap.fitBounds(activeRouteBounds);
                         const minutes = Math.max(1, Math.round(route.duration / 60));
                         document.getElementById('route-distance-badge').innerText =
                             `🛵 ${formatRouteDistance(route.distance)} • ~${minutes} min`;
+                        updateNavigationTripSummary(route, 'Estimativa inicial da loja; aguardando GPS');
                     })
                     .catch(error => {
                         if (activeRouteOrderId !== String(order.id) || motoboyRouteLayer !== group) return;
@@ -3973,6 +4297,14 @@
             activeRouteMode = 'store';
             activeRouteOrderId = 'store';
             activeRouteDestination = { lat: STORE_COORDS.lat, lng: STORE_COORDS.lng };
+            if (motoboyLeafletMap && motoboyRouteLayer) {
+                motoboyLeafletMap.removeLayer(motoboyRouteLayer);
+            }
+            motoboyRouteLayer = null;
+            plannedDeliveryRouteLayer = null;
+            plannedDeliveryStoreMarker = null;
+            hasNavigationTripEstimate = false;
+            lastNavigationRouteEstimate = null;
             selectedStoreTravelMode = document.getElementById('route-travel-mode').value;
             document.getElementById('route-travel-mode-wrap').classList.remove('hidden');
 
@@ -3991,7 +4323,10 @@
             document.getElementById('motoboy-route-modal').classList.remove('hidden');
 
             setTimeout(() => {
-                if (activeRouteMode !== 'store' || activeRouteOrderId !== 'store' || !ensureMotoboyMap()) return;
+                if (activeRouteMode !== 'store'
+                    || activeRouteOrderId !== 'store'
+                    || isMotoboyNavigationActive
+                    || !ensureMotoboyMap()) return;
                 if (motoboyRouteLayer) motoboyLeafletMap.removeLayer(motoboyRouteLayer);
 
                 const storeMarker = L.marker([STORE_COORDS.lat, STORE_COORDS.lng])
