@@ -12,9 +12,12 @@ service cloud.firestore {
     }
 
     function isActiveDriver() {
-      return signedIn()
-        && exists(/databases/$(database)/documents/deliveryDrivers/$(request.auth.uid))
-        && get(/databases/$(database)/documents/deliveryDrivers/$(request.auth.uid)).data.active == true;
+      return isMerchant()
+        || (
+          signedIn()
+          && exists(/databases/$(database)/documents/deliveryDrivers/$(request.auth.uid))
+          && get(/databases/$(database)/documents/deliveryDrivers/$(request.auth.uid)).data.active == true
+        );
     }
 
     function isActiveDeliveryOrder() {

@@ -49,6 +49,242 @@
             }
         }
     </script>
+    <style>
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            min-width: 280px;
+        }
+
+        .no-scrollbar {
+            scrollbar-width: none;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        button,
+        a,
+        input,
+        textarea,
+        select {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (max-width: 639px) {
+            #app-brand-bar {
+                text-align: center;
+            }
+
+            #app-brand-bar .flex {
+                justify-content: center;
+            }
+
+            header [class*="px-4"] {
+                padding-left: 0.75rem;
+                padding-right: 0.75rem;
+            }
+
+            header .w-24 {
+                width: 5.25rem;
+                height: 3.75rem;
+            }
+
+            #header-track-btn {
+                max-width: 9.5rem;
+                white-space: nowrap;
+            }
+
+            #btn-mode-delivery,
+            #btn-mode-pickup {
+                min-width: 0;
+                padding-left: 0.625rem;
+                padding-right: 0.625rem;
+                text-align: center;
+            }
+
+            #menu-grid section > .grid {
+                gap: 0.875rem;
+            }
+
+            #menu-grid .grid > div {
+                min-width: 0;
+            }
+
+            #product-modal,
+            #payment-gate-modal,
+            #order-tracking-modal,
+            #motoboy-route-modal {
+                padding: 0.5rem;
+            }
+
+            #product-modal > div,
+            #payment-gate-modal > div,
+            #order-tracking-modal > div {
+                max-height: calc(100dvh - 1rem);
+                border-radius: 1.25rem;
+            }
+
+            #modal-flavors-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            #modal-toppings-list {
+                gap: 0.5rem;
+            }
+
+            #cart-drawer {
+                max-width: 100%;
+                height: 100dvh;
+                height: 100vh;
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+
+            #checkout-map-wrapper {
+                width: 100%;
+            }
+
+            #checkout-leaflet-map {
+                height: 11rem;
+            }
+
+            #motoboy-route-modal > div {
+                max-height: calc(100dvh - 1rem);
+                border-radius: 1.25rem;
+            }
+
+            #motoboy-leaflet-map {
+                min-height: 14rem;
+            }
+
+            #route-modal-footer {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            #route-modal-footer > .route-actions {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                width: 100%;
+                margin-left: 0;
+            }
+
+            #route-modal-footer > .route-actions button {
+                width: 100%;
+                min-width: 0;
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+
+            #navigation-guidance {
+                left: 0.5rem !important;
+                right: 0.5rem !important;
+                top: 0.5rem !important;
+            }
+
+            #route-modal-context {
+                display: block;
+            }
+
+            #motoboy-route-modal [class*="h-80"] {
+                height: 16rem;
+            }
+
+            #virtual-assistant {
+                right: 0.75rem;
+                bottom: 0.75rem;
+            }
+
+            #virtual-assistant-toggle {
+                width: 3.75rem;
+                height: 3.75rem;
+            }
+
+            #virtual-assistant-panel {
+                width: calc(100vw - 1.5rem);
+                max-height: calc(100dvh - 6.5rem);
+            }
+
+            #toast {
+                width: calc(100% - 1.5rem);
+                max-width: 28rem;
+                text-align: center;
+                bottom: 1rem;
+            }
+
+            #admin-view header {
+                position: sticky;
+                top: 0;
+                z-index: 30;
+            }
+
+            #admin-view [aria-label="Indicadores principais"] {
+                gap: 0.625rem;
+            }
+
+            #admin-view [aria-label="Indicadores principais"] article {
+                min-width: 0;
+                padding: 0.75rem;
+            }
+
+            #admin-view [aria-label="Indicadores principais"] p {
+                overflow-wrap: anywhere;
+            }
+        }
+
+        @media (max-width: 374px) {
+            header .w-24 {
+                width: 4.25rem;
+                height: 3.25rem;
+            }
+
+            #header-track-label {
+                display: block;
+                max-width: 5.75rem;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            #modal-flavors-list,
+            #modal-toppings-list {
+                grid-template-columns: 1fr;
+            }
+
+            #route-modal-title {
+                max-width: 13rem;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+
+        @media (max-height: 520px) and (orientation: landscape) {
+            #product-modal > div,
+            #payment-gate-modal > div,
+            #order-tracking-modal > div,
+            #motoboy-route-modal > div {
+                max-height: calc(100dvh - 0.5rem);
+            }
+
+            #motoboy-leaflet-map {
+                height: 12rem;
+            }
+
+            #virtual-assistant-panel {
+                max-height: calc(100dvh - 5rem);
+            }
+        }
+
+        @media (min-width: 640px) {
+            #cart-drawer {
+                height: 100dvh;
+            }
+        }
+    </style>
 </head>
 <body class="bg-acai-50 text-slate-800 antialiased">
 
@@ -266,6 +502,7 @@
                     <span class="block text-xs text-acai-800 font-bold">Pagamentos Conferidos</span>
                     <span id="merchant-revenue" class="font-display text-xl font-bold text-acai-900">R$ 0,00</span>
                 </div>
+                <a href="?interface=admin" class="rounded-xl bg-acai-900 px-3 py-2.5 text-xs font-extrabold text-energy-400 hover:bg-acai-800">📊 Administração</a>
             </div>
         </div>
 
@@ -330,6 +567,141 @@
                 <div id="col-em_entrega" class="space-y-3"></div>
             </div>
         </div>
+    </div>
+
+    <!-- Painel administrativo global do proprietário -->
+    <div id="admin-view" class="hidden min-h-screen bg-slate-100">
+        <header class="border-b border-acai-900/10 bg-acai-900 text-white">
+            <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+                <div class="flex min-w-0 items-center gap-3">
+                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-energy-400 bg-acai-600 text-xl" aria-hidden="true">📊</div>
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-energy-400">Gestão global</p>
+                        <h1 class="truncate font-display text-lg font-bold sm:text-xl">Central Administrativa</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="?interface=production" class="rounded-xl border border-white/15 px-3 py-2 text-xs font-bold text-white hover:bg-white/10">Produção</a>
+                    <a href="?interface=driver" class="rounded-xl border border-white/15 px-3 py-2 text-xs font-bold text-white hover:bg-white/10">Entregas</a>
+                    <button type="button" onclick="signOutCurrentUser()" class="hidden rounded-xl border border-rose-300/30 px-3 py-2 text-xs font-bold text-rose-200 hover:bg-rose-500/10" id="admin-signout-button">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-7">
+            <section id="admin-auth-panel" class="mx-auto mb-6 max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <h2 class="font-display text-xl font-bold text-acai-900">Acesso do proprietário</h2>
+                <p class="mt-1 text-sm text-slate-600">Entre com a conta autorizada da loja para visualizar a gestão completa.</p>
+                <form class="mt-4 space-y-3" onsubmit="event.preventDefault(); signInAdmin();">
+                    <input id="admin-email" type="email" autocomplete="username" required placeholder="E-mail da loja" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-acai-600 focus:outline-none">
+                    <input id="admin-password" type="password" autocomplete="current-password" required placeholder="Senha" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-acai-600 focus:outline-none">
+                    <p id="admin-auth-error" class="hidden text-sm text-rose-600" role="alert"></p>
+                    <button id="admin-login-button" type="submit" class="w-full rounded-xl bg-acai-600 py-3 text-sm font-extrabold text-energy-400 hover:bg-acai-800">Entrar na administração</button>
+                </form>
+            </section>
+
+            <div id="admin-dashboard" class="hidden space-y-5">
+                <section class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-slate-500">Visão atualizada em tempo real</p>
+                        <h2 class="mt-0.5 font-display text-xl font-bold text-acai-900">Resumo da operação</h2>
+                        <p id="admin-firebase-status" class="mt-1 text-xs text-amber-700" role="status">Conectando ao Firebase...</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="text-xs font-bold text-slate-600" for="admin-period">Período</label>
+                        <select id="admin-period" onchange="renderAdminDashboard()" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-acai-900 focus:border-acai-600 focus:outline-none">
+                            <option value="today">Hoje</option>
+                            <option value="7">Últimos 7 dias</option>
+                            <option value="30" selected>Últimos 30 dias</option>
+                            <option value="all">Todos os pedidos</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Indicadores principais">
+                    <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Pedidos</p>
+                        <p id="admin-total-orders" class="mt-2 font-display text-2xl font-bold text-acai-900">0</p>
+                        <p id="admin-orders-trend" class="mt-1 text-[11px] font-semibold text-slate-500">No período</p>
+                    </article>
+                    <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Faturamento</p>
+                        <p id="admin-revenue" class="mt-2 font-display text-2xl font-bold text-leaf-600">R$ 0,00</p>
+                        <p class="mt-1 text-[11px] font-semibold text-slate-500">Pedidos confirmados</p>
+                    </article>
+                    <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Ticket médio</p>
+                        <p id="admin-average-ticket" class="mt-2 font-display text-2xl font-bold text-acai-900">R$ 0,00</p>
+                        <p class="mt-1 text-[11px] font-semibold text-slate-500">Por pedido confirmado</p>
+                    </article>
+                    <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Em andamento</p>
+                        <p id="admin-active-orders" class="mt-2 font-display text-2xl font-bold text-amber-600">0</p>
+                        <p class="mt-1 text-[11px] font-semibold text-slate-500">Não concluídos</p>
+                    </article>
+                </section>
+
+                <section class="grid gap-4 lg:grid-cols-3" aria-label="Tempos operacionais">
+                    <article class="rounded-2xl border border-acai-100 bg-white p-5 shadow-sm">
+                        <p class="text-xs font-bold text-slate-500">Tempo médio de preparo</p>
+                        <p id="admin-prep-time" class="mt-2 font-display text-3xl font-bold text-acai-900">—</p>
+                        <p class="mt-1 text-xs text-slate-500">Do início do preparo até ficar pronto</p>
+                    </article>
+                    <article class="rounded-2xl border border-acai-100 bg-white p-5 shadow-sm">
+                        <p class="text-xs font-bold text-slate-500">Tempo médio de entrega</p>
+                        <p id="admin-delivery-time" class="mt-3 font-display text-3xl font-bold text-acai-900">—</p>
+                        <p class="mt-1 text-xs text-slate-500">Da saída até a conclusão</p>
+                    </article>
+                    <article class="rounded-2xl border border-acai-100 bg-white p-5 shadow-sm">
+                        <p class="text-xs font-bold text-slate-500">Tempo médio total</p>
+                        <p id="admin-total-time" class="mt-3 font-display text-3xl font-bold text-leaf-600">—</p>
+                        <p class="mt-1 text-xs text-slate-500">Da criação até a conclusão</p>
+                    </article>
+                </section>
+
+                <section class="grid gap-4 xl:grid-cols-[1.25fr_0.75fr]">
+                    <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                        <div class="border-b border-slate-100 px-4 py-3 sm:px-5">
+                            <h3 class="font-display text-base font-bold text-acai-900">Pedidos por dia</h3>
+                            <p class="text-xs text-slate-500">Volume e faturamento do período</p>
+                        </div>
+                        <div id="admin-daily-chart" class="grid min-h-56 grid-cols-7 items-end gap-2 px-4 pb-4 pt-6 sm:gap-3"></div>
+                    </article>
+                    <article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                        <div class="border-b border-slate-100 px-4 py-3 sm:px-5">
+                            <h3 class="font-display text-base font-bold text-acai-900">Produtos mais vendidos</h3>
+                            <p class="text-xs text-slate-500">Ranking por quantidade</p>
+                        </div>
+                        <div id="admin-product-ranking" class="space-y-3 p-4 sm:p-5"></div>
+                    </article>
+                </section>
+
+                <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <div class="flex flex-col gap-2 border-b border-slate-100 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+                        <div>
+                            <h3 class="font-display text-base font-bold text-acai-900">Clientes e pedidos recentes</h3>
+                            <p class="text-xs text-slate-500">Histórico completo do período filtrado</p>
+                        </div>
+                        <input id="admin-client-search" type="search" oninput="renderAdminRecentOrders()" placeholder="Buscar cliente ou pedido" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:border-acai-600 focus:outline-none sm:w-64">
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-[720px] text-left text-xs">
+                            <thead class="bg-slate-50 text-[10px] uppercase tracking-wider text-slate-500">
+                                <tr>
+                                    <th class="px-4 py-3 font-extrabold">Pedido</th>
+                                    <th class="px-4 py-3 font-extrabold">Cliente</th>
+                                    <th class="px-4 py-3 font-extrabold">Entrega</th>
+                                    <th class="px-4 py-3 font-extrabold">Produtos</th>
+                                    <th class="px-4 py-3 font-extrabold">Status</th>
+                                    <th class="px-4 py-3 text-right font-extrabold">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-table"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
     </div>
 
     <div id="driver-view" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8">
@@ -541,6 +913,9 @@
                 <a id="track-pay-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full text-center py-3 rounded-xl bg-leaf-500 hover:bg-leaf-600 text-white font-extrabold text-sm">
                     Continuar pagamento no Mercado Pago
                 </a>
+                <button id="track-cancel-button" type="button" onclick="cancelCustomerOrder()" class="hidden w-full py-3 rounded-xl border border-red-200 bg-white text-red-700 font-extrabold text-sm hover:bg-red-50 transition-all">
+                    Cancelar pedido
+                </button>
 
                 <!-- Aviso de Notificação WhatsApp -->
                 <div id="track-whatsapp-box" class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-2xl flex items-center justify-between gap-3">
@@ -599,9 +974,9 @@
                 </div>
             </div>
 
-            <div class="p-4 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div id="route-modal-footer" class="p-4 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                 <span id="route-coords-info" class="text-[11px] font-semibold text-slate-500">Rota traçada diretamente no sistema</span>
-                <div class="flex items-center gap-2 ml-auto">
+                <div class="route-actions flex items-center gap-2 ml-auto">
                     <button id="start-route-btn" type="button" onclick="startMotoboyNavigation()" class="px-4 py-2.5 rounded-xl bg-leaf-500 hover:bg-leaf-600 text-white font-extrabold text-xs shadow-md transition-all">
                         🛵 Iniciar rota
                     </button>
@@ -859,7 +1234,7 @@
         ];
 
         const requestedInterface = new URLSearchParams(window.location.search).get('interface');
-        const activeInterface = ['production', 'driver'].includes(requestedInterface) ? requestedInterface : 'customer';
+        const activeInterface = ['production', 'driver', 'admin'].includes(requestedInterface) ? requestedInterface : 'customer';
         let currentCategory = 'todos';
         let deliveryMode = 'delivery';
         let selectedPaymentOption = 'online';
@@ -1031,6 +1406,19 @@
                 };
             }
 
+            if (isVisible('admin-view')) {
+                if (isVisible('admin-auth-panel')) {
+                    return {
+                        key: 'admin-login',
+                        message: 'Esta área é exclusiva do proprietário. Entre com a conta autorizada da loja para ver pedidos, faturamento, tempos e produtos.'
+                    };
+                }
+                return {
+                    key: 'admin-dashboard',
+                    message: 'Use os filtros de período para conferir pedidos, faturamento, ticket médio, tempos operacionais, produtos mais vendidos e clientes recentes.'
+                };
+            }
+
             const category = assistantCategoryGuides[currentCategory] || assistantCategoryGuides.todos;
             return {
                 key: `menu-${currentCategory}-${deliveryMode}`,
@@ -1150,9 +1538,12 @@
         }
 
         function setFirebaseStatus(message, isError) {
-            const status = document.getElementById(activeInterface === 'driver'
+            const statusId = activeInterface === 'driver'
                 ? 'driver-firebase-status'
-                : 'firebase-status');
+                : activeInterface === 'admin'
+                    ? 'admin-firebase-status'
+                    : 'firebase-status';
+            const status = document.getElementById(statusId);
             if (!status) return;
             status.innerText = message;
             status.classList.toggle('text-rose-600', Boolean(isError));
@@ -1168,11 +1559,15 @@
             document.getElementById('driver-auth-panel').classList.toggle('hidden', isDriver);
             document.getElementById('driver-board').classList.toggle('hidden', !isDriver);
             document.getElementById('driver-account-bar').classList.toggle('hidden', !isDriver);
+            document.getElementById('admin-auth-panel').classList.toggle('hidden', isMerchant);
+            document.getElementById('admin-dashboard').classList.toggle('hidden', !isMerchant);
+            document.getElementById('admin-signout-button').classList.toggle('hidden', !isMerchant);
 
             if (isMerchant) {
                 document.getElementById('merchant-user-label').innerText = `Conectado como ${authState.email}`;
                 setFirebaseStatus('Firebase conectado • pedidos sincronizados em tempo real.', false);
                 renderMerchantBoard();
+                if (activeInterface === 'admin') renderAdminDashboard();
             } else if (isDriver) {
                 document.getElementById('driver-user-label').innerText =
                     `Conectado como ${authState.driverName || authState.email}`;
@@ -1203,6 +1598,19 @@
                 } else {
                     document.getElementById('merchant-auth-error').classList.add('hidden');
                 }
+            } else if (activeInterface === 'admin') {
+                const hasOtherAccount = !authState.isAnonymous && Boolean(authState.email);
+                setFirebaseStatus(hasOtherAccount
+                    ? 'Esta conta não está autorizada para acessar a administração.'
+                    : 'Entre com a conta autorizada do proprietário.',
+                hasOtherAccount);
+                if (hasOtherAccount) {
+                    document.getElementById('admin-auth-error').innerText =
+                        'Esta conta não está autorizada como conta da loja.';
+                    document.getElementById('admin-auth-error').classList.remove('hidden');
+                } else {
+                    document.getElementById('admin-auth-error').classList.add('hidden');
+                }
             } else {
                 setFirebaseStatus('Firebase conectado • sessão segura do cliente ativa.', false);
             }
@@ -1219,18 +1627,27 @@
                 activeClientOrderId = null;
                 document.getElementById('header-track-btn').classList.add('hidden');
                 renderMerchantBoard();
+                if (activeInterface === 'admin') renderAdminDashboard();
                 return;
             }
 
-            const activeOrder = orders.find(order => order.id === activeClientOrderId)
-                || (paymentReturnOrderId ? null : orders[0]);
-            activeClientOrderId = activeOrder ? activeOrder.id : paymentReturnOrderId;
+            const activeOrder = orders.find(order =>
+                order.id === activeClientOrderId && order.status !== 'cancelado')
+                || (paymentReturnOrderId
+                    ? orders.find(order => order.id === paymentReturnOrderId && order.status !== 'cancelado')
+                    : orders.find(order => order.status !== 'cancelado'));
+            activeClientOrderId = activeOrder
+                ? activeOrder.id
+                : (paymentReturnOrderId && !orders.some(order => order.id === paymentReturnOrderId)
+                    ? paymentReturnOrderId
+                    : null);
             const trackButton = document.getElementById('header-track-btn');
             if (activeOrder) {
                 trackButton.classList.remove('hidden');
                 trackButton.classList.add('flex');
                 document.getElementById('header-track-label').innerText = `Pedido #${formatOrderNumber(activeOrder.id)}`;
-                if (paymentReturnOrderId || !document.getElementById('order-tracking-modal').classList.contains('hidden')) {
+                if ((paymentReturnOrderId && activeOrder.id === paymentReturnOrderId)
+                    || !document.getElementById('order-tracking-modal').classList.contains('hidden')) {
                     openOrderTrackingModal();
                 }
             } else {
@@ -1242,6 +1659,10 @@
         window.handleFirebaseError = function (error, context) {
             console.error(`Erro Firebase (${context}):`, error);
             setFirebaseStatus(`Erro no Firebase: ${error.message || 'verifique a configuração e as regras.'}`, true);
+            if (context === 'assunção da entrega') {
+                showToast(`⚠️ ${error.message || 'Não foi possível assumir esta entrega.'}`);
+                return;
+            }
             if (context === 'autenticação anônima do cliente' && activeInterface === 'customer') {
                 document.getElementById('merchant-auth-panel').classList.remove('hidden');
                 document.getElementById('merchant-login-button').disabled = false;
@@ -1258,6 +1679,9 @@
             } else if (activeInterface === 'production') {
                 document.getElementById('merchant-auth-panel').classList.remove('hidden');
                 document.getElementById('merchant-login-button').disabled = true;
+            } else if (activeInterface === 'admin') {
+                document.getElementById('admin-auth-panel').classList.remove('hidden');
+                document.getElementById('admin-login-button').disabled = true;
             }
         };
 
@@ -1329,9 +1753,38 @@
             }
         }
 
+        async function signInAdmin() {
+            const email = document.getElementById('admin-email').value.trim();
+            const password = document.getElementById('admin-password').value;
+            const errorElement = document.getElementById('admin-auth-error');
+            const loginButton = document.getElementById('admin-login-button');
+
+            errorElement.classList.add('hidden');
+            if (!window.firebaseOrderStore) {
+                errorElement.innerText = 'O Firebase ainda não está disponível.';
+                errorElement.classList.remove('hidden');
+                return;
+            }
+
+            loginButton.disabled = true;
+            try {
+                await window.firebaseOrderStore.signInMerchant(email, password);
+                document.getElementById('admin-password').value = '';
+            } catch (error) {
+                console.error('Falha ao entrar no painel administrativo:', error);
+                errorElement.innerText = error && error.code === 'auth/invalid-credential'
+                    ? 'E-mail ou senha inválidos.'
+                    : (error.message || 'Não foi possível entrar. Verifique o e-mail e a senha.');
+                errorElement.classList.remove('hidden');
+            } finally {
+                loginButton.disabled = false;
+            }
+        }
+
         function configureInterface() {
             document.getElementById('customer-view').classList.toggle('hidden', activeInterface !== 'customer');
             document.getElementById('merchant-view').classList.toggle('hidden', activeInterface !== 'production');
+            document.getElementById('admin-view').classList.toggle('hidden', activeInterface !== 'admin');
             document.getElementById('driver-view').classList.toggle('hidden', activeInterface !== 'driver');
             document.getElementById('app-brand-bar').classList.toggle('hidden', activeInterface !== 'customer');
             document.getElementById('cart-backdrop').classList.add('hidden');
@@ -1340,6 +1793,7 @@
 
             if (activeInterface === 'production') document.title = 'Produção | Estação do Açaí';
             if (activeInterface === 'driver') document.title = 'Entregas | Estação do Açaí';
+            if (activeInterface === 'admin') document.title = 'Administração | Estação do Açaí';
         }
         configureInterface();
 
@@ -2280,6 +2734,10 @@
             const order = storeOrders.find(o => o.id === activeClientOrderId);
             if (!order) return;
 
+            document.getElementById('track-cancel-button').classList.toggle(
+                'hidden',
+                !canCancelCustomerOrder(order)
+            );
             document.getElementById('track-order-title').innerText = `Pedido #${formatOrderNumber(order.id)}`;
             document.getElementById('track-customer-name').innerText = order.customer;
             document.getElementById('track-total-price').innerText = formatBRL(order.total);
@@ -2398,6 +2856,39 @@
             refreshVirtualAssistantContext();
         }
 
+        function canCancelCustomerOrder(order) {
+            return (order.status === 'pagamento_pendente'
+                && order.paymentStatus === 'aguardando_pagamento'
+                && order.paymentMethod === 'Mercado Pago'
+                && typeof order.providerOrderId === 'string'
+                && typeof order.checkoutUrl === 'string')
+                || (order.status === 'novo'
+                    && order.paymentStatus === 'pagar_na_entrega'
+                    && order.paymentMethod === 'Pagar na entrega');
+        }
+
+        async function cancelCustomerOrder() {
+            const order = storeOrders.find(item => item.id === activeClientOrderId);
+            if (!order || !canCancelCustomerOrder(order) || !window.firebaseOrderStore) return;
+            if (!window.confirm(`Deseja cancelar o pedido #${formatOrderNumber(order.id)}? Esta ação não pode ser desfeita.`)) {
+                return;
+            }
+
+            const button = document.getElementById('track-cancel-button');
+            button.disabled = true;
+            try {
+                await window.firebaseOrderStore.cancelStoreOrder(order.id);
+                activeClientOrderId = null;
+                closeOrderTrackingModal();
+                showToast(`✅ Pedido #${formatOrderNumber(order.id)} cancelado.`);
+            } catch (error) {
+                console.error('Erro ao cancelar pedido:', error);
+                showToast(`⚠️ ${error.message || 'Não foi possível cancelar o pedido. Tente novamente.'}`);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
         function closeOrderTrackingModal() {
             document.getElementById('order-tracking-modal').classList.add('hidden');
         }
@@ -2423,6 +2914,206 @@
         // =====================================================================
         // PAINEL DE PRODUÇÃO & CAIXA + ROTA DO MOTOBOY NA INTERFACE
         // =====================================================================
+        function getOrderTimestamp(order, keys) {
+            for (const key of keys) {
+                const value = key.includes('.')
+                    ? key.split('.').reduce((obj, part) => obj && obj[part], order)
+                    : order[key];
+                if (value && typeof value.toMillis === 'function') return value.toMillis();
+                if (value instanceof Date) return value.getTime();
+                if (typeof value === 'number' && Number.isFinite(value)) return value;
+                if (typeof value === 'string') {
+                    const parsed = Date.parse(value);
+                    if (Number.isFinite(parsed)) return parsed;
+                }
+            }
+            return null;
+        }
+
+        function getAdminFilteredOrders() {
+            const period = document.getElementById('admin-period')?.value || '30';
+            if (period === 'all') return storeOrders.filter(order => order.status !== 'cancelado');
+
+            const now = new Date();
+            let start;
+            if (period === 'today') {
+                start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+            } else {
+                start = now.getTime() - (Number(period) * 24 * 60 * 60 * 1000);
+            }
+            return storeOrders.filter(order => {
+                const createdAt = getOrderTimestamp(order, ['createdAt', 'created_at', 'timestamps.created']);
+                return order.status !== 'cancelado' && (!createdAt || createdAt >= start);
+            });
+        }
+
+        function formatDurationMinutes(minutes) {
+            if (!Number.isFinite(minutes) || minutes < 0) return '—';
+            const rounded = Math.round(minutes);
+            if (rounded < 60) return `${rounded} min`;
+            const hours = Math.floor(rounded / 60);
+            const remaining = rounded % 60;
+            return remaining ? `${hours}h ${remaining}min` : `${hours}h`;
+        }
+
+        function getAverageDuration(filteredOrders, startKeys, endKeys) {
+            const durations = filteredOrders.map(order => {
+                const start = getOrderTimestamp(order, startKeys);
+                const end = getOrderTimestamp(order, endKeys);
+                return start && end && end >= start ? (end - start) / 60000 : null;
+            }).filter(value => value !== null);
+            if (!durations.length) return null;
+            return durations.reduce((sum, value) => sum + value, 0) / durations.length;
+        }
+
+        function renderAdminDashboard() {
+            if (!window.firebaseOrderStore || !window.firebaseOrderStore.isMerchant()) return;
+            const filteredOrders = getAdminFilteredOrders();
+            const confirmedOrders = filteredOrders.filter(order =>
+                order.paymentStatus === 'confirmado'
+                || order.status === 'entregue'
+            );
+            const revenue = confirmedOrders.reduce((sum, order) => sum + (Number(order.total) || 0), 0);
+            const activeStatuses = ['novo', 'preparo', 'pronto', 'em_entrega'];
+            const activeCount = filteredOrders.filter(order => activeStatuses.includes(order.status)).length;
+
+            document.getElementById('admin-total-orders').innerText = String(filteredOrders.length);
+            document.getElementById('admin-revenue').innerText = formatBRL(revenue);
+            document.getElementById('admin-average-ticket').innerText = formatBRL(
+                confirmedOrders.length ? revenue / confirmedOrders.length : 0
+            );
+            document.getElementById('admin-active-orders').innerText = String(activeCount);
+            document.getElementById('admin-orders-trend').innerText =
+                `${confirmedOrders.length} confirmados no período`;
+
+            document.getElementById('admin-prep-time').innerText = formatDurationMinutes(getAverageDuration(
+                filteredOrders,
+                ['preparingAt', 'preparoAt', 'timestamps.preparo', 'timestamps.preparing'],
+                ['readyAt', 'prontoAt', 'timestamps.pronto', 'timestamps.ready']
+            ));
+            document.getElementById('admin-delivery-time').innerText = formatDurationMinutes(getAverageDuration(
+                filteredOrders,
+                ['deliveryStartedAt', 'em_entregaAt', 'timestamps.em_entrega', 'timestamps.deliveryStarted'],
+                ['deliveredAt', 'entregueAt', 'completedAt', 'timestamps.entregue', 'timestamps.completed']
+            ));
+            document.getElementById('admin-total-time').innerText = formatDurationMinutes(getAverageDuration(
+                filteredOrders,
+                ['createdAt', 'created_at', 'timestamps.created'],
+                ['deliveredAt', 'entregueAt', 'completedAt', 'timestamps.entregue', 'timestamps.completed']
+            ));
+
+            renderAdminDailyChart(filteredOrders);
+            renderAdminProductRanking(filteredOrders);
+            renderAdminRecentOrders();
+        }
+
+        function renderAdminDailyChart(orders) {
+            const container = document.getElementById('admin-daily-chart');
+            const period = document.getElementById('admin-period')?.value || '30';
+            const dayCount = period === 'today' ? 1 : period === 'all' ? 7 : Number(period);
+            const now = new Date();
+            const buckets = [];
+            for (let index = dayCount - 1; index >= 0; index--) {
+                const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - index);
+                const start = date.getTime();
+                const end = start + 24 * 60 * 60 * 1000;
+                const dayOrders = orders.filter(order => {
+                    const createdAt = getOrderTimestamp(order, ['createdAt', 'created_at', 'timestamps.created']);
+                    return createdAt && createdAt >= start && createdAt < end;
+                });
+                buckets.push({
+                    label: date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }),
+                    count: dayOrders.length,
+                    revenue: dayOrders
+                        .filter(order => order.paymentStatus === 'confirmado' || order.status === 'entregue')
+                        .reduce((sum, order) => sum + (Number(order.total) || 0), 0)
+                });
+            }
+
+            const displayBuckets = dayCount > 7
+                ? buckets.filter((_, index) => index % Math.ceil(dayCount / 7) === 0 || index === buckets.length - 1)
+                : buckets;
+            const maxCount = Math.max(1, ...displayBuckets.map(bucket => bucket.count));
+            container.innerHTML = displayBuckets.map(bucket => `
+                <div class="flex min-w-0 flex-1 flex-col items-center justify-end">
+                    <span class="mb-1 text-[10px] font-extrabold text-acai-900">${bucket.count}</span>
+                    <div class="w-full max-w-10 rounded-t-lg bg-acai-600" style="height:${Math.max(8, (bucket.count / maxCount) * 128)}px" title="${formatBRL(bucket.revenue)}"></div>
+                    <span class="mt-2 truncate text-[9px] font-bold text-slate-500">${bucket.label}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminProductRanking(orders) {
+            const container = document.getElementById('admin-product-ranking');
+            const ranking = new Map();
+            orders.forEach(order => {
+                if (Array.isArray(order.items)) {
+                    order.items.forEach(item => {
+                        const product = menuItems.find(menuItem => menuItem.id === item.productId);
+                        const name = product ? product.name : (item.name || item.productId || 'Produto');
+                        ranking.set(name, (ranking.get(name) || 0) + (Number(item.qty) || 1));
+                    });
+                }
+            });
+            const items = [...ranking.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+            if (!items.length) {
+                container.innerHTML = '<p class="rounded-xl bg-slate-50 py-8 text-center text-xs text-slate-500">Nenhum produto no período.</p>';
+                return;
+            }
+            const max = Math.max(1, ...items.map(([, quantity]) => quantity));
+            container.innerHTML = items.map(([name, quantity], index) => `
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-3 text-xs">
+                        <span class="min-w-0 truncate font-bold text-acai-900"><span class="mr-1.5 text-slate-400">${index + 1}.</span>${escapeHtml(name)}</span>
+                        <span class="shrink-0 font-extrabold text-leaf-600">${quantity} un.</span>
+                    </div>
+                    <div class="h-2 overflow-hidden rounded-full bg-slate-100">
+                        <div class="h-full rounded-full bg-energy-400" style="width:${Math.max(8, (quantity / max) * 100)}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminRecentOrders() {
+            const tbody = document.getElementById('admin-orders-table');
+            const search = document.getElementById('admin-client-search')?.value.trim().toLowerCase() || '';
+            const filteredOrders = getAdminFilteredOrders();
+            const visibleOrders = filteredOrders.filter(order => {
+                if (!search) return true;
+                return [order.customer, order.phone, formatOrderNumber(order.id), order.itemsText]
+                    .join(' ')
+                    .toLowerCase()
+                    .includes(search);
+            });
+
+            if (!visibleOrders.length) {
+                tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-10 text-center text-slate-500">Nenhum pedido encontrado.</td></tr>';
+                return;
+            }
+
+            const statusLabels = {
+                novo: 'Novo',
+                preparo: 'Montando',
+                pronto: 'Pronto',
+                em_entrega: 'Em entrega',
+                entregue: 'Entregue',
+                cancelado: 'Cancelado'
+            };
+            tbody.innerHTML = visibleOrders.slice(0, 40).map(order => `
+                <tr class="border-t border-slate-100 hover:bg-acai-50/50">
+                    <td class="px-4 py-3 font-bold text-acai-900">#${formatOrderNumber(order.id)}</td>
+                    <td class="px-4 py-3">
+                        <span class="block font-bold text-slate-800">${escapeHtml(order.customer || 'Cliente')}</span>
+                        <span class="text-slate-500">${escapeHtml(order.phone || '')}</span>
+                    </td>
+                    <td class="px-4 py-3 text-slate-600">${order.mode === 'delivery' ? '🛵 Entrega' : '🏪 Retirada'}</td>
+                    <td class="max-w-xs px-4 py-3 text-slate-600"><span class="block truncate">${escapeHtml(order.itemsText || 'Itens não informados')}</span></td>
+                    <td class="px-4 py-3"><span class="rounded-lg bg-acai-100 px-2 py-1 font-bold text-acai-700">${statusLabels[order.status] || escapeHtml(order.status || 'Novo')}</span></td>
+                    <td class="px-4 py-3 text-right font-display font-bold text-acai-900">${formatBRL(order.total)}</td>
+                </tr>
+            `).join('');
+        }
+
         function renderMerchantBoard() {
             if (!window.firebaseOrderStore || !window.firebaseOrderStore.isMerchant()) return;
 
@@ -3127,6 +3818,7 @@
                 };
                 const merchantEmail = 'ianitalocorp@gmail.com'.toLowerCase();
                 const storeCheckoutEndpoint = 'https://gentle-mud-b7cd.ianitalocorp.workers.dev/store-checkout';
+                const storeCancelEndpoint = 'https://gentle-mud-b7cd.ianitalocorp.workers.dev/store-cancel';
                 const app = appSdk.initializeApp(firebaseConfig);
                 const auth = authSdk.getAuth(app);
                 const db = firestoreSdk.getFirestore(app);
@@ -3152,7 +3844,7 @@
 
                 function isMerchant() {
                     return Boolean(
-                        activeInterface === 'production'
+                        ['production', 'admin'].includes(activeInterface)
                         &&
                         currentUser
                         && !currentUser.isAnonymous
@@ -3166,8 +3858,14 @@
                         activeInterface === 'driver'
                         && currentUser
                         && !currentUser.isAnonymous
-                        && currentDriver
-                        && currentDriver.active === true
+                        && (
+                            (currentUser.email
+                                && currentUser.email.toLowerCase() === merchantEmail)
+                            || (
+                                currentDriver
+                                && currentDriver.active === true
+                            )
+                        )
                     );
                 }
 
@@ -3239,6 +3937,37 @@
                             || (checkoutUrl.hostname !== 'mercadopago.com.br'
                                 && !checkoutUrl.hostname.endsWith('.mercadopago.com.br'))) {
                             throw new Error('O serviço de pagamento retornou um endereço inesperado.');
+                        }
+                        return result;
+                    },
+                    async cancelStoreOrder(orderId) {
+                        const readyUser = await authReady;
+                        if (authInitializationError) throw authInitializationError;
+                        const user = auth.currentUser || readyUser;
+                        if (!user) throw new Error('A sessão segura do cliente não foi iniciada.');
+                        if (!/^store_[0-9a-f]{32}$/i.test(orderId)) {
+                            throw new Error('Identificador do pedido inválido.');
+                        }
+                        const idToken = await user.getIdToken();
+                        const response = await fetch(storeCancelEndpoint, {
+                            method: 'POST',
+                            headers: {
+                                Authorization: `Bearer ${idToken}`,
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify({ orderId })
+                        });
+                        let result;
+                        try {
+                            result = await response.json();
+                        } catch (error) {
+                            throw new Error('O serviço de cancelamento retornou uma resposta inválida.');
+                        }
+                        if (!response.ok) {
+                            throw new Error(result.error || 'Não foi possível cancelar o pedido.');
+                        }
+                        if (result?.orderId !== orderId || result.status !== 'cancelado') {
+                            throw new Error('O serviço não confirmou o cancelamento do pedido.');
                         }
                         return result;
                     },
