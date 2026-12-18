@@ -92,14 +92,51 @@ service cloud.firestore {
         );
     }
 
+    function validMerchantCancellation() {
+      let data = request.resource.data;
+      let previous = resource.data;
+      let changed = data.diff(previous).affectedKeys();
+      return isMerchant()
+        && previous.status != 'cancelado'
+        && previous.status != 'entregue'
+        && data.status == 'cancelado'
+        && data.id == previous.id
+        && data.customerUid == previous.customerUid
+        && changed.hasOnly(['status', 'paymentStatus', 'payment']);
+    }
+
+    function validCustomerCancellation() {
+      let data = request.resource.data;
+      let previous = resource.data;
+      let changed = data.diff(previous).affectedKeys();
+      return signedIn()
+        && previous.customerUid == request.auth.uid
+        && previous.status != 'cancelado'
+        && previous.status != 'entregue'
+        && data.status == 'cancelado'
+        && data.id == previous.id
+        && data.customerUid == previous.customerUid
+        && (
+          (previous.status == 'novo'
+            && previous.paymentStatus == 'pagar_na_entrega'
+            && previous.paymentMethod == 'Pagar na entrega')
+          || (previous.status in ['pagamento_pendente', 'novo']
+            && previous.paymentStatus in ['aguardando_pagamento', 'aguardando_conferencia']
+            && previous.paymentMethod == 'Mercado Pago')
+        )
+        && changed.hasOnly(['status', 'paymentStatus', 'payment']);
+    }
+
     match /orders/{orderId} {
       allow create: if false;
       allow get, list: if signedIn()
         && (isMerchant()
           || resource.data.customerUid == request.auth.uid
           || (isActiveDriver() && isActiveDeliveryOrder()));
-      allow update: if (isMerchant() && validOrderUpdate()) || validDriverOrderUpdate();
-      allow delete: if false;
+      allow update: if (isMerchant() && (validOrderUpdate() || validMerchantCancellation()))
+        || validCustomerCancellation()
+        || validDriverOrderUpdate();
+      allow delete: if isMerchant();
     }
 
     match /deliveryDrivers/{driverUid} {

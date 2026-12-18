@@ -194,6 +194,44 @@
                 height: 16rem;
             }
 
+            #motoboy-route-modal {
+                padding: 0.375rem;
+            }
+
+            #motoboy-route-modal > div {
+                width: 100%;
+                max-height: calc(100dvh - 0.75rem);
+            }
+
+            #motoboy-route-modal h3,
+            #route-modal-title {
+                font-size: 1.125rem;
+                line-height: 1.25;
+            }
+
+            #motoboy-route-modal p,
+            #route-coords-info,
+            #route-distance-badge {
+                font-size: 0.8125rem;
+            }
+
+            #motoboy-route-modal button,
+            #motoboy-route-modal select {
+                min-height: 3rem;
+                font-size: 0.8125rem;
+            }
+
+            #navigation-instruction {
+                font-size: 1rem;
+                line-height: 1.35;
+            }
+
+            #navigation-step-distance,
+            #navigation-destination {
+                font-size: 0.8125rem;
+                line-height: 1.35;
+            }
+
             #virtual-assistant {
                 right: 0.75rem;
                 bottom: 0.75rem;
@@ -233,6 +271,90 @@
 
             #admin-view [aria-label="Indicadores principais"] p {
                 overflow-wrap: anywhere;
+            }
+
+            #driver-view {
+                width: 100%;
+                max-width: none;
+                padding: 0.75rem;
+            }
+
+            #driver-view > div:first-child {
+                margin-bottom: 0.75rem;
+                border-radius: 1rem;
+                padding: 1rem;
+            }
+
+            #driver-view h2 {
+                font-size: 1.35rem;
+                line-height: 1.2;
+            }
+
+            #driver-view h3 {
+                font-size: 1.05rem;
+                line-height: 1.25;
+            }
+
+            #driver-view p,
+            #driver-view label {
+                font-size: 0.875rem;
+                line-height: 1.45;
+            }
+
+            #driver-view input {
+                min-height: 3.25rem;
+                font-size: 1rem;
+            }
+
+            #driver-view button {
+                min-height: 3rem;
+                font-size: 0.875rem;
+            }
+
+            #driver-auth-panel,
+            #driver-account-bar {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            #driver-auth-panel {
+                max-width: none;
+                border-radius: 1rem;
+                padding: 1rem;
+            }
+
+            #driver-account-bar {
+                width: 100%;
+            }
+
+            #driver-board {
+                width: 100%;
+            }
+
+            #driver-order-count {
+                font-size: 0.875rem;
+            }
+
+            #driver-orders {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            #driver-orders article {
+                width: 100%;
+                min-width: 0;
+                padding: 1rem;
+            }
+
+            #driver-orders article h3 {
+                font-size: 1.05rem;
+            }
+
+            #driver-orders article > div:nth-of-type(2) {
+                font-size: 0.875rem;
+            }
+
+            #driver-orders article [class*="text-[11px]"] {
+                font-size: 0.75rem;
             }
         }
 
@@ -977,6 +1099,9 @@
             <div id="route-modal-footer" class="p-4 bg-white border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                 <span id="route-coords-info" class="text-[11px] font-semibold text-slate-500">Rota traçada diretamente no sistema</span>
                 <div class="route-actions flex items-center gap-2 ml-auto">
+                    <button id="voice-navigation-btn" type="button" onclick="toggleNavigationVoice()" class="px-4 py-2.5 rounded-xl bg-acai-100 hover:bg-acai-200 text-acai-900 font-extrabold text-xs shadow-md transition-all" aria-pressed="true">
+                        🔊 Voz ativa
+                    </button>
                     <button id="start-route-btn" type="button" onclick="startMotoboyNavigation()" class="px-4 py-2.5 rounded-xl bg-leaf-500 hover:bg-leaf-600 text-white font-extrabold text-xs shadow-md transition-all">
                         🛵 Iniciar rota
                     </button>
@@ -1269,6 +1394,9 @@
         let isMotoboyNavigationActive = false;
         let selectedStoreTravelMode = 'walking';
         let lastDriverCoords = null;
+        let navigationVoiceEnabled = true;
+        let lastSpokenNavigationInstruction = '';
+        let lastNavigationVoiceDistanceBucket = '';
 
         const ROUTE_TRAVEL_MODES = Object.freeze({
             walking: Object.freeze({
@@ -3165,9 +3293,15 @@
 
                     return `
                         <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs space-y-2.5">
-                            <div class="flex items-center justify-between">
+                            <div class="flex items-center justify-between gap-2">
                                 <span class="font-display font-bold text-base text-acai-900">Pedido #${formatOrderNumber(order.id)}</span>
-                                <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-acai-50 text-acai-600">${escapeHtml(order.time)}</span>
+                                <div class="flex shrink-0 items-center gap-1.5">
+                                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-acai-50 text-acai-600">${escapeHtml(order.time)}</span>
+                                    <button type="button" onclick="deleteMerchantOrder('${order.id}')"
+                                        class="flex h-8 w-8 items-center justify-center rounded-lg border border-rose-200 bg-white text-sm text-rose-600 transition hover:bg-rose-50"
+                                        title="Excluir pedido permanentemente"
+                                        aria-label="Excluir pedido #${formatOrderNumber(order.id)}">🗑️</button>
+                                </div>
                             </div>
                             <div class="text-xs space-y-1">
                                 <p class="font-bold text-slate-800">${escapeHtml(order.customer)} <span class="font-normal text-slate-500">(${escapeHtml(order.phone)})</span></p>
@@ -3268,6 +3402,21 @@
                 showToast(`✅ Entrega do pedido #${formatOrderNumber(orderId)} concluída.`);
             } catch (error) {
                 window.handleFirebaseError(error, 'conclusão da entrega');
+            }
+        }
+
+        async function deleteMerchantOrder(orderId) {
+            const order = storeOrders.find(item => item.id === String(orderId));
+            if (!order) return;
+            if (!window.confirm(`Excluir permanentemente o pedido #${formatOrderNumber(order.id)}? Esta ação remove o registro dos painéis.`)) {
+                return;
+            }
+            try {
+                await window.firebaseOrderStore.deleteStoreOrder(order.id);
+                showToast(`🗑️ Pedido #${formatOrderNumber(order.id)} excluído.`);
+            } catch (error) {
+                console.error('Erro ao excluir pedido:', error);
+                showToast(`⚠️ ${error.message || 'Não foi possível excluir o pedido.'}`);
             }
         }
 
@@ -3440,6 +3589,53 @@
             document.getElementById('navigation-step-distance').innerText = distance
                 ? `Próxima manobra em ${formatRouteDistance(distance)}`
                 : '';
+            announceNavigationInstruction(instruction, distance);
+        }
+
+        function toggleNavigationVoice() {
+            navigationVoiceEnabled = !navigationVoiceEnabled;
+            const button = document.getElementById('voice-navigation-btn');
+            if (navigationVoiceEnabled) {
+                button.innerText = '🔊 Voz ativa';
+                button.setAttribute('aria-pressed', 'true');
+                button.classList.remove('bg-slate-200', 'text-slate-600');
+                button.classList.add('bg-acai-100', 'text-acai-900');
+                announceNavigationInstruction('Orientação por voz ativada.', 0);
+            } else {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                button.innerText = '🔇 Voz desligada';
+                button.setAttribute('aria-pressed', 'false');
+                button.classList.remove('bg-acai-100', 'text-acai-900');
+                button.classList.add('bg-slate-200', 'text-slate-600');
+                lastSpokenNavigationInstruction = '';
+            }
+        }
+
+        function announceNavigationInstruction(instruction, distance) {
+            if (!navigationVoiceEnabled
+                || !('speechSynthesis' in window)
+                || typeof SpeechSynthesisUtterance === 'undefined'
+                || !isMotoboyNavigationActive
+                || !instruction) return;
+
+            const spokenText = distance
+                ? `${instruction} Em ${formatRouteDistance(distance)}.`
+                : instruction;
+            if (spokenText === lastSpokenNavigationInstruction) return;
+            lastSpokenNavigationInstruction = spokenText;
+            window.speechSynthesis.cancel();
+
+            const utterance = new SpeechSynthesisUtterance(spokenText);
+            utterance.lang = 'pt-BR';
+            utterance.rate = 0.92;
+            utterance.pitch = 1;
+            const voices = window.speechSynthesis.getVoices();
+            const portugueseVoice = voices.find(voice =>
+                /^pt-BR/i.test(voice.lang)
+                || /^pt/i.test(voice.lang)
+            );
+            if (portugueseVoice) utterance.voice = portugueseVoice;
+            window.speechSynthesis.speak(utterance);
         }
 
         function updateDriverPosition(position) {
@@ -3483,6 +3679,25 @@
                 );
                 document.getElementById('navigation-step-distance').innerText =
                     `Próxima manobra em ${formatRouteDistance(remaining)}`;
+                const bucket = remaining <= 80
+                    ? 'now'
+                    : remaining <= 200
+                        ? '200m'
+                        : remaining <= 500
+                            ? '500m'
+                            : '';
+                if (bucket && bucket !== lastNavigationVoiceDistanceBucket) {
+                    lastNavigationVoiceDistanceBucket = bucket;
+                    const instruction = document.getElementById('navigation-instruction').innerText;
+                    if (bucket === 'now') {
+                        announceNavigationInstruction(`Agora, ${instruction}`, 0);
+                    } else {
+                        announceNavigationInstruction(
+                            `${instruction} Em ${bucket === '200m' ? '200 metros' : '500 metros'}.`,
+                            0
+                        );
+                    }
+                }
             }
 
             const now = Date.now();
@@ -3569,6 +3784,7 @@
 
             stopMotoboyNavigation();
             isMotoboyNavigationActive = true;
+            lastSpokenNavigationInstruction = '';
             document.getElementById('navigation-guidance').classList.remove('hidden');
             updateNavigationGuidance(
                 activeRouteMode === 'store'
@@ -3601,6 +3817,7 @@
             lastNavigationRouteOrigin = null;
             lastDriverCoords = null;
             nextManeuverCoords = null;
+            lastNavigationVoiceDistanceBucket = '';
             navigationRouteRequestId++;
             navigationRouteRequestPending = false;
 
@@ -3622,6 +3839,7 @@
                 startButton.disabled = !activeRouteDestination;
             }
             if (stopButton) stopButton.classList.add('hidden');
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         }
 
         function openMotoboyRouteModal(orderId) {
@@ -3948,6 +4166,18 @@
                         if (!/^store_[0-9a-f]{32}$/i.test(orderId)) {
                             throw new Error('Identificador do pedido inválido.');
                         }
+                        const localOrder = storeOrders.find(order => order.id === orderId);
+                        if (localOrder
+                            && localOrder.status === 'novo'
+                            && localOrder.paymentStatus === 'pagar_na_entrega'
+                            && localOrder.paymentMethod === 'Pagar na entrega') {
+                            await firestoreSdk.updateDoc(firestoreSdk.doc(db, 'orders', orderId), {
+                                status: 'cancelado',
+                                paymentStatus: 'cancelado',
+                                payment: 'Pedido cancelado pelo cliente'
+                            });
+                            return { orderId, status: 'cancelado' };
+                        }
                         const idToken = await user.getIdToken();
                         const response = await fetch(storeCancelEndpoint, {
                             method: 'POST',
@@ -3974,6 +4204,13 @@
                     async updateOrder(orderId, changes) {
                         if (!isMerchant()) throw new Error('Somente a conta autorizada da loja pode atualizar pedidos.');
                         await firestoreSdk.updateDoc(firestoreSdk.doc(db, 'orders', orderId), changes);
+                    },
+                    async deleteStoreOrder(orderId) {
+                        if (!isMerchant()) throw new Error('Somente a conta autorizada da loja pode excluir pedidos.');
+                        if (!/^store_[0-9a-f]{32}$/i.test(orderId)) {
+                            throw new Error('Identificador do pedido inválido.');
+                        }
+                        await firestoreSdk.deleteDoc(firestoreSdk.doc(db, 'orders', orderId));
                     },
                     async claimDeliveryOrder(orderId) {
                         if (!isDriver()) throw new Error('Somente uma conta autorizada de motoboy pode assumir entregas.');
