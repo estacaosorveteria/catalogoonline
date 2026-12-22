@@ -171,6 +171,51 @@ service cloud.firestore {
         && changed.hasOnly(['whatsappOptIn', 'deliveryPaymentDetails']);
     }
 
+    function validFeedbackRating(value) {
+      return value is int && value >= 1 && value <= 5;
+    }
+
+    function validCustomerFeedback(feedback) {
+      return feedback is map
+        && feedback.keys().hasOnly([
+          'deliveryTime',
+          'driverService',
+          'productQuality',
+          'packaging',
+          'comment',
+          'submittedAt'
+        ])
+        && feedback.keys().hasAll([
+          'deliveryTime',
+          'driverService',
+          'productQuality',
+          'packaging',
+          'comment',
+          'submittedAt'
+        ])
+        && validFeedbackRating(feedback.deliveryTime)
+        && validFeedbackRating(feedback.driverService)
+        && validFeedbackRating(feedback.productQuality)
+        && validFeedbackRating(feedback.packaging)
+        && feedback.comment is string
+        && feedback.comment.size() <= 1000
+        && feedback.submittedAt == request.time;
+    }
+
+    function validCustomerFeedbackUpdate() {
+      let data = request.resource.data;
+      let previous = resource.data;
+      let changed = data.diff(previous).affectedKeys();
+      return signedIn()
+        && previous.customerUid == request.auth.uid
+        && previous.mode == 'delivery'
+        && previous.status == 'entregue'
+        && !previous.keys().hasAny(['customerFeedback'])
+        && data.keys().hasAny(['customerFeedback'])
+        && validCustomerFeedback(data.customerFeedback)
+        && changed.hasOnly(['customerFeedback']);
+    }
+
     match /orders/{orderId} {
       allow create: if false;
       allow get, list: if signedIn()
@@ -180,6 +225,7 @@ service cloud.firestore {
       allow update: if (isMerchant() && (validOrderUpdate() || validMerchantCancellation()))
         || validCustomerCancellation()
         || validCustomerDeliveryPreferencesUpdate()
+        || validCustomerFeedbackUpdate()
         || validDriverOrderUpdate();
       allow delete: if isMerchant();
     }
@@ -189,6 +235,123 @@ service cloud.firestore {
         && (isMerchant() || request.auth.uid == driverUid);
       allow list: if isMerchant();
       allow create, update, delete: if isMerchant();
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow create, update: if isMerchant()
+        && request.resource.data.keys().hasOnly([
+          'id', 'name', 'category', 'type', 'image', 'imageScale', 'desc',
+          'price', 'priceUnit', 'flavors', 'addonGroup', 'available',
+          'sortOrder', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'id', 'name', 'category', 'type', 'image', 'desc', 'price',
+          'priceUnit', 'flavors', 'addonGroup', 'available', 'sortOrder', 'updatedAt'
+        ])
+        && request.resource.data.id == productId
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.category is string
+        && request.resource.data.type in ['acai', 'batida', 'picole', 'sorvete']
+        && request.resource.data.image is string
+        && request.resource.data.image.size() <= 2048
+        && request.resource.data.desc is string
+        && request.resource.data.desc.size() <= 500
+        && request.resource.data.price is number
+        && request.resource.data.price > 0
+        && request.resource.data.price <= 10000
+        && request.resource.data.priceUnit is string
+        && request.resource.data.priceUnit.size() <= 20
+        && request.resource.data.flavors is list
+        && request.resource.data.flavors.size() <= 30
+        && request.resource.data.addonGroup in ['', 'acai', 'batida']
+        && request.resource.data.available is bool
+        && request.resource.data.sortOrder is int
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow create, update: if isMerchant()
+        && request.resource.data.keys().hasOnly([
+          'id', 'title', 'subtitle', 'active', 'sortOrder', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'id', 'title', 'subtitle', 'active', 'sortOrder', 'updatedAt'
+        ])
+        && request.resource.data.id == categoryId
+        && categoryId.matches('^[a-z0-9-]{1,40}$')
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 80
+        && request.resource.data.subtitle is string
+        && request.resource.data.subtitle.size() <= 200
+        && request.resource.data.active is bool
+        && request.resource.data.sortOrder is int
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /addons/{addonId} {
+      allow read: if true;
+      allow create, update: if isMerchant()
+        && request.resource.data.keys().hasOnly([
+          'id', 'name', 'group', 'kind', 'price', 'available', 'sortOrder', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'id', 'name', 'group', 'kind', 'price', 'available', 'sortOrder', 'updatedAt'
+        ])
+        && request.resource.data.id == addonId
+        && addonId.matches('^[A-Za-z0-9_-]{1,128}$')
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 60
+        && request.resource.data.group in ['acai', 'batida']
+        && request.resource.data.kind in ['included', 'premium']
+        && request.resource.data.price is number
+        && request.resource.data.price >= 0
+        && request.resource.data.price <= 1000
+        && (request.resource.data.kind == 'included' || request.resource.data.price > 0)
+        && request.resource.data.available is bool
+        && request.resource.data.sortOrder is int
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /storeSettings/{settingsId} {
+      allow read: if true;
+      allow create, update: if isMerchant()
+        && settingsId == 'main'
+        && request.resource.data.keys().hasOnly([
+          'catalogEnabled', 'deliveryFee', 'whatsapp', 'address',
+          'openingHours', 'latitude', 'longitude', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'catalogEnabled', 'deliveryFee', 'whatsapp', 'address',
+          'openingHours', 'latitude', 'longitude', 'updatedAt'
+        ])
+        && request.resource.data.catalogEnabled is bool
+        && request.resource.data.deliveryFee is number
+        && request.resource.data.deliveryFee >= 0
+        && request.resource.data.deliveryFee <= 500
+        && request.resource.data.whatsapp is string
+        && request.resource.data.whatsapp.matches('^[0-9]{10,15}$')
+        && request.resource.data.address is string
+        && request.resource.data.address.size() >= 5
+        && request.resource.data.address.size() <= 250
+        && request.resource.data.openingHours is string
+        && request.resource.data.openingHours.size() <= 160
+        && request.resource.data.latitude is number
+        && request.resource.data.latitude >= -90
+        && request.resource.data.latitude <= 90
+        && request.resource.data.longitude is number
+        && request.resource.data.longitude >= -180
+        && request.resource.data.longitude <= 180
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
     }
   }
 }

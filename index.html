@@ -65,6 +65,45 @@
             overflow: hidden;
         }
 
+        #customer-hero {
+            position: relative;
+            background:
+                radial-gradient(circle at 82% 20%, rgb(243 198 79 / 14%), transparent 24rem),
+                linear-gradient(135deg, #28222B 0%, #352B4F 58%, #3D325E 100%);
+        }
+
+        #customer-hero img {
+            display: block;
+        }
+
+        #customer-hero [class*="bottom-4"] {
+            display: none;
+        }
+
+        #customer-hero [hidden] {
+            display: none !important;
+        }
+
+        #customer-hero > div {
+            min-height: 21rem;
+        }
+
+        #menu-grid .bg-acai-900 {
+            background: linear-gradient(145deg, #F6F4FA 0%, #ECE9F5 100%);
+        }
+
+        #menu-grid .bg-acai-900 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            padding: 0;
+        }
+
+        #menu-grid .rounded-2xl {
+            border-color: #E7E2EF;
+        }
+
         #motoboy-route-modal.route-navigation-active {
             align-items: stretch;
             padding: 0;
@@ -577,12 +616,12 @@
 </head>
 <body class="bg-acai-50 text-slate-800 antialiased">
 
-    <!-- Barra Superior de Demonstração Comercial (Cliente vs. Operação da Loja) -->
+    <!-- Identificação superior da loja -->
     <div id="app-brand-bar" class="bg-acai-900 text-slate-200 text-xs py-2 px-4 border-b border-energy-500/30">
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <span class="flex items-center gap-2 font-medium">
                 <span class="w-2 h-2 rounded-full bg-energy-400 animate-pulse"></span>
-                <span><strong>🎄 Estação do Açaí</strong> • Edição Especial de Natal • Alto Garças - MT</span>
+                <span><strong>Estação do Açaí</strong> • Pedidos online • Alto Garças - MT</span>
             </span>
         </div>
     </div>
@@ -599,23 +638,22 @@
                 <!-- Emblema Oficial Estação do Açaí -->
                 <div class="flex min-w-0 flex-1 items-center gap-2 sm:gap-4">
                     <div class="w-24 h-16 sm:w-32 sm:h-20 lg:w-36 lg:h-24 rounded-2xl bg-acai-900 border-2 border-energy-400 p-0.5 shadow-xl shrink-0 ring-4 ring-white/10 overflow-hidden">
-                        <img src="imagens/logo-estacao-acai.png" alt="Logo natalina da Estação do Açaí" class="w-full h-full object-cover rounded-[0.8rem]">
+                        <img src="imagens/logo-estacao-acai.png" alt="Logo oficial da Estação do Açaí" class="w-full h-full object-cover rounded-[0.8rem]">
                     </div>
 
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <h1 class="font-display text-lg sm:text-2xl font-bold text-white tracking-tight">Estação do Açaí</h1>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-leaf-500 text-white shadow-2xs">
-                                <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> Aberta Agora
+                            <span id="store-open-status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-leaf-500 text-white shadow-2xs">
+                                <span class="w-1.5 h-1.5 rounded-full bg-white"></span> Estação do Açaí
                             </span>
                         </div>
                         <p class="text-xs sm:text-sm text-energy-400 font-medium mt-0.5">
                             "Sabor que vicia, energia que fica!"
                         </p>
                         <p class="text-[10px] sm:text-xs text-acai-100 mt-0.5 flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1">
-                            <span>📍 Alto Garças - MT</span>
-                            <span class="font-bold text-energy-400">🛵 Entrega R$ 4,00</span>
-                            <a href="https://wa.me/5566996884580?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Esta%C3%A7%C3%A3o%20do%20A%C3%A7a%C3%AD." target="_blank" rel="noopener noreferrer" class="hover:text-white hover:underline" aria-label="Falar com a Estação do Açaí pelo WhatsApp">📱 (66) 99688-4580</a>
+                            <span>Alto Garças - MT</span>
+                            <span id="header-delivery-fee" class="font-bold text-energy-400">Entrega R$ 4,00</span>
                         </p>
                     </div>
                 </div>
@@ -628,7 +666,7 @@
                     </button>
 
                     <button onclick="toggleCart()" class="relative flex shrink-0 items-center gap-2 sm:gap-3 bg-energy-400 hover:bg-energy-500 text-acai-900 px-3 sm:px-4 py-2.5 rounded-2xl font-extrabold text-sm transition-all shadow-md active:scale-95">
-                        <span class="text-lg">🛒</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="2"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
                         <div class="text-left hidden sm:block">
                             <span class="block text-[10px] font-bold text-acai-800 uppercase leading-none">Seu Pedido</span>
                             <span id="header-cart-total" class="font-bold text-acai-900">R$ 0,00</span>
@@ -646,20 +684,20 @@
                 <!-- Seletor Entrega vs Retirar no Balcão -->
                 <div class="inline-flex p-1 bg-acai-100 rounded-xl w-full md:w-auto">
                     <button onclick="setDeliveryMode('delivery')" id="btn-mode-delivery" class="flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-bold bg-acai-600 text-white shadow-2xs transition-all flex items-center justify-center gap-2">
-                        <span>🛵</span> Entrega R$ 4,00 (Alto Garças)
+                        <span id="delivery-mode-fee-label">Entrega R$ 4,00 (Alto Garças)</span>
                     </button>
                     <button onclick="setDeliveryMode('pickup')" id="btn-mode-pickup" class="flex-1 md:flex-initial px-4 py-2 rounded-lg text-sm font-semibold text-acai-800 hover:text-acai-900 transition-all flex items-center justify-center gap-2">
-                        <span>🏪</span> Retirar no Balcão (Fila Rápida)
+                        Retirar no Balcão
                     </button>
                 </div>
 
                 <!-- Diferencial de Montagem -->
                 <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-acai-900 bg-energy-100 border border-energy-400 px-3.5 py-2 rounded-xl">
-                    <span class="text-leaf-600">✔ MAIS FRUTA</span>
+                    <span class="text-leaf-600">MAIS FRUTA</span>
                     <span>•</span>
-                    <span class="text-leaf-600">✔ MAIS ENERGIA</span>
+                    <span class="text-leaf-600">MAIS ENERGIA</span>
                     <span>•</span>
-                    <span class="text-leaf-600">✔ MAIS SABOR</span>
+                    <span class="text-leaf-600">MAIS SABOR</span>
                 </div>
             </div>
         </section>
@@ -667,24 +705,27 @@
         <section class="border-b border-acai-100 bg-acai-50">
             <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                 <div class="flex min-w-0 items-start gap-3">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-energy-100 text-xl" aria-hidden="true">📍</span>
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-energy-100" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-acai-700" stroke-width="2"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                    </span>
                     <div class="min-w-0">
                         <h2 class="font-display text-base font-bold text-acai-900">Quer tomar seu açaí aqui na loja?</h2>
-                        <address class="mt-0.5 text-xs not-italic leading-relaxed text-slate-600">Abaixo do Posto Monte Sinai, Av. 7 de Setembro, 1226 - Centro, Alto Garças - MT, 78770-000</address>
+                        <address id="store-address-display" class="mt-0.5 text-xs not-italic leading-relaxed text-slate-600">Abaixo do Posto Monte Sinai, Av. 7 de Setembro, 1226 - Centro, Alto Garças - MT, 78770-000</address>
+                        <p id="store-hours-display" class="hidden mt-1 text-[11px] font-semibold text-slate-500"></p>
                     </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
                     <button type="button" onclick="openStoreRouteModal()" class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-acai-600 px-3 py-2 text-xs font-extrabold text-energy-400 shadow-sm transition-colors hover:bg-acai-800" aria-label="Traçar rota até a Estação do Açaí dentro do sistema">
-                        📍 Traçar rota
+                        Traçar rota
                     </button>
-                    <a href="https://wa.me/5566996884580?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Esta%C3%A7%C3%A3o%20do%20A%C3%A7a%C3%AD." target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-leaf-500 px-3 py-2 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-leaf-600" aria-label="Conversar com a Estação do Açaí no WhatsApp">
-                        💬 WhatsApp
+                    <a id="store-whatsapp-button" href="https://wa.me/5566996884580?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Esta%C3%A7%C3%A3o%20do%20A%C3%A7a%C3%AD." target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-leaf-500 px-3 py-2 text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-leaf-600" aria-label="Conversar com a Estação do Açaí no WhatsApp">
+                        WhatsApp
                     </a>
                 </div>
             </div>
         </section>
 
-        <section class="overflow-hidden bg-gradient-to-br from-acai-900 via-acai-800 to-acai-600 text-white">
+        <section id="customer-hero" class="overflow-hidden text-white">
             <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-2 lg:gap-12">
                 <div class="space-y-5">
                     <span class="inline-flex items-center gap-2 rounded-full border border-energy-400/40 bg-white/10 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-energy-400">
@@ -704,20 +745,48 @@
                             Explorar cardápio <span aria-hidden="true">↓</span>
                         </button>
                         <button type="button" onclick="openStoreRouteModal()" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/40 bg-white/10 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/20">
-                            📍 Visitar a loja
+                            Visitar a loja
                         </button>
                     </div>
                     <div class="flex flex-wrap gap-x-4 gap-y-2 border-t border-white/15 pt-4 text-xs font-semibold text-acai-100">
-                        <span>🛵 Entrega em Alto Garças</span>
-                        <span>🏪 Retirada no balcão</span>
-                        <span>🍓 Acompanhamentos inclusos</span>
+                        <span>Entrega em Alto Garças</span>
+                        <span>Retirada no balcão</span>
+                        <span>Acompanhamentos inclusos</span>
                     </div>
                 </div>
-                <div class="relative">
-                    <img src="imagens/batida-400ml.png" alt="Batidas de açaí servidas em copos plásticos transparentes" class="aspect-[4/3] w-full rounded-3xl border-4 border-white/15 object-cover shadow-2xl">
-                    <div class="absolute bottom-4 left-4 rounded-2xl border border-white/20 bg-acai-900/85 px-4 py-3 shadow-xl backdrop-blur-sm">
-                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-energy-400">Do seu jeito</p>
-                        <p class="mt-0.5 text-sm font-bold text-white">Mais fruta, mais energia, mais sabor.</p>
+                <div id="customer-hero-carousel" class="relative" role="region" aria-label="Fotos da Estação do Açaí" aria-roledescription="carrossel">
+                    <figure class="hero-carousel-slide relative aspect-[4/3] overflow-hidden rounded-3xl border-4 border-white/15 shadow-2xl" data-hero-slide aria-label="1 de 4">
+                        <img src="imagens/hero-slide-acai-bowl.jpg" alt="Açaí com frutas e granola servido em uma tigela" class="h-full w-full object-cover" fetchpriority="high">
+                    </figure>
+                    <figure class="hero-carousel-slide relative aspect-[4/3] overflow-hidden rounded-3xl border-4 border-white/15 shadow-2xl" data-hero-slide aria-label="2 de 4" hidden>
+                        <img src="imagens/hero-slide-store.jpg" alt="Tigela de açaí com banana e granola na loja" class="h-full w-full object-cover" loading="lazy">
+                    </figure>
+                    <figure class="hero-carousel-slide relative aspect-[4/3] overflow-hidden rounded-3xl border-4 border-white/15 shadow-2xl" data-hero-slide aria-label="3 de 4" hidden>
+                        <img src="imagens/hero-slide-acai-dessert.jpg" alt="Tigela de açaí com frutas e cobertura de chocolate" class="h-full w-full object-cover" loading="lazy">
+                    </figure>
+                    <figure class="hero-carousel-slide relative aspect-[4/3] overflow-hidden rounded-3xl border-4 border-white/15 shadow-2xl" data-hero-slide aria-label="4 de 4" hidden>
+                        <img src="imagens/hero-slide-acai-fruit.jpg" alt="Tigela de açaí com frutas e confeitos coloridos" class="h-full w-full object-cover" loading="lazy">
+                    </figure>
+                    <div class="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 rounded-b-2xl bg-gradient-to-t from-black/75 to-transparent px-4 pb-4 pt-10">
+                        <button id="hero-carousel-previous" type="button" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-energy-400" aria-label="Foto anterior">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                        </button>
+                        <div class="flex items-center justify-center gap-2" role="group" aria-label="Escolher foto">
+                            <button type="button" class="hero-carousel-dot h-2.5 w-2.5 rounded-full bg-white transition" data-hero-dot aria-label="Mostrar foto 1" aria-current="true"></button>
+                            <button type="button" class="hero-carousel-dot h-2.5 w-2.5 rounded-full bg-white/50 transition" data-hero-dot aria-label="Mostrar foto 2"></button>
+                            <button type="button" class="hero-carousel-dot h-2.5 w-2.5 rounded-full bg-white/50 transition" data-hero-dot aria-label="Mostrar foto 3"></button>
+                            <button type="button" class="hero-carousel-dot h-2.5 w-2.5 rounded-full bg-white/50 transition" data-hero-dot aria-label="Mostrar foto 4"></button>
+                        </div>
+                        <button id="hero-carousel-next" type="button" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-energy-400" aria-label="Próxima foto">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                        </button>
+                    </div>
+                    <button id="hero-carousel-toggle" type="button" class="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/65 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-energy-400" aria-label="Pausar apresentação" aria-pressed="false">
+                        <svg id="hero-carousel-pause-icon" aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-current"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>
+                        <svg id="hero-carousel-play-icon" aria-hidden="true" viewBox="0 0 24 24" class="hidden h-4 w-4 fill-current"><path d="m8 5 12 7-12 7z"/></svg>
+                    </button>
+                    <span id="hero-carousel-status" class="sr-only" aria-live="polite">Foto 1 de 4</span>
+                </div>
                     </div>
                 </div>
             </div>
@@ -725,28 +794,8 @@
 
         <!-- Navegação por Categorias Reais do Cardápio -->
         <nav class="bg-white/95 backdrop-blur-xs border-b border-slate-200 sm:sticky sm:top-[94px] z-20">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
-                <button onclick="filterMenu('todos', this)" class="cat-btn active px-4 py-2 rounded-xl text-sm font-bold bg-acai-600 text-energy-400 whitespace-nowrap transition-all">
-                    Todos os Itens
-                </button>
-                <button onclick="filterMenu('acai', this)" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-acai-50 text-acai-800 hover:bg-acai-100 whitespace-nowrap transition-all">
-                    Açaí (300ml a 700ml)
-                </button>
-                <button onclick="filterMenu('batidas', this)" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-acai-50 text-acai-800 hover:bg-acai-100 whitespace-nowrap transition-all">
-                    Batidas de Açaí
-                </button>
-                <button onclick="filterMenu('copos', this)" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-acai-50 text-acai-800 hover:bg-acai-100 whitespace-nowrap transition-all">
-                    Copos 180ml & Kids
-                </button>
-                <button onclick="filterMenu('especiais', this)" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-acai-50 text-acai-800 hover:bg-acai-100 whitespace-nowrap transition-all">
-                    Especiais (Pote 1 Litro)
-                </button>
-                <button onclick="filterMenu('picoles', this)" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-acai-50 text-acai-800 hover:bg-acai-100 whitespace-nowrap transition-all">
-                    Picolés (R$ 2,50 a R$ 5,00)
-                </button>
-                <button onclick="filterMenu('sorvetes', this)" class="cat-btn px-4 py-2 rounded-xl text-sm font-bold bg-acai-50 text-acai-800 hover:bg-acai-100 whitespace-nowrap transition-all">
-                    Sorvete Self-Service
-                </button>
+            <div id="menu-category-buttons" class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                <button onclick="filterMenu('todos', this)" class="cat-btn active px-4 py-2 rounded-xl text-sm font-bold bg-acai-600 text-energy-400 whitespace-nowrap transition-all">Todos os Itens</button>
             </div>
         </nav>
 
@@ -757,7 +806,7 @@
                     <h2 id="menu-section-title" class="font-display text-2xl font-bold text-acai-900">Cardápio Completo • Monte do Seu Jeito</h2>
                     <p class="text-sm text-slate-600">Escolha o tamanho e personalize com frutas, acompanhamentos e adicionais premium.</p>
                 </div>
-                <span class="text-xs font-extrabold uppercase tracking-wider bg-leaf-100 text-leaf-600 px-3 py-1.5 rounded-lg self-start">
+                <span id="menu-delivery-fee-label" class="text-xs font-extrabold uppercase tracking-wider bg-leaf-100 text-leaf-600 px-3 py-1.5 rounded-lg self-start">
                     🚚 Taxa de entrega: R$ 4,00
                 </span>
             </div>
@@ -778,11 +827,26 @@
     <!-- ===================================================================== -->
     <!-- VISÃO 2: PAINEL DE PRODUÇÃO & GESTÃO DE FLUXO (PARA O DONO DA LOJA)   -->
     <!-- ===================================================================== -->
-    <div id="merchant-view" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
+    <div id="merchant-view" class="hidden min-h-screen bg-slate-100">
+        <header class="sticky top-0 z-30 border-b border-acai-900/10 bg-acai-900 text-white shadow-sm">
+            <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+                <div class="flex min-w-0 items-center gap-3">
+                    <img src="imagens/logo-estacao-acai.png" alt="Estação do Açaí" class="h-12 w-12 shrink-0 rounded-xl border border-energy-400 bg-white object-cover">
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-energy-400">Operação da loja</p>
+                        <h1 class="truncate font-display text-lg font-bold sm:text-xl">Central de Produção</h1>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="?interface=admin" class="rounded-xl border border-white/15 px-3 py-2 text-xs font-bold text-white hover:bg-white/10">Administração</a>
+                    <a href="?interface=driver" class="rounded-xl border border-white/15 px-3 py-2 text-xs font-bold text-white hover:bg-white/10">Entregas</a>
+                </div>
+            </div>
+        </header>
+        <main class="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
             <div>
-                <span class="text-xs font-extrabold uppercase tracking-wider text-acai-600 bg-acai-100 px-2.5 py-1 rounded-md">Operação Sem Gargalos • Estação do Açaí</span>
-                <h2 class="font-display text-2xl font-bold text-acai-900 mt-2">Central de Produção</h2>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-acai-600 bg-acai-100 px-2.5 py-1 rounded-md">Acompanhamento em tempo real</span>
                 <p class="text-sm text-slate-500">Acompanhe cada pedido por etapa. Pagamentos são confirmados pelo checkout ou na entrega.</p>
                 <p id="firebase-status" class="text-xs text-amber-700 mt-1" role="status">Conectando ao Firebase...</p>
             </div>
@@ -791,7 +855,6 @@
                     <span class="block text-xs text-acai-800 font-bold">Pagamentos Confirmados</span>
                     <span id="merchant-revenue" class="font-display text-xl font-bold text-acai-900">R$ 0,00</span>
                 </div>
-                <a href="?interface=admin" class="rounded-xl bg-acai-900 px-3 py-2.5 text-xs font-extrabold text-energy-400 hover:bg-acai-800">📊 Administração</a>
             </div>
         </div>
 
@@ -855,6 +918,7 @@
                 </div>
                 <div id="col-em_entrega" class="space-y-3"></div>
             </div>
+            </main>
         </div>
     </div>
 
@@ -863,7 +927,7 @@
         <header class="border-b border-acai-900/10 bg-acai-900 text-white">
             <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
                 <div class="flex min-w-0 items-center gap-3">
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-energy-400 bg-acai-600 text-xl" aria-hidden="true">📊</div>
+                    <img src="imagens/logo-estacao-acai.png" alt="Estação do Açaí" class="h-11 w-11 shrink-0 rounded-xl border border-energy-400 bg-white object-cover">
                     <div class="min-w-0">
                         <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-energy-400">Gestão global</p>
                         <h1 class="truncate font-display text-lg font-bold sm:text-xl">Central Administrativa</h1>
@@ -890,6 +954,11 @@
             </section>
 
             <div id="admin-dashboard" class="hidden space-y-5">
+                <nav class="flex flex-wrap gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm" aria-label="Seções administrativas">
+                    <button type="button" onclick="setAdminView('overview')" class="admin-view-button rounded-xl bg-acai-600 px-4 py-2.5 text-xs font-extrabold text-white" data-admin-view="overview">Resumo</button>
+                    <button type="button" onclick="setAdminView('catalog')" class="admin-view-button rounded-xl px-4 py-2.5 text-xs font-extrabold text-slate-600 hover:bg-acai-50" data-admin-view="catalog">Gestão da loja</button>
+                </nav>
+                <div id="admin-overview-panel" class="space-y-5">
                 <section class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <p class="text-xs font-bold text-slate-500">Visão atualizada em tempo real</p>
@@ -989,14 +1058,185 @@
                         </table>
                     </div>
                 </section>
+                </div>
+
+                <div id="admin-catalog-manager" class="hidden space-y-4">
+                    <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                            <div>
+                                <h2 class="font-display text-xl font-bold text-acai-900">Gestão da loja</h2>
+                                <p class="mt-1 text-sm text-slate-600">Atualize o cardápio e as informações da loja sem alterar o código.</p>
+                            </div>
+                            <button id="admin-catalog-import" type="button" onclick="importDefaultCatalog()" class="hidden rounded-xl bg-energy-400 px-4 py-2.5 text-xs font-extrabold text-acai-900 hover:bg-energy-300">Importar cardápio atual para o Firebase</button>
+                        </div>
+                        <p id="admin-catalog-status" class="mt-2 text-xs text-slate-500" role="status">Carregando catálogo...</p>
+                        <nav class="mt-4 flex gap-2 overflow-x-auto border-b border-slate-100 pb-2" aria-label="Gestão do catálogo">
+                            <button type="button" onclick="setAdminCatalogTab('products')" class="admin-catalog-tab rounded-lg bg-acai-50 px-3 py-2 text-xs font-bold text-acai-900" data-catalog-tab="products">Produtos</button>
+                            <button type="button" onclick="setAdminCatalogTab('categories')" class="admin-catalog-tab rounded-lg px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50" data-catalog-tab="categories">Categorias</button>
+                            <button type="button" onclick="setAdminCatalogTab('addons')" class="admin-catalog-tab rounded-lg px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50" data-catalog-tab="addons">Adicionais</button>
+                            <button type="button" onclick="setAdminCatalogTab('settings')" class="admin-catalog-tab rounded-lg px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50" data-catalog-tab="settings">Configurações</button>
+                        </nav>
+                    </section>
+
+                    <section id="admin-catalog-products" class="admin-catalog-panel grid gap-4 xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+                        <form id="admin-product-form" class="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" onsubmit="event.preventDefault(); saveAdminProduct();">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 id="admin-product-form-title" class="font-display text-lg font-bold text-acai-900">Adicionar produto</h3>
+                                <button type="button" onclick="resetAdminProductForm()" class="text-xs font-bold text-slate-500 hover:text-acai-800">Limpar</button>
+                            </div>
+                            <input id="admin-product-id" type="hidden">
+                            <label class="block text-xs font-bold text-slate-600">Nome
+                                <input id="admin-product-name" required maxlength="100" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-acai-600 focus:outline-none">
+                            </label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="block text-xs font-bold text-slate-600">Categoria
+                                    <select id="admin-product-category" required class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:border-acai-600 focus:outline-none"></select>
+                                </label>
+                                <label class="block text-xs font-bold text-slate-600">Tipo
+                                    <select id="admin-product-type" required class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm focus:border-acai-600 focus:outline-none">
+                                        <option value="acai">Açaí</option>
+                                        <option value="batida">Batida</option>
+                                        <option value="picole">Picolé</option>
+                                        <option value="sorvete">Sorvete por peso</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="block text-xs font-bold text-slate-600">Preço (R$)
+                                    <input id="admin-product-price" type="number" min="0.01" max="10000" step="0.01" required class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-acai-600 focus:outline-none">
+                                </label>
+                                <label class="block text-xs font-bold text-slate-600">Unidade do preço (opcional)
+                                    <input id="admin-product-price-unit" maxlength="20" placeholder="/kg" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-acai-600 focus:outline-none">
+                                </label>
+                            </div>
+                            <label class="block text-xs font-bold text-slate-600">Descrição
+                                <textarea id="admin-product-description" rows="3" maxlength="500" required class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-acai-600 focus:outline-none"></textarea>
+                            </label>
+                            <label class="block text-xs font-bold text-slate-600">Sabores (um por linha)
+                                <textarea id="admin-product-flavors" rows="3" maxlength="1000" placeholder="Morango&#10;Chocolate" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-acai-600 focus:outline-none"></textarea>
+                            </label>
+                            <p class="rounded-xl bg-acai-50 px-3 py-2 text-[11px] text-acai-800">Os adicionais premium e acompanhamentos são associados automaticamente ao tipo do produto.</p>
+                            <div class="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
+                                <label class="block text-xs font-bold text-slate-600">Foto do produto
+                                    <input id="admin-product-image" type="file" accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full rounded-xl border border-slate-200 p-2 text-xs">
+                                </label>
+                                <label class="flex items-center gap-2 pb-2 text-xs font-bold text-slate-700">
+                                    <input id="admin-product-available" type="checkbox" checked class="h-4 w-4 accent-acai-600"> Disponível
+                                </label>
+                            </div>
+                            <p id="admin-product-error" class="hidden text-xs text-rose-600" role="alert"></p>
+                            <button type="submit" class="w-full rounded-xl bg-acai-600 px-4 py-3 text-sm font-extrabold text-energy-400 hover:bg-acai-800">Salvar produto</button>
+                        </form>
+                        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                            <h3 class="font-display text-lg font-bold text-acai-900">Produtos do cardápio</h3>
+                            <div id="admin-products-list" class="mt-3 divide-y divide-slate-100"></div>
+                        </div>
+                    </section>
+
+                    <section id="admin-catalog-categories" class="admin-catalog-panel hidden grid gap-4 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
+                        <form class="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" onsubmit="event.preventDefault(); saveAdminCategory();">
+                            <h3 class="font-display text-lg font-bold text-acai-900">Criar ou editar categoria</h3>
+                            <input id="admin-category-id" type="hidden">
+                            <label class="block text-xs font-bold text-slate-600">Nome da categoria
+                                <input id="admin-category-title" required maxlength="80" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-acai-600 focus:outline-none">
+                            </label>
+                            <label class="block text-xs font-bold text-slate-600">Descrição curta
+                                <textarea id="admin-category-subtitle" rows="3" maxlength="200" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-acai-600 focus:outline-none"></textarea>
+                            </label>
+                            <p id="admin-category-error" class="hidden text-xs text-rose-600" role="alert"></p>
+                            <button type="submit" class="w-full rounded-xl bg-acai-600 px-4 py-3 text-sm font-extrabold text-energy-400 hover:bg-acai-800">Salvar categoria</button>
+                        </form>
+                        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                            <h3 class="font-display text-lg font-bold text-acai-900">Categorias</h3>
+                            <div id="admin-categories-list" class="mt-3 divide-y divide-slate-100"></div>
+                        </div>
+                    </section>
+
+                    <section id="admin-catalog-addons" class="admin-catalog-panel hidden grid gap-4 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)]">
+                        <form class="space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" onsubmit="event.preventDefault(); saveAdminAddon();">
+                            <h3 class="font-display text-lg font-bold text-acai-900">Criar ou editar adicional</h3>
+                            <input id="admin-addon-id" type="hidden">
+                            <label class="block text-xs font-bold text-slate-600">Nome
+                                <input id="admin-addon-name" required maxlength="60" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm focus:border-acai-600 focus:outline-none">
+                            </label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="block text-xs font-bold text-slate-600">Grupo
+                                    <select id="admin-addon-group" class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm">
+                                        <option value="acai">Açaí</option>
+                                        <option value="batida">Batida</option>
+                                    </select>
+                                </label>
+                                <label class="block text-xs font-bold text-slate-600">Tipo
+                                    <select id="admin-addon-kind" onchange="toggleAdminAddonPrice()" class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm">
+                                        <option value="premium">Premium (cobrado)</option>
+                                        <option value="included">Acompanhamento incluso</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <label id="admin-addon-price-field" class="block text-xs font-bold text-slate-600">Preço (R$)
+                                <input id="admin-addon-price" type="number" min="0.01" max="1000" step="0.01" value="1.00" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
+                            </label>
+                            <label class="flex items-center gap-2 text-xs font-bold text-slate-700">
+                                <input id="admin-addon-available" type="checkbox" checked class="h-4 w-4 accent-acai-600"> Disponível
+                            </label>
+                            <p id="admin-addon-error" class="hidden text-xs text-rose-600" role="alert"></p>
+                            <button type="submit" class="w-full rounded-xl bg-acai-600 px-4 py-3 text-sm font-extrabold text-energy-400 hover:bg-acai-800">Salvar adicional</button>
+                        </form>
+                        <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                            <h3 class="font-display text-lg font-bold text-acai-900">Adicionais e acompanhamentos</h3>
+                            <div id="admin-addons-list" class="mt-3 divide-y divide-slate-100"></div>
+                        </div>
+                    </section>
+
+                    <section id="admin-catalog-settings" class="admin-catalog-panel hidden">
+                        <form id="admin-settings-form" class="max-w-3xl space-y-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" onsubmit="event.preventDefault(); saveAdminStoreSettings();">
+                            <h3 class="font-display text-lg font-bold text-acai-900">Configurações da loja</h3>
+                            <div class="grid gap-3 sm:grid-cols-2">
+                                <label class="block text-xs font-bold text-slate-600">Taxa de entrega (R$)
+                                    <input id="admin-store-delivery-fee" type="number" min="0" max="500" step="0.01" required class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
+                                </label>
+                                <label class="block text-xs font-bold text-slate-600">WhatsApp da loja (com código do país)
+                                    <input id="admin-store-whatsapp" inputmode="numeric" maxlength="20" required class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
+                                </label>
+                            </div>
+                            <label class="block text-xs font-bold text-slate-600">Endereço
+                                <input id="admin-store-address" required maxlength="250" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
+                            </label>
+                            <label class="block text-xs font-bold text-slate-600">Horário de funcionamento
+                                <input id="admin-store-hours" maxlength="160" placeholder="Todos os dias, das 12h às 22h" class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
+                            </label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <label class="block text-xs font-bold text-slate-600">Latitude da loja
+                                    <input id="admin-store-latitude" type="number" min="-90" max="90" step="any" required class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
+                                </label>
+                                <label class="block text-xs font-bold text-slate-600">Longitude da loja
+                                    <input id="admin-store-longitude" type="number" min="-180" max="180" step="any" required class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm">
+                                </label>
+                            </div>
+                            <p id="admin-settings-error" class="hidden text-xs text-rose-600" role="alert"></p>
+                            <button type="submit" class="rounded-xl bg-acai-600 px-5 py-3 text-sm font-extrabold text-energy-400 hover:bg-acai-800">Salvar configurações</button>
+                        </form>
+                    </section>
+                </div>
             </div>
         </main>
     </div>
 
-    <div id="driver-view" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        <div class="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
-            <span class="rounded-md bg-acai-100 px-2.5 py-1 text-xs font-extrabold uppercase tracking-wider text-acai-600">Entregas • Estação do Açaí</span>
-            <h2 class="mt-2 font-display text-2xl font-bold text-acai-900">Área do Motoboy</h2>
+    <div id="driver-view" class="hidden min-h-screen bg-slate-100">
+        <header class="sticky top-0 z-30 border-b border-acai-900/10 bg-acai-900 text-white shadow-sm">
+            <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+                <div class="flex min-w-0 items-center gap-3">
+                    <img src="imagens/logo-estacao-acai.png" alt="Estação do Açaí" class="h-12 w-12 shrink-0 rounded-xl border border-energy-400 bg-white object-cover">
+                    <div class="min-w-0">
+                        <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-energy-400">Entregas</p>
+                        <h1 class="truncate font-display text-lg font-bold sm:text-xl">Área do Motoboy</h1>
+                    </div>
+                </div>
+                <a href="?interface=production" class="rounded-xl border border-white/15 px-3 py-2 text-xs font-bold text-white hover:bg-white/10">Produção</a>
+            </div>
+        </header>
+        <main class="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-7">
+        <div class="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <p class="text-sm text-slate-500">Acompanhe os pedidos ativos de entrega e atualize cada etapa em tempo real.</p>
             <p id="driver-firebase-status" class="mt-1 text-xs text-amber-700" role="status">Conectando ao Firebase...</p>
         </div>
@@ -1024,6 +1264,7 @@
             </div>
             <div id="driver-orders" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
         </section>
+        </main>
     </div>
 
     <!-- ===================================================================== -->
@@ -1066,7 +1307,7 @@
                         <div class="flex items-center gap-2.5">
                             <input type="checkbox" id="flag-acai-completo" onchange="toggleAcaiCompleto(this.checked)" class="w-4 h-4 accent-acai-600">
                             <div>
-                                <span id="flag-completo-title" class="block text-sm font-extrabold text-acai-900">⚡ Açaí Completo</span>
+                                <span id="flag-completo-title" class="block text-sm font-extrabold text-acai-900">Açaí Completo</span>
                                 <span class="block text-[11px] text-acai-800">Marcar todos os acompanhamentos gratuitos</span>
                             </div>
                         </div>
@@ -1180,7 +1421,7 @@
 
                 <div class="pt-2 space-y-2">
                     <button id="place-order-button" onclick="placeOrder()" class="w-full py-3.5 rounded-xl bg-leaf-500 hover:bg-leaf-600 text-white font-extrabold text-sm shadow-md transition-all active:scale-95">
-                        <span id="gate-confirm-btn-label">🔒 Pagar com Mercado Pago</span>
+                        <span id="gate-confirm-btn-label">Pagar com Mercado Pago</span>
                     </button>
                     <p id="gate-confirm-note" class="text-[11px] text-center text-slate-500">O pagamento será confirmado pelo Mercado Pago.</p>
                 </div>
@@ -1192,7 +1433,7 @@
     <!-- ABA / MODAL DE STATUS DO PEDIDO EM TEMPO REAL PARA O CLIENTE          -->
     <!-- ===================================================================== -->
     <div id="order-tracking-modal" class="fixed inset-0 bg-acai-900/80 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border-t-4 border-energy-400">
+        <div class="bg-white rounded-3xl max-h-[90vh] max-w-lg w-full overflow-hidden flex flex-col shadow-2xl border-t-4 border-energy-400">
             <div class="p-5 bg-acai-600 text-white flex items-center justify-between">
                 <div>
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-energy-400">Acompanhamento em Tempo Real</span>
@@ -1201,7 +1442,7 @@
                 <button onclick="closeOrderTrackingModal()" class="p-2 rounded-xl hover:bg-acai-800 text-energy-400 font-bold">✕</button>
             </div>
 
-            <div class="p-5 space-y-5">
+            <div class="p-5 space-y-5 overflow-y-auto">
                 <!-- Barra de Status Visual em 3 Etapas -->
                 <div class="space-y-3">
                     <!-- Etapa 1 -->
@@ -1257,6 +1498,65 @@
                         <span id="track-phone-label" class="text-slate-600">Com sua autorização, avisaremos pelo WhatsApp cadastrado.</span>
                     </div>
                 </div>
+
+                <section id="customer-feedback-section" class="hidden rounded-2xl border border-energy-400/60 bg-energy-50 p-4">
+                    <div class="mb-4">
+                        <h4 class="font-display text-lg font-bold text-acai-900">Como foi sua experiência?</h4>
+                        <p class="text-xs text-slate-600">Sua avaliação ajuda a melhorar cada entrega. Leva menos de um minuto.</p>
+                    </div>
+                    <form id="customer-feedback-form" onsubmit="submitCustomerFeedback(event)" class="space-y-4">
+                        <fieldset class="space-y-2">
+                            <legend class="text-sm font-bold text-acai-900">Tempo de entrega</legend>
+                            <div class="grid grid-cols-5 gap-2">
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-delivery-time" value="1" class="sr-only"><span>1</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-delivery-time" value="2" class="sr-only"><span>2</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-delivery-time" value="3" class="sr-only"><span>3</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-delivery-time" value="4" class="sr-only"><span>4</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-delivery-time" value="5" class="sr-only"><span>5</span></label>
+                            </div>
+                            <p class="text-[10px] text-slate-500">1 = muito demorado • 5 = muito rápido</p>
+                        </fieldset>
+                        <fieldset class="space-y-2">
+                            <legend class="text-sm font-bold text-acai-900">Atendimento do entregador</legend>
+                            <div class="grid grid-cols-5 gap-2">
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-driver-service" value="1" class="sr-only"><span>1</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-driver-service" value="2" class="sr-only"><span>2</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-driver-service" value="3" class="sr-only"><span>3</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-driver-service" value="4" class="sr-only"><span>4</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-driver-service" value="5" class="sr-only"><span>5</span></label>
+                            </div>
+                            <p class="text-[10px] text-slate-500">1 = ruim • 5 = excelente</p>
+                        </fieldset>
+                        <fieldset class="space-y-2">
+                            <legend class="text-sm font-bold text-acai-900">Qualidade e sabor do pedido</legend>
+                            <div class="grid grid-cols-5 gap-2">
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-product-quality" value="1" class="sr-only"><span>1</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-product-quality" value="2" class="sr-only"><span>2</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-product-quality" value="3" class="sr-only"><span>3</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-product-quality" value="4" class="sr-only"><span>4</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-product-quality" value="5" class="sr-only"><span>5</span></label>
+                            </div>
+                            <p class="text-[10px] text-slate-500">1 = ruim • 5 = excelente</p>
+                        </fieldset>
+                        <fieldset class="space-y-2">
+                            <legend class="text-sm font-bold text-acai-900">Embalagem e apresentação</legend>
+                            <div class="grid grid-cols-5 gap-2">
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-packaging" value="1" class="sr-only"><span>1</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-packaging" value="2" class="sr-only"><span>2</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-packaging" value="3" class="sr-only"><span>3</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-packaging" value="4" class="sr-only"><span>4</span></label>
+                                <label class="cursor-pointer rounded-xl border border-slate-200 bg-white p-2 text-center text-xs font-bold has-[:checked]:border-acai-600 has-[:checked]:bg-acai-100"><input required type="radio" name="feedback-packaging" value="5" class="sr-only"><span>5</span></label>
+                            </div>
+                            <p class="text-[10px] text-slate-500">1 = ruim • 5 = excelente</p>
+                        </fieldset>
+                        <label class="block space-y-1">
+                            <span class="text-sm font-bold text-acai-900">Quer deixar um comentário?</span>
+                            <textarea id="customer-feedback-comment" rows="3" maxlength="1000" placeholder="Conte o que gostou ou o que podemos melhorar (opcional)" class="w-full rounded-xl border border-slate-200 bg-white p-3 text-sm focus:border-acai-600 focus:outline-none"></textarea>
+                        </label>
+                        <button id="customer-feedback-submit" type="submit" class="w-full rounded-xl bg-acai-600 py-3 text-sm font-extrabold text-energy-400 hover:bg-acai-800">Enviar avaliação</button>
+                    </form>
+                    <p id="customer-feedback-thanks" class="hidden rounded-xl bg-emerald-50 p-3 text-sm font-semibold text-leaf-700" role="status">Obrigado pela sua avaliação! Ela foi enviada para a Estação do Açaí.</p>
+                </section>
             </div>
         </div>
     </div>
@@ -1395,7 +1695,7 @@
         
         <div class="p-5 bg-acai-600 text-white flex items-center justify-between">
             <h3 class="font-display text-xl font-bold flex items-center gap-2">
-                <span>🛒</span> Seu Pedido
+                Seu Pedido
             </h3>
             <button onclick="toggleCart()" class="p-2 rounded-xl hover:bg-acai-800 text-energy-400 font-bold">✕</button>
         </div>
@@ -1412,7 +1712,7 @@
                     <input type="text" id="cust-name" placeholder="Seu Nome Completo *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-acai-600">
                     <div>
                         <input type="tel" id="cust-phone" placeholder="Seu WhatsApp com DDD * (Ex: 66 99999-9999)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-acai-600">
-                        <span class="block text-[11px] text-leaf-600 font-semibold mt-1">📲 Este WhatsApp será usado para contato sobre seu pedido.</span>
+                        <span class="block text-[11px] text-leaf-600 font-semibold mt-1">Este WhatsApp será usado para contato sobre seu pedido.</span>
                         <label id="cust-whatsapp-consent-wrap" class="mt-2 flex cursor-pointer items-start gap-2 rounded-xl bg-emerald-50 p-2.5 text-xs leading-relaxed text-slate-700">
                             <input id="cust-whatsapp-consent" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-leaf-600">
                             <span>Autorizo receber atualizações deste pedido de entrega pelo WhatsApp.</span>
@@ -1443,7 +1743,7 @@
                 <div id="delivery-address-fields" class="space-y-2.5">
                     <!-- Botão de Localização Atual (GPS) -->
                     <button type="button" onclick="requestLocationPermissionAndLocate()" id="btn-get-location" class="w-full py-2.5 px-3.5 rounded-xl bg-acai-50 hover:bg-acai-100 border border-acai-600/30 text-acai-800 font-bold text-xs flex items-center justify-center gap-2 transition-all">
-                        <span>📍</span> <span id="btn-location-text">Usar Minha Localização Atual (GPS)</span>
+                        <span id="btn-location-text">Usar Minha Localização Atual (GPS)</span>
                     </button>
                     <button type="button" onclick="openManualLocationMap()" class="w-full py-2.5 px-3.5 rounded-xl bg-white hover:bg-acai-50 border border-slate-200 text-acai-800 font-bold text-xs transition-all">
                         Marcar endereço no mapa
@@ -1452,7 +1752,6 @@
                     <!-- Card de Solicitação / Instrução de Permissão de GPS -->
                     <div id="location-permission-prompt" class="hidden p-3.5 rounded-2xl bg-amber-50 border border-amber-300 space-y-2.5 text-xs">
                         <div class="flex items-start gap-2.5">
-                            <span class="text-lg leading-none">🛰️</span>
                             <div class="space-y-1">
                                 <p id="permission-prompt-title" class="font-extrabold text-amber-900">Permitir acesso à sua localização?</p>
                                 <p id="permission-prompt-desc" class="text-amber-800 leading-relaxed">
@@ -1471,7 +1770,7 @@
                     </div>
 
                     <div id="location-status-badge" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-[11px] text-leaf-600 font-bold">
-                        <span id="location-coords-label">✅ Localização anexada para o entregador!</span>
+                        <span id="location-coords-label">Localização anexada para o entregador.</span>
                         <button type="button" onclick="clearCurrentLocation()" class="text-rose-500 hover:text-rose-700 underline ml-2">Remover</button>
                     </div>
 
@@ -1589,17 +1888,33 @@
         // =====================================================================
         // VARIÁVEIS DE ESTADO GLOBAIS E REGRAS DE COMPLEMENTOS
         // =====================================================================
-        const STORE_ADDRESS = 'Abaixo do Posto Monte Sinai, Av. 7 de Setembro, 1226 - Centro, Alto Garças - MT, 78770-000';
-        const STORE_WHATSAPP = '5566996884580';
+        let STORE_ADDRESS = 'Abaixo do Posto Monte Sinai, Av. 7 de Setembro, 1226 - Centro, Alto Garças - MT, 78770-000';
+        let STORE_WHATSAPP = '5566996884580';
+        let STORE_OPENING_HOURS = '';
         const DELIVERY_PROOF_MAX_BYTES = 10 * 1024 * 1024;
         // Pino da ficha do Google Maps associada ao endereço da sorveteria.
-        const STORE_COORDS = { lat: -16.9503009, lng: -53.5276301 };
+        let STORE_COORDS = { lat: -16.9503009, lng: -53.5276301 };
         const CUSTOMER_GPS_TARGET_ACCURACY_METERS = 40;
         const CUSTOMER_GPS_MAX_ACCEPTABLE_ACCURACY_METERS = 100;
         const CUSTOMER_GPS_TIMEOUT_MS = 20000;
-        const DELIVERY_FEE = 4;
+        let DELIVERY_FEE = 4;
+        const DEFAULT_MENU_CATEGORIES = [
+            { id: 'acai', title: 'Açaí Tradicional (300ml a 700ml)', subtitle: 'Escolha o tamanho e personalize com frutas, acompanhamentos e adicionais', active: true, sortOrder: 0 },
+            { id: 'batidas', title: 'Batidas de Açaí', subtitle: 'Batidas cremosas preparadas na hora com leite em pó, leite condensado, banana e paçoca', active: true, sortOrder: 1 },
+            { id: 'copos', title: 'Copos 180ml & Linha Kids', subtitle: 'Porções individuais práticas para qualquer hora do dia', active: true, sortOrder: 2 },
+            { id: 'especiais', title: 'Especiais (Pote 1 Litro)', subtitle: 'Ideal para dividir com a família ou galera', active: true, sortOrder: 3 },
+            { id: 'picoles', title: 'Picolés (Big Creme & Itu)', subtitle: 'Sabores refrescantes de fruta, recheados e linha especial', active: true, sortOrder: 4 },
+            { id: 'sorvetes', title: 'Sorvete Self-Service', subtitle: 'Sirva-se à vontade e pague por peso (R$ 49,90/kg)', active: true, sortOrder: 5 }
+        ];
+        let menuCategories = DEFAULT_MENU_CATEGORIES.slice();
+        let adminCatalogProducts = [];
+        let adminCatalogCategories = [];
+        let adminCatalogAddons = [];
+        let adminCatalogSettings = {};
+        const catalogSnapshotKinds = new Set();
+        let storeCatalogLoaded = false;
 
-        const acaiIncludedToppings = [
+        const DEFAULT_ACAI_INCLUDED_TOPPINGS = [
             'Leite em pó',
             'Leite condensado',
             'Morango',
@@ -1609,7 +1924,7 @@
             'Granola'
         ];
 
-        const acaiPremiumAddons = [
+        const DEFAULT_ACAI_PREMIUM_ADDONS = [
             { id: 'nutella', name: 'Nutella', price: 4.00 },
             { id: 'ovomaltine', name: 'Ovomaltine', price: 3.00 },
             { id: 'pacoca', name: 'Paçoca', price: 2.00 },
@@ -1619,18 +1934,22 @@
             { id: 'bis', name: 'Bis', price: 2.50 }
         ];
 
-        const batidaIncludedToppings = [
+        const DEFAULT_BATIDA_INCLUDED_TOPPINGS = [
             'Leite em pó',
             'Leite condensado',
             'Banana',
             'Paçoca'
         ];
 
-        const batidaPremiumAddons = [
+        const DEFAULT_BATIDA_PREMIUM_ADDONS = [
             { id: 'nutella', name: 'Nutella', price: 4.00 },
             { id: 'ovomaltine', name: 'Ovomaltine', price: 3.00 },
             { id: 'amendoim', name: 'Amendoim', price: 2.00 }
         ];
+        let acaiIncludedToppings = DEFAULT_ACAI_INCLUDED_TOPPINGS.slice();
+        let acaiPremiumAddons = DEFAULT_ACAI_PREMIUM_ADDONS.slice();
+        let batidaIncludedToppings = DEFAULT_BATIDA_INCLUDED_TOPPINGS.slice();
+        let batidaPremiumAddons = DEFAULT_BATIDA_PREMIUM_ADDONS.slice();
 
         const requestedInterface = new URLSearchParams(window.location.search).get('interface');
         const activeInterface = ['production', 'driver', 'admin'].includes(requestedInterface) ? requestedInterface : 'customer';
@@ -1695,7 +2014,7 @@
             }),
             motorcycle: Object.freeze({
                 label: 'de moto',
-                icon: '🛵',
+                icon: '',
                 endpoint: 'https://router.project-osrm.org/route/v1/driving'
             }),
             car: Object.freeze({
@@ -1744,6 +2063,109 @@
             return Number(value || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
         }
 
+        function applyStoreSettings(settings) {
+            const fee = Number(settings.deliveryFee);
+            if (Number.isFinite(fee) && fee >= 0 && fee <= 500) DELIVERY_FEE = fee;
+            if (typeof settings.address === 'string' && settings.address.trim()) {
+                STORE_ADDRESS = settings.address.trim().slice(0, 250);
+            }
+            if (typeof settings.whatsapp === 'string' && /^\d{10,15}$/.test(settings.whatsapp)) {
+                STORE_WHATSAPP = settings.whatsapp;
+            }
+            if (typeof settings.openingHours === 'string') {
+                STORE_OPENING_HOURS = settings.openingHours.slice(0, 160);
+            }
+            const lat = Number(settings.latitude);
+            const lng = Number(settings.longitude);
+            if (Number.isFinite(lat) && lat >= -90 && lat <= 90 && Number.isFinite(lng) && lng >= -180 && lng <= 180) {
+                STORE_COORDS = { lat, lng };
+            }
+
+            const feeText = formatBRL(DELIVERY_FEE);
+            const headerFee = document.getElementById('header-delivery-fee');
+            const modeFee = document.getElementById('delivery-mode-fee-label');
+            const menuFee = document.getElementById('menu-delivery-fee-label');
+            if (headerFee) headerFee.innerText = `Entrega ${feeText}`;
+            if (modeFee) modeFee.innerText = `Entrega ${feeText} (Alto Garças)`;
+            if (menuFee) menuFee.innerText = `🚚 Taxa de entrega: ${feeText}`;
+            const addressElement = document.getElementById('store-address-display');
+            if (addressElement) addressElement.innerText = STORE_ADDRESS;
+            const hoursElement = document.getElementById('store-hours-display');
+            if (hoursElement) {
+                hoursElement.innerText = STORE_OPENING_HOURS ? `Funcionamento: ${STORE_OPENING_HOURS}` : '';
+                hoursElement.classList.toggle('hidden', !STORE_OPENING_HOURS);
+            }
+            const whatsappHref = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent('Olá, gostaria de saber mais sobre a Estação do Açaí.')}`;
+            ['store-whatsapp-contact', 'store-whatsapp-button'].forEach(id => {
+                const link = document.getElementById(id);
+                if (link) link.href = whatsappHref;
+            });
+            const whatsappContact = document.getElementById('store-whatsapp-contact');
+            if (whatsappContact) whatsappContact.innerText = `+${STORE_WHATSAPP}`;
+            if (document.getElementById('summary-fee')) {
+                document.getElementById('summary-fee').innerText = feeText;
+            }
+        }
+
+        function handleStoreCatalogSnapshot(kind, records) {
+            if (kind === 'products') adminCatalogProducts = records;
+            if (kind === 'categories') adminCatalogCategories = records;
+            if (kind === 'addons') adminCatalogAddons = records;
+            if (kind === 'settings') adminCatalogSettings = records || {};
+
+            if (adminCatalogSettings.catalogEnabled === true) {
+                menuItems = adminCatalogProducts
+                    .filter(product => product.available === true)
+                    .map(product => {
+                        const defaultProduct = DEFAULT_MENU_ITEMS.find(item => item.id === product.id);
+                        const usesLegacyImage = product.image === 'imagens/acai-400ml.png'
+                            || product.image === 'imagens/batida-400ml.png';
+                        return defaultProduct && usesLegacyImage
+                            ? { ...product, image: defaultProduct.image }
+                            : product;
+                    });
+                menuCategories = adminCatalogCategories.length
+                    ? adminCatalogCategories
+                    : DEFAULT_MENU_CATEGORIES.slice();
+            } else {
+                menuItems = DEFAULT_MENU_ITEMS;
+                menuCategories = DEFAULT_MENU_CATEGORIES.slice();
+            }
+            if (adminCatalogSettings.catalogEnabled === true && adminCatalogAddons.length) {
+                const activeAddons = adminCatalogAddons.filter(addon => addon.available !== false);
+                acaiIncludedToppings = activeAddons
+                    .filter(addon => addon.group === 'acai' && addon.kind === 'included')
+                    .map(addon => addon.name);
+                batidaIncludedToppings = activeAddons
+                    .filter(addon => addon.group === 'batida' && addon.kind === 'included')
+                    .map(addon => addon.name);
+                acaiPremiumAddons = activeAddons
+                    .filter(addon => addon.group === 'acai' && addon.kind === 'premium')
+                    .map(addon => ({ id: addon.id, name: addon.name, price: Number(addon.price) }));
+                batidaPremiumAddons = activeAddons
+                    .filter(addon => addon.group === 'batida' && addon.kind === 'premium')
+                    .map(addon => ({ id: addon.id, name: addon.name, price: Number(addon.price) }));
+            } else if (adminCatalogSettings.catalogEnabled === true) {
+                acaiIncludedToppings = [];
+                acaiPremiumAddons = [];
+                batidaIncludedToppings = [];
+                batidaPremiumAddons = [];
+            } else {
+                acaiIncludedToppings = DEFAULT_ACAI_INCLUDED_TOPPINGS.slice();
+                acaiPremiumAddons = DEFAULT_ACAI_PREMIUM_ADDONS.slice();
+                batidaIncludedToppings = DEFAULT_BATIDA_INCLUDED_TOPPINGS.slice();
+                batidaPremiumAddons = DEFAULT_BATIDA_PREMIUM_ADDONS.slice();
+            }
+            if (kind === 'settings') applyStoreSettings(adminCatalogSettings);
+
+            catalogSnapshotKinds.add(kind);
+            storeCatalogLoaded = ['products', 'categories', 'addons', 'settings'].every(snapshotKind => catalogSnapshotKinds.has(snapshotKind));
+            renderCategoryButtons();
+            renderMenu();
+            updateCartUI();
+            renderAdminCatalog();
+        }
+
         function formatOrderNumber(id) {
             return String(id).slice(0, 6).toUpperCase();
         }
@@ -1770,7 +2192,7 @@
             if (isVisible('payment-gate-modal')) {
                 return {
                     key: 'payment-confirmation',
-                    message: `Confira o total e escolha se vai pagar pelo site ou, para entrega, diretamente ao motoboy. ${deliveryMode === 'delivery' ? 'O total inclui a taxa de entrega de R$ 4,00.' : 'A retirada no balcão não tem taxa.'}`
+                    message: `Confira o total e escolha se vai pagar pelo site ou, para entrega, diretamente ao motoboy. ${deliveryMode === 'delivery' ? `O total inclui a taxa de entrega de ${formatBRL(DELIVERY_FEE)}.` : 'A retirada no balcão não tem taxa.'}`
                 };
             }
 
@@ -1801,7 +2223,7 @@
                     }
                     : {
                         key: `cart-${deliveryMode}-${cart.length}`,
-                        message: `Revise os itens, preencha nome e WhatsApp e escolha entrega ou retirada. ${deliveryMode === 'delivery' ? 'A entrega custa R$ 4,00; informe o endereço pelo GPS ou marque o pino no mapa.' : 'A retirada no balcão não tem taxa.'} Depois selecione a forma de pagamento.`
+                        message: `Revise os itens, preencha nome e WhatsApp e escolha entrega ou retirada. ${deliveryMode === 'delivery' ? `A entrega custa ${formatBRL(DELIVERY_FEE)}; informe o endereço pelo GPS ou marque o pino no mapa.` : 'A retirada no balcão não tem taxa.'} Depois selecione a forma de pagamento.`
                     };
             }
 
@@ -1834,7 +2256,7 @@
             const category = assistantCategoryGuides[currentCategory] || assistantCategoryGuides.todos;
             return {
                 key: `menu-${currentCategory}-${deliveryMode}`,
-                message: `${category.message} ${deliveryMode === 'delivery' ? 'Entrega em Alto Garças: R$ 4,00.' : 'Retirada no balcão: sem taxa.'}`
+                message: `${category.message} ${deliveryMode === 'delivery' ? `Entrega em Alto Garças: ${formatBRL(DELIVERY_FEE)}.` : 'Retirada no balcão: sem taxa.'}`
             };
         }
 
@@ -1872,7 +2294,7 @@
 
             if (open) {
                 if (!virtualAssistantHasOpened) {
-                    appendVirtualAssistantMessage('Oi! Eu sou o Açaizinho 🎄 Posso mostrar como usar cada parte do sistema. Pergunte ou escolha uma dica.', 'assistant');
+                    appendVirtualAssistantMessage('Olá! Posso ajudar a encontrar produtos e explicar como finalizar seu pedido.', 'assistant');
                     virtualAssistantHasOpened = true;
                 }
                 refreshVirtualAssistantContext();
@@ -1896,7 +2318,7 @@
                 return 'Depois de confirmar o pedido, toque no botão com o número do pedido no cabeçalho. Ali você acompanha o recebimento, o preparo e a entrega ou retirada.';
             }
             if (/entreg|taxa|gps|localiz|endereco|mapa/.test(normalized)) {
-                return 'Para receber, escolha Entrega R$ 4,00 e defina o endereço pelo GPS ou pelo pino no mapa. Para retirar na loja, escolha Retirar no Balcão e não há taxa.';
+                return `Para receber, escolha Entrega ${formatBRL(DELIVERY_FEE)} e defina o endereço pelo GPS ou pelo pino no mapa. Para retirar na loja, escolha Retirar no Balcão e não há taxa.`;
             }
             if (/pix|pagamento|cartao|dinheiro|troco/.test(normalized)) {
                 return 'Pelo site, você pode pagar no checkout seguro. Se escolher pagar ao receber, selecione dinheiro, cartão de crédito ou débito, ou Pix. No Pix, você pode usar o app do seu banco; cartão também é aceito na entrega.';
@@ -1983,7 +2405,10 @@
                 document.getElementById('merchant-user-label').innerText = `Conectado como ${authState.email}`;
                 setFirebaseStatus('Firebase conectado • pedidos sincronizados em tempo real.', false);
                 renderMerchantBoard();
-                if (activeInterface === 'admin') renderAdminDashboard();
+                if (activeInterface === 'admin') {
+                    renderAdminDashboard();
+                    renderAdminCatalog();
+                }
             } else if (isDriver) {
                 document.getElementById('driver-user-label').innerText =
                     `Conectado como ${authState.driverName || authState.email}`;
@@ -2034,6 +2459,12 @@
         };
 
         window.handleFirebaseOrders = function (orders, isMerchant) {
+            const previousStatuses = new Map(storeOrders.map(order => [order.id, order.status]));
+            const newlyDeliveredOrder = activeInterface === 'customer'
+                ? orders.find(order => order.mode === 'delivery'
+                    && order.status === 'entregue'
+                    && previousStatuses.get(order.id) === 'em_entrega')
+                : null;
             storeOrders = orders;
             if (activeInterface === 'driver' && window.firebaseOrderStore.isDriver()) {
                 renderDriverBoard();
@@ -2047,7 +2478,7 @@
                 return;
             }
 
-            const activeOrder = orders.find(order =>
+            const activeOrder = newlyDeliveredOrder || orders.find(order =>
                 order.id === activeClientOrderId && order.status !== 'cancelado')
                 || (paymentReturnOrderId
                     ? orders.find(order => order.id === paymentReturnOrderId && order.status !== 'cancelado')
@@ -2062,7 +2493,8 @@
                 trackButton.classList.remove('hidden');
                 trackButton.classList.add('flex');
                 document.getElementById('header-track-label').innerText = `Pedido #${formatOrderNumber(activeOrder.id)}`;
-                if ((paymentReturnOrderId && activeOrder.id === paymentReturnOrderId)
+                if (newlyDeliveredOrder
+                    || (paymentReturnOrderId && activeOrder.id === paymentReturnOrderId)
                     || !document.getElementById('order-tracking-modal').classList.contains('hidden')) {
                     openOrderTrackingModal();
                 }
@@ -2197,6 +2629,400 @@
             }
         }
 
+        function setAdminView(view) {
+            const showCatalog = view === 'catalog';
+            document.getElementById('admin-overview-panel').classList.toggle('hidden', showCatalog);
+            document.getElementById('admin-catalog-manager').classList.toggle('hidden', !showCatalog);
+            document.querySelectorAll('.admin-view-button').forEach(button => {
+                const active = button.dataset.adminView === view;
+                button.classList.toggle('bg-acai-600', active);
+                button.classList.toggle('text-white', active);
+                button.classList.toggle('text-slate-600', !active);
+            });
+            if (showCatalog) renderAdminCatalog();
+        }
+
+        function setAdminCatalogTab(tab) {
+            document.querySelectorAll('.admin-catalog-panel').forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== `admin-catalog-${tab}`);
+            });
+            document.querySelectorAll('.admin-catalog-tab').forEach(button => {
+                const active = button.dataset.catalogTab === tab;
+                button.classList.toggle('bg-acai-50', active);
+                button.classList.toggle('text-acai-900', active);
+                button.classList.toggle('text-slate-600', !active);
+            });
+            renderAdminCatalog();
+        }
+
+        function setAdminFormError(id, message) {
+            const element = document.getElementById(id);
+            if (!element) return;
+            element.innerText = message || '';
+            element.classList.toggle('hidden', !message);
+        }
+
+        function renderAdminCatalog() {
+            if (!window.firebaseOrderStore || !window.firebaseOrderStore.isMerchant()) return;
+            const status = document.getElementById('admin-catalog-status');
+            const importButton = document.getElementById('admin-catalog-import');
+            if (!storeCatalogLoaded) {
+                status.innerText = 'Carregando produtos, categorias e configurações do Firebase...';
+                importButton.classList.add('hidden');
+                return;
+            }
+            const catalogEnabled = adminCatalogSettings.catalogEnabled === true;
+            importButton.classList.toggle('hidden', catalogEnabled);
+            importButton.innerText = adminCatalogProducts.length
+                ? 'Ativar catálogo já salvo'
+                : 'Importar cardápio atual para o Firebase';
+            status.innerText = catalogEnabled
+                ? `${adminCatalogProducts.filter(product => product.available === true).length} produtos disponíveis • alterações sincronizadas com o checkout`
+                : adminCatalogProducts.length
+                    ? 'Há dados de catálogo salvos, mas o checkout ainda usa o catálogo atual. Ative o catálogo salvo após conferir os itens.'
+                    : 'O cardápio ainda não foi migrado. Importe-o para começar a editar produtos e preços.';
+
+            const categories = adminCatalogCategories.length
+                ? adminCatalogCategories.slice().sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0))
+                : DEFAULT_MENU_CATEGORIES;
+            const categorySelect = document.getElementById('admin-product-category');
+            const selectedCategory = categorySelect.value;
+            categorySelect.innerHTML = categories.map(category =>
+                `<option value="${escapeHtml(category.id)}">${escapeHtml(category.title)}${category.active === false ? ' (inativa)' : ''}</option>`
+            ).join('');
+            if (categories.some(category => category.id === selectedCategory)) categorySelect.value = selectedCategory;
+
+            const productsList = document.getElementById('admin-products-list');
+            productsList.innerHTML = adminCatalogProducts.length
+                ? adminCatalogProducts
+                    .slice()
+                    .sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0))
+                    .map(product => {
+                        const category = categories.find(item => item.id === product.category);
+                        return `
+                            <article class="flex items-center gap-3 py-3">
+                                <img src="${escapeHtml(product.image || '')}" alt="" class="h-14 w-14 shrink-0 rounded-xl bg-slate-100 object-cover" onerror="this.style.display='none'">
+                                <div class="min-w-0 flex-1">
+                                    <p class="truncate text-sm font-bold text-acai-900">${escapeHtml(product.name)}</p>
+                                    <p class="mt-0.5 text-[11px] text-slate-500">${escapeHtml(category ? category.title : 'Sem categoria')} • ${product.available === true ? 'Disponível' : 'Indisponível'}</p>
+                                    <p class="text-xs font-bold text-leaf-600">${formatBRL(product.price)}${escapeHtml(product.priceUnit || '')}</p>
+                                </div>
+                                <button type="button" onclick="editAdminProduct('${escapeHtml(product.id)}')" class="shrink-0 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-acai-700 hover:bg-acai-50">Editar</button>
+                            </article>
+                        `;
+                    }).join('')
+                : '<p class="py-4 text-sm text-slate-500">Nenhum produto cadastrado no Firebase.</p>';
+
+            document.getElementById('admin-categories-list').innerHTML = adminCatalogCategories.length
+                ? adminCatalogCategories.map(category => `
+                    <article class="flex items-center gap-3 py-3">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-sm font-bold text-acai-900">${escapeHtml(category.title)}</p>
+                            <p class="text-[11px] text-slate-500">${escapeHtml(category.subtitle || '')} • ${category.active === false ? 'Inativa' : 'Ativa'}</p>
+                        </div>
+                        <button type="button" onclick="editAdminCategory('${escapeHtml(category.id)}')" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-acai-700 hover:bg-acai-50">Editar</button>
+                        <button type="button" onclick="toggleAdminCategory('${escapeHtml(category.id)}')" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50">${category.active === false ? 'Ativar' : 'Pausar'}</button>
+                    </article>
+                `).join('')
+                : '<p class="py-4 text-sm text-slate-500">As categorias atuais serão carregadas ao importar o cardápio.</p>';
+
+            document.getElementById('admin-addons-list').innerHTML = adminCatalogAddons.length
+                ? adminCatalogAddons.map(addon => `
+                    <article class="flex items-center gap-3 py-3">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-sm font-bold text-acai-900">${escapeHtml(addon.name)}</p>
+                            <p class="text-[11px] text-slate-500">${addon.group === 'batida' ? 'Batida' : 'Açaí'} • ${addon.kind === 'premium' ? 'Premium' : 'Incluso'} • ${addon.available === false ? 'Indisponível' : 'Disponível'}</p>
+                        </div>
+                        <strong class="text-xs text-leaf-600">${addon.kind === 'premium' ? formatBRL(addon.price) : 'Incluso'}</strong>
+                        <button type="button" onclick="editAdminAddon('${escapeHtml(addon.id)}')" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-acai-700 hover:bg-acai-50">Editar</button>
+                        <button type="button" onclick="toggleAdminAddon('${escapeHtml(addon.id)}')" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50">${addon.available === false ? 'Ativar' : 'Pausar'}</button>
+                    </article>
+                `).join('')
+                : '<p class="py-4 text-sm text-slate-500">Os adicionais atuais serão carregados ao importar o cardápio.</p>';
+
+            const settingsForm = document.getElementById('admin-settings-form');
+            if (!settingsForm.contains(document.activeElement)) {
+                document.getElementById('admin-store-delivery-fee').value = Number(adminCatalogSettings.deliveryFee ?? DELIVERY_FEE).toFixed(2);
+                document.getElementById('admin-store-whatsapp').value = adminCatalogSettings.whatsapp || STORE_WHATSAPP;
+                document.getElementById('admin-store-address').value = adminCatalogSettings.address || STORE_ADDRESS;
+                document.getElementById('admin-store-hours').value = adminCatalogSettings.openingHours || STORE_OPENING_HOURS;
+                document.getElementById('admin-store-latitude').value = Number(adminCatalogSettings.latitude ?? STORE_COORDS.lat);
+                document.getElementById('admin-store-longitude').value = Number(adminCatalogSettings.longitude ?? STORE_COORDS.lng);
+            }
+        }
+
+        function resetAdminProductForm() {
+            document.getElementById('admin-product-form').reset();
+            document.getElementById('admin-product-id').value = '';
+            document.getElementById('admin-product-form-title').innerText = 'Adicionar produto';
+            document.getElementById('admin-product-available').checked = true;
+            setAdminFormError('admin-product-error', '');
+        }
+
+        function editAdminProduct(productId) {
+            const product = adminCatalogProducts.find(item => item.id === productId);
+            if (!product) return;
+            setAdminCatalogTab('products');
+            document.getElementById('admin-product-id').value = product.id;
+            document.getElementById('admin-product-name').value = product.name || '';
+            document.getElementById('admin-product-category').value = product.category || '';
+            document.getElementById('admin-product-type').value = product.type || 'acai';
+            document.getElementById('admin-product-price').value = Number(product.price || 0).toFixed(2);
+            document.getElementById('admin-product-price-unit').value = product.priceUnit || '';
+            document.getElementById('admin-product-description').value = product.desc || '';
+            document.getElementById('admin-product-flavors').value = (product.flavors || []).join('\n');
+            document.getElementById('admin-product-available').checked = product.available === true;
+            document.getElementById('admin-product-form-title').innerText = 'Editar produto';
+            document.getElementById('admin-product-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function makeCatalogSlug(value) {
+            return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+        }
+
+        async function saveAdminProduct() {
+            setAdminFormError('admin-product-error', '');
+            if (!window.firebaseOrderStore || !window.firebaseOrderStore.isMerchant()) return;
+            if (adminCatalogSettings.catalogEnabled !== true) {
+                setAdminFormError('admin-product-error', 'Importe ou ative o catálogo antes de cadastrar produtos.');
+                return;
+            }
+            const name = document.getElementById('admin-product-name').value.trim();
+            const category = document.getElementById('admin-product-category').value;
+            const type = document.getElementById('admin-product-type').value;
+            const price = Number(document.getElementById('admin-product-price').value);
+            const description = document.getElementById('admin-product-description').value.trim();
+            const existingId = document.getElementById('admin-product-id').value;
+            const existing = adminCatalogProducts.find(item => item.id === existingId);
+            const file = document.getElementById('admin-product-image').files[0];
+            const inferredGroup = type === 'batida' ? 'batida' : type === 'acai' ? 'acai' : '';
+            if (!name || !category || !Number.isFinite(price) || price <= 0 || price > 10000 || !description) {
+                setAdminFormError('admin-product-error', 'Confira nome, categoria, preço e descrição.');
+                return;
+            }
+            if (file && (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 5 * 1024 * 1024)) {
+                setAdminFormError('admin-product-error', 'Use uma imagem JPG, PNG ou WebP de até 5 MB.');
+                return;
+            }
+            const button = document.querySelector('#admin-product-form button[type="submit"]');
+            button.disabled = true;
+            try {
+                const id = existingId || window.firebaseOrderStore.createCatalogId('products');
+                let image = existing ? existing.image : (type === 'batida' ? 'imagens/batida-400ml.png' : 'imagens/acai-400ml.png');
+                if (file) image = await window.firebaseOrderStore.uploadProductImage(id, file);
+                const addonGroup = inferredGroup;
+                const product = {
+                    id,
+                    name,
+                    category,
+                    type,
+                    image,
+                    imageScale: existing ? Number(existing.imageScale) || 1 : 1,
+                    desc: description,
+                    price,
+                    priceUnit: document.getElementById('admin-product-price-unit').value.trim(),
+                    flavors: document.getElementById('admin-product-flavors').value.split(/\r?\n/).map(value => value.trim()).filter(Boolean).slice(0, 30),
+                    addonGroup,
+                    available: document.getElementById('admin-product-available').checked,
+                    sortOrder: existing ? Number(existing.sortOrder) || 0 : adminCatalogProducts.length
+                };
+                await window.firebaseOrderStore.saveCatalogProduct(product);
+                resetAdminProductForm();
+            } catch (error) {
+                console.error('Falha ao salvar produto:', error);
+                setAdminFormError('admin-product-error', error.message || 'Não foi possível salvar o produto.');
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        async function saveAdminCategory() {
+            setAdminFormError('admin-category-error', '');
+            if (!window.firebaseOrderStore || !window.firebaseOrderStore.isMerchant()) return;
+            if (adminCatalogSettings.catalogEnabled !== true) {
+                setAdminFormError('admin-category-error', 'Importe ou ative o catálogo antes de alterar categorias.');
+                return;
+            }
+            const title = document.getElementById('admin-category-title').value.trim();
+            const subtitle = document.getElementById('admin-category-subtitle').value.trim();
+            const existingId = document.getElementById('admin-category-id').value;
+            const id = existingId || makeCatalogSlug(title);
+            if (!id || !title) {
+                setAdminFormError('admin-category-error', 'Informe um nome válido para a categoria.');
+                return;
+            }
+            if (!existingId && adminCatalogCategories.some(category => category.id === id)) {
+                setAdminFormError('admin-category-error', 'Já existe uma categoria com esse nome.');
+                return;
+            }
+            try {
+                const existing = adminCatalogCategories.find(category => category.id === existingId);
+                await window.firebaseOrderStore.saveCatalogCategory({
+                    id, title, subtitle, active: existing ? existing.active !== false : true,
+                    sortOrder: existing ? Number(existing.sortOrder) || 0 : adminCatalogCategories.length
+                });
+                document.getElementById('admin-category-id').value = '';
+                document.querySelector('#admin-catalog-categories form').reset();
+            } catch (error) {
+                console.error('Falha ao salvar categoria:', error);
+                setAdminFormError('admin-category-error', error.message || 'Não foi possível salvar a categoria.');
+            }
+        }
+
+        function editAdminCategory(categoryId) {
+            const category = adminCatalogCategories.find(item => item.id === categoryId);
+            if (!category) return;
+            setAdminCatalogTab('categories');
+            document.getElementById('admin-category-id').value = category.id;
+            document.getElementById('admin-category-title').value = category.title || '';
+            document.getElementById('admin-category-subtitle').value = category.subtitle || '';
+        }
+
+        async function toggleAdminCategory(categoryId) {
+            const category = adminCatalogCategories.find(item => item.id === categoryId);
+            if (!category) return;
+            try {
+                await window.firebaseOrderStore.saveCatalogCategory({ ...category, active: category.active === false });
+            } catch (error) {
+                showToast(`⚠️ ${error.message || 'Não foi possível atualizar a categoria.'}`);
+            }
+        }
+
+        function toggleAdminAddonPrice() {
+            const premium = document.getElementById('admin-addon-kind').value === 'premium';
+            document.getElementById('admin-addon-price-field').classList.toggle('opacity-50', !premium);
+            document.getElementById('admin-addon-price').disabled = !premium;
+        }
+
+        async function saveAdminAddon() {
+            setAdminFormError('admin-addon-error', '');
+            if (!window.firebaseOrderStore || !window.firebaseOrderStore.isMerchant()) return;
+            if (adminCatalogSettings.catalogEnabled !== true) {
+                setAdminFormError('admin-addon-error', 'Importe ou ative o catálogo antes de alterar adicionais.');
+                return;
+            }
+            const name = document.getElementById('admin-addon-name').value.trim();
+            const group = document.getElementById('admin-addon-group').value;
+            const kind = document.getElementById('admin-addon-kind').value;
+            const price = kind === 'premium' ? Number(document.getElementById('admin-addon-price').value) : 0;
+            const existingId = document.getElementById('admin-addon-id').value;
+            if (!name || (kind === 'premium' && (!Number.isFinite(price) || price <= 0 || price > 1000))) {
+                setAdminFormError('admin-addon-error', 'Informe o nome e um preço válido para o adicional premium.');
+                return;
+            }
+            try {
+                const id = existingId || `${group}-${makeCatalogSlug(name)}-${crypto.randomUUID().slice(0, 6)}`;
+                const existing = adminCatalogAddons.find(addon => addon.id === existingId);
+                await window.firebaseOrderStore.saveCatalogAddon({
+                    id, name, group, kind, price,
+                    available: document.getElementById('admin-addon-available').checked,
+                    sortOrder: existing ? Number(existing.sortOrder) || 0 : adminCatalogAddons.length
+                });
+                document.getElementById('admin-addon-id').value = '';
+                document.querySelector('#admin-catalog-addons form').reset();
+                document.getElementById('admin-addon-available').checked = true;
+                toggleAdminAddonPrice();
+            } catch (error) {
+                console.error('Falha ao salvar adicional:', error);
+                setAdminFormError('admin-addon-error', error.message || 'Não foi possível salvar o adicional.');
+            }
+        }
+
+        function editAdminAddon(addonId) {
+            const addon = adminCatalogAddons.find(item => item.id === addonId);
+            if (!addon) return;
+            setAdminCatalogTab('addons');
+            document.getElementById('admin-addon-id').value = addon.id;
+            document.getElementById('admin-addon-name').value = addon.name || '';
+            document.getElementById('admin-addon-group').value = addon.group || 'acai';
+            document.getElementById('admin-addon-kind').value = addon.kind || 'premium';
+            document.getElementById('admin-addon-price').value = Number(addon.price || 0).toFixed(2);
+            document.getElementById('admin-addon-available').checked = addon.available !== false;
+            toggleAdminAddonPrice();
+        }
+
+        async function toggleAdminAddon(addonId) {
+            const addon = adminCatalogAddons.find(item => item.id === addonId);
+            if (!addon) return;
+            try {
+                await window.firebaseOrderStore.saveCatalogAddon({ ...addon, available: addon.available === false });
+            } catch (error) {
+                showToast(`⚠️ ${error.message || 'Não foi possível atualizar o adicional.'}`);
+            }
+        }
+
+        async function saveAdminStoreSettings() {
+            setAdminFormError('admin-settings-error', '');
+            if (!window.firebaseOrderStore || !window.firebaseOrderStore.isMerchant()) return;
+            if (!adminCatalogProducts.length) {
+                setAdminFormError('admin-settings-error', 'Importe primeiro o cardápio para ativar a sincronização segura do checkout.');
+                return;
+            }
+            const deliveryFee = Number(document.getElementById('admin-store-delivery-fee').value);
+            const whatsapp = document.getElementById('admin-store-whatsapp').value.replace(/\D/g, '');
+            const address = document.getElementById('admin-store-address').value.trim();
+            const openingHours = document.getElementById('admin-store-hours').value.trim();
+            const latitude = Number(document.getElementById('admin-store-latitude').value);
+            const longitude = Number(document.getElementById('admin-store-longitude').value);
+            if (!Number.isFinite(deliveryFee) || deliveryFee < 0 || deliveryFee > 500
+                || !/^\d{10,15}$/.test(whatsapp) || address.length < 5
+                || !Number.isFinite(latitude) || latitude < -90 || latitude > 90
+                || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+                setAdminFormError('admin-settings-error', 'Confira taxa, WhatsApp, endereço e coordenadas da loja.');
+                return;
+            }
+            try {
+                await window.firebaseOrderStore.saveStoreSettings({
+                    deliveryFee, whatsapp, address, openingHours, latitude, longitude, catalogEnabled: true
+                });
+                showToast('Configurações da loja salvas.');
+            } catch (error) {
+                console.error('Falha ao salvar configurações da loja:', error);
+                setAdminFormError('admin-settings-error', error.message || 'Não foi possível salvar as configurações.');
+            }
+        }
+
+        async function importDefaultCatalog() {
+            if (!window.firebaseOrderStore || !window.firebaseOrderStore.isMerchant()) return;
+            const hasSavedProducts = adminCatalogProducts.length > 0;
+            const confirmation = hasSavedProducts
+                ? 'Ativar os produtos já salvos no Firebase como catálogo oficial do checkout? Confira antes se preços, disponibilidade e adicionais estão corretos.'
+                : 'Importar o cardápio atual para o Firebase? A importação não sobrescreve documentos existentes.';
+            if (!window.confirm(confirmation)) return;
+            const button = document.getElementById('admin-catalog-import');
+            button.disabled = true;
+            try {
+                if (hasSavedProducts) {
+                    await window.firebaseOrderStore.enableCatalog();
+                    showToast('Catálogo do Firebase ativado no checkout.');
+                } else {
+                    await window.firebaseOrderStore.seedDefaultCatalog({
+                        products: DEFAULT_MENU_ITEMS,
+                        categories: DEFAULT_MENU_CATEGORIES,
+                        includedAddons: [
+                            ...DEFAULT_ACAI_INCLUDED_TOPPINGS.map(name => ({ name, group: 'acai' })),
+                            ...DEFAULT_BATIDA_INCLUDED_TOPPINGS.map(name => ({ name, group: 'batida' }))
+                        ],
+                        premiumAddons: [
+                            ...DEFAULT_ACAI_PREMIUM_ADDONS.map(addon => ({ ...addon, group: 'acai' })),
+                            ...DEFAULT_BATIDA_PREMIUM_ADDONS.map(addon => ({ ...addon, group: 'batida' }))
+                        ],
+                        settings: {
+                            deliveryFee: DELIVERY_FEE, whatsapp: STORE_WHATSAPP, address: STORE_ADDRESS,
+                            openingHours: STORE_OPENING_HOURS, latitude: STORE_COORDS.lat, longitude: STORE_COORDS.lng
+                        }
+                    });
+                    showToast('Cardápio importado. O checkout agora usa os dados do Firebase.');
+                }
+            } catch (error) {
+                console.error('Falha ao importar o cardápio:', error);
+                showToast(`⚠️ ${error.message || 'Não foi possível importar o cardápio.'}`);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
         function configureInterface() {
             document.getElementById('customer-view').classList.toggle('hidden', activeInterface !== 'customer');
             document.getElementById('merchant-view').classList.toggle('hidden', activeInterface !== 'production');
@@ -2213,17 +3039,111 @@
         }
         configureInterface();
 
+        function initializeHeroCarousel() {
+            const carousel = document.getElementById('customer-hero-carousel');
+            if (!carousel || activeInterface !== 'customer') return;
+
+            const slides = Array.from(carousel.querySelectorAll('[data-hero-slide]'));
+            const dots = Array.from(carousel.querySelectorAll('[data-hero-dot]'));
+            const previousButton = document.getElementById('hero-carousel-previous');
+            const nextButton = document.getElementById('hero-carousel-next');
+            const toggleButton = document.getElementById('hero-carousel-toggle');
+            const pauseIcon = document.getElementById('hero-carousel-pause-icon');
+            const playIcon = document.getElementById('hero-carousel-play-icon');
+            const status = document.getElementById('hero-carousel-status');
+            if (slides.length < 2 || !previousButton || !nextButton || !toggleButton || !status) return;
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let activeIndex = 0;
+            let userPaused = reducedMotion;
+            let interactionPaused = false;
+            let timer = null;
+
+            const stopTimer = () => {
+                if (timer !== null) {
+                    window.clearInterval(timer);
+                    timer = null;
+                }
+            };
+
+            const startTimer = () => {
+                if (timer !== null || userPaused || interactionPaused || document.hidden) return;
+                timer = window.setInterval(() => showSlide(activeIndex + 1), 6000);
+            };
+
+            const showSlide = index => {
+                activeIndex = (index + slides.length) % slides.length;
+                slides.forEach((slide, slideIndex) => {
+                    const isActive = slideIndex === activeIndex;
+                    slide.hidden = !isActive;
+                    slide.setAttribute('aria-hidden', String(!isActive));
+                });
+                dots.forEach((dot, dotIndex) => {
+                    const isActive = dotIndex === activeIndex;
+                    dot.classList.toggle('bg-white', isActive);
+                    dot.classList.toggle('bg-white/50', !isActive);
+                    if (isActive) dot.setAttribute('aria-current', 'true');
+                    else dot.removeAttribute('aria-current');
+                });
+                status.textContent = `Foto ${activeIndex + 1} de ${slides.length}`;
+            };
+
+            const updatePlayback = () => {
+                toggleButton.setAttribute('aria-label', userPaused ? 'Reproduzir apresentação' : 'Pausar apresentação');
+                toggleButton.setAttribute('aria-pressed', String(userPaused));
+                if (pauseIcon) pauseIcon.classList.toggle('hidden', userPaused);
+                if (playIcon) playIcon.classList.toggle('hidden', !userPaused);
+                stopTimer();
+                startTimer();
+            };
+
+            previousButton.addEventListener('click', () => showSlide(activeIndex - 1));
+            nextButton.addEventListener('click', () => showSlide(activeIndex + 1));
+            dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
+            toggleButton.addEventListener('click', () => {
+                userPaused = !userPaused;
+                updatePlayback();
+            });
+
+            carousel.addEventListener('mouseenter', () => {
+                interactionPaused = true;
+                stopTimer();
+            });
+            carousel.addEventListener('mouseleave', () => {
+                interactionPaused = false;
+                startTimer();
+            });
+            carousel.addEventListener('focusin', () => {
+                interactionPaused = true;
+                stopTimer();
+            });
+            carousel.addEventListener('focusout', event => {
+                if (!event.relatedTarget || !carousel.contains(event.relatedTarget)) {
+                    interactionPaused = false;
+                    startTimer();
+                }
+            });
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) stopTimer();
+                else startTimer();
+            });
+
+            showSlide(0);
+            updatePlayback();
+        }
+        initializeHeroCarousel();
+
         // =====================================================================
         // DADOS REAIS DO CARDÁPIO (ESTAÇÃO DO AÇAÍ - ALTO GARÇAS)
         // Imagens locais distintas para as opções de açaí e batida
         // =====================================================================
-        const menuItems = [
+        const DEFAULT_MENU_ITEMS = [
             // Açaís Tradicionais
             {
                 id: 'acai-300',
                 category: 'acai',
                 type: 'acai',
-                image: 'imagens/acai-400ml.png',
+                image: 'imagens/acai-300ml-cliente.png',
                 imageScale: 1,
                 name: 'Açaí 300ml',
                 desc: 'Leite em pó, leite condensado, morango, kiwi, uva, banana e granola inclusos.',
@@ -2233,7 +3153,7 @@
                 id: 'acai-400',
                 category: 'acai',
                 type: 'acai',
-                image: 'imagens/acai-400ml.png',
+                image: 'imagens/acai-400ml-cliente.png',
                 imageScale: 1,
                 name: 'Açaí 400ml',
                 desc: 'Leite em pó, leite condensado, morango, kiwi, uva, banana e granola inclusos.',
@@ -2243,7 +3163,7 @@
                 id: 'acai-500',
                 category: 'acai',
                 type: 'acai',
-                image: 'imagens/acai-400ml.png',
+                image: 'imagens/acai-500ml-cliente.png',
                 imageScale: 1,
                 name: 'Açaí 500ml',
                 desc: 'O mais pedido! Camadas generosas com morango, leite condensado e acompanhamentos.',
@@ -2253,7 +3173,7 @@
                 id: 'acai-700',
                 category: 'acai',
                 type: 'acai',
-                image: 'imagens/acai-400ml.png',
+                image: 'imagens/acai-700ml-cliente.png',
                 imageScale: 1,
                 name: 'Açaí 700ml',
                 desc: 'Copão reforçado em camadas com bola de açaí no topo, kiwi, morango e granola.',
@@ -2265,7 +3185,7 @@
                 id: 'batida-300',
                 category: 'batidas',
                 type: 'batida',
-                image: 'imagens/batida-400ml.png',
+                image: 'imagens/batida-300ml-cliente.png',
                 imageScale: 1,
                 name: 'Batida de Açaí 300ml',
                 desc: 'Batida cremosa com leite em pó, leite condensado, banana e paçoca inclusos.',
@@ -2275,7 +3195,7 @@
                 id: 'batida-400',
                 category: 'batidas',
                 type: 'batida',
-                image: 'imagens/batida-400ml.png',
+                image: 'imagens/batida-400ml-cliente.png',
                 imageScale: 1,
                 name: 'Batida de Açaí 400ml',
                 desc: 'Batida cremosa preparada na hora com leite em pó, leite condensado, banana e paçoca.',
@@ -2285,7 +3205,7 @@
                 id: 'batida-500',
                 category: 'batidas',
                 type: 'batida',
-                image: 'imagens/batida-400ml.png',
+                image: 'imagens/batida-500ml-cliente.png',
                 imageScale: 1,
                 name: 'Batida de Açaí 500ml',
                 desc: 'Copo grande de batida cremosa com fios de leite condensado e cobertura de leite em pó.',
@@ -2295,7 +3215,7 @@
                 id: 'batida-700',
                 category: 'batidas',
                 type: 'batida',
-                image: 'imagens/batida-400ml.png',
+                image: 'imagens/batida-700ml-cliente.png',
                 imageScale: 1,
                 name: 'Batida de Açaí 700ml',
                 desc: 'Tamanho máximo de batida de açaí para energia total.',
@@ -2385,6 +3305,7 @@
                 flavors: ['Chocolate', 'Morango', 'Flocos', 'Ninho Trufado', 'Maracujá', 'Creme / Baunilha']
             }
         ];
+        let menuItems = DEFAULT_MENU_ITEMS;
 
         function setDeliveryMode(mode) {
             deliveryMode = mode;
@@ -2422,25 +3343,36 @@
             renderMenu();
         }
 
+        function renderCategoryButtons() {
+            const container = document.getElementById('menu-category-buttons');
+            if (!container) return;
+            const activeCategories = menuCategories
+                .filter(category => category.active !== false)
+                .sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0));
+            if (currentCategory !== 'todos' && !activeCategories.some(category => category.id === currentCategory)) {
+                currentCategory = 'todos';
+            }
+            container.innerHTML = `
+                <button onclick="filterMenu('todos', this)" class="cat-btn ${currentCategory === 'todos' ? 'active bg-acai-600 text-energy-400' : 'bg-acai-50 text-acai-800 hover:bg-acai-100'} px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all">Todos os Itens</button>
+                ${activeCategories.map(category => `
+                    <button onclick="filterMenu('${escapeHtml(category.id)}', this)" class="cat-btn ${currentCategory === category.id ? 'active bg-acai-600 text-energy-400' : 'bg-acai-50 text-acai-800 hover:bg-acai-100'} px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition-all">${escapeHtml(category.title)}</button>
+                `).join('')}
+            `;
+        }
+
         function renderMenu() {
             const container = document.getElementById('menu-grid');
             if (!container) return;
 
-            const sectionsMeta = [
-                { key: 'acai', title: 'Açaí Tradicional (300ml a 700ml)', subtitle: 'Escolha o tamanho e personalize com frutas, acompanhamentos e adicionais' },
-                { key: 'batidas', title: 'Batidas de Açaí', subtitle: 'Batidas cremosas preparadas na hora com leite em pó, leite condensado, banana e paçoca' },
-                { key: 'copos', title: 'Copos 180ml & Linha Kids', subtitle: 'Porções individuais práticas para qualquer hora do dia' },
-                { key: 'especiais', title: 'Especiais (Pote 1 Litro)', subtitle: 'Ideal para dividir com a família ou galera' },
-                { key: 'picoles', title: 'Picolés (Big Creme & Itu)', subtitle: 'Sabores refrescantes de fruta, recheados e linha especial' },
-                { key: 'sorvetes', title: 'Sorvete Self-Service', subtitle: 'Sirva-se à vontade e pague por peso (R$ 49,90/kg)' }
-            ];
-
+            const sectionsMeta = menuCategories
+                .filter(category => category.active !== false)
+                .sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0));
             const visibleSections = currentCategory === 'todos'
                 ? sectionsMeta
-                : sectionsMeta.filter(s => s.key === currentCategory);
+                : sectionsMeta.filter(section => section.id === currentCategory);
 
             container.innerHTML = visibleSections.map(section => {
-                const items = menuItems.filter(item => item.category === section.key);
+                const items = menuItems.filter(item => item.category === section.id);
                 if (items.length === 0) return '';
 
                 const cardsHtml = items.map(item => {
@@ -2448,12 +3380,15 @@
                     const badgeText = isFrozenTreat ? 'Sabores' : 'Monte do Seu Jeito';
                     const pricePrefix = item.type === 'sorvete' ? 'Por peso' : 'A partir de';
                     const btnLabel = isFrozenTreat ? '+ Escolher' : '+ Montar';
+                    const imageScale = Number.isFinite(Number(item.imageScale)) && Number(item.imageScale) >= 0.4 && Number(item.imageScale) <= 2
+                        ? Number(item.imageScale)
+                        : 1;
 
                     return `
-                        <div onclick="openProductModal('${item.id}')" class="bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-acai-600 shadow-2xs hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between group">
+                        <div onclick="openProductModal('${escapeHtml(item.id)}')" class="bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-acai-600 shadow-2xs hover:shadow-lg transition-all cursor-pointer flex flex-col justify-between group">
                             <!-- Foto do Produto -->
                             <div class="relative h-44 w-full bg-acai-900 overflow-hidden">
-                                <img src="${item.image}" alt="${item.name}" style="transform: scale(${item.imageScale || 1});" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                <img src="${escapeHtml(item.image || '')}" alt="${escapeHtml(item.name)}" style="transform: scale(${imageScale});" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
                                 <div class="hidden absolute inset-0 flex items-center justify-center text-sm font-semibold text-energy-400">Imagem indisponível</div>
                                 <span class="absolute top-3 right-3 text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-acai-900/85 text-energy-400 backdrop-blur-xs shadow-sm">
                                     ${badgeText}
@@ -2463,13 +3398,13 @@
                             <!-- Conteúdo do Card -->
                             <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                                 <div>
-                                    <h3 class="font-display text-lg sm:text-xl font-bold text-acai-900 group-hover:text-acai-600 transition-colors">${item.name}</h3>
-                                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed line-clamp-2">${item.desc}</p>
+                                    <h3 class="font-display text-lg sm:text-xl font-bold text-acai-900 group-hover:text-acai-600 transition-colors">${escapeHtml(item.name)}</h3>
+                                    <p class="text-xs text-slate-500 mt-1.5 leading-relaxed line-clamp-2">${escapeHtml(item.desc)}</p>
                                 </div>
                                 <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between">
                                     <div>
                                         <span class="block text-[10px] font-bold uppercase text-slate-400">${pricePrefix}</span>
-                                        <span class="font-display text-xl font-bold text-acai-900">${formatBRL(item.price)}${item.priceUnit || ''}</span>
+                                        <span class="font-display text-xl font-bold text-acai-900">${formatBRL(item.price)}${escapeHtml(item.priceUnit || '')}</span>
                                     </div>
                                     <button type="button" class="px-4 py-2 rounded-xl bg-acai-600 group-hover:bg-energy-400 text-energy-400 group-hover:text-acai-900 font-extrabold text-xs transition-all shadow-2xs">
                                         ${btnLabel}
@@ -2484,8 +3419,8 @@
                     <section class="space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1 border-b border-acai-100 pb-2.5">
                             <div>
-                                <h3 class="font-display text-xl sm:text-2xl font-bold text-acai-900">${section.title}</h3>
-                                <p class="text-xs text-slate-500">${section.subtitle}</p>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-acai-900">${escapeHtml(section.title)}</h3>
+                                <p class="text-xs text-slate-500">${escapeHtml(section.subtitle || '')}</p>
                             </div>
                             <span class="text-[11px] font-bold text-acai-600 bg-acai-100 px-2.5 py-1 rounded-lg self-start sm:self-auto">
                                 ${items.length} ${items.length === 1 ? 'opção' : 'opções'}
@@ -2538,15 +3473,20 @@
                 // Caso 2: Açaí ou Batida de Açaí (Regras específicas de cada um)
                 flavorsSection.classList.add('hidden');
                 toppingsSection.classList.remove('hidden');
-                premiumSection.classList.remove('hidden');
+                const hasPremiumAddons = Boolean(selectedProduct.addonGroup);
+                premiumSection.classList.toggle('hidden', !hasPremiumAddons);
 
                 const isBatida = selectedProduct.type === 'batida';
                 const currentToppings = isBatida ? batidaIncludedToppings : acaiIncludedToppings;
-                const currentPremium = isBatida ? batidaPremiumAddons : acaiPremiumAddons;
+                const currentPremium = selectedProduct.addonGroup === 'batida'
+                    ? batidaPremiumAddons
+                    : selectedProduct.addonGroup === 'acai'
+                        ? acaiPremiumAddons
+                        : [];
 
                 document.getElementById('flag-completo-title').innerText = isBatida
-                    ? '⚡ Batida Completa'
-                    : '⚡ Açaí Completo';
+                    ? 'Batida Completa'
+                    : 'Açaí Completo';
 
                 const toppingsContainer = document.getElementById('modal-toppings-list');
                 toppingsContainer.innerHTML = currentToppings.map(topping => `
@@ -2628,6 +3568,7 @@
                 const chosenToppings = Array.from(document.querySelectorAll('.topping-checkbox:checked')).map(cb => cb.value);
                 const isCompleto = document.getElementById('flag-acai-completo').checked;
                 const chosenPremium = Array.from(document.querySelectorAll('.premium-checkbox:checked')).map(cb => ({
+                    id: cb.value,
                     name: cb.dataset.name,
                     price: parseFloat(cb.dataset.price || 0)
                 }));
@@ -2651,7 +3592,7 @@
 
             closeProductModal();
             updateCartUI();
-            showToast(`✅ ${modalQuantity}x ${selectedProduct.name} adicionado!`);
+            showToast(`${modalQuantity}x ${selectedProduct.name} adicionado!`);
         }
 
         // =====================================================================
@@ -2713,7 +3654,7 @@
             checkoutForm.classList.remove('hidden');
             container.innerHTML = cart.map(item => {
                 const toppingsSummary = item.isCompleto
-                    ? '⚡ Açaí Completo (Todos os acompanhamentos)'
+                    ? 'Açaí Completo (Todos os acompanhamentos)'
                     : (item.toppings.length ? item.toppings.join(', ') : 'Sem acompanhamentos');
                 const premiumSummary = item.premium.length ? ` + ${item.premium.join(', ')}` : '';
 
@@ -2760,7 +3701,7 @@
                         return;
                     } else if (status.state === 'denied') {
                         promptTitle.innerText = 'Permissão de localização bloqueada no navegador';
-                        promptDesc.innerText = 'Toque no ícone de cadeado 🔒 na barra de endereço do seu navegador, ative "Localização" e clique em Tentar Novamente.';
+                        promptDesc.innerText = 'Abra as configurações de localização do navegador e clique em Tentar Novamente.';
                         confirmBtn.innerText = 'Tentar Novamente';
                         promptBox.classList.remove('hidden');
                         return;
@@ -2928,8 +3869,8 @@
             const mapWrapper = document.getElementById('checkout-map-wrapper');
 
             coordsLabel.innerText = Number.isFinite(accuracyMeters)
-                ? `✅ GPS ±${Math.round(accuracyMeters)} m (${lat.toFixed(5)}, ${lng.toFixed(5)})`
-                : `✅ Pino selecionado (${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+                ? `GPS ±${Math.round(accuracyMeters)} m (${lat.toFixed(5)}, ${lng.toFixed(5)})`
+                : `Pino selecionado (${lat.toFixed(5)}, ${lng.toFixed(5)})`;
             document.getElementById('checkout-map-help').innerText = Number.isFinite(accuracyMeters)
                 ? 'GPS definido; arraste o pino se precisar corrigir o endereço.'
                 : 'Pino definido; arraste-o para ajustar o endereço.';
@@ -2955,7 +3896,7 @@
                     .catch(() => {});
             }
 
-            showToast('📍 Localização atual definida no mapa!');
+            showToast('Localização atual definida no mapa.');
         }
 
         function initOrUpdateCheckoutMap(lat, lng) {
@@ -2971,13 +3912,13 @@
                     checkoutMarker.on('dragend', function (e) {
                         const pos = e.target.getLatLng();
                         currentCustomerLocation = { lat: pos.lat, lng: pos.lng };
-                        document.getElementById('location-coords-label').innerText = `✅ Pino ajustado (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)})`;
+                        document.getElementById('location-coords-label').innerText = `Pino ajustado (${pos.lat.toFixed(5)}, ${pos.lng.toFixed(5)})`;
                         document.getElementById('location-status-badge').classList.remove('hidden');
                     });
                     checkoutLeafletMap.on('click', function (e) {
                         checkoutMarker.setLatLng(e.latlng);
                         currentCustomerLocation = { lat: e.latlng.lat, lng: e.latlng.lng };
-                        document.getElementById('location-coords-label').innerText = `✅ Pino marcado (${e.latlng.lat.toFixed(5)}, ${e.latlng.lng.toFixed(5)})`;
+                        document.getElementById('location-coords-label').innerText = `Pino marcado (${e.latlng.lat.toFixed(5)}, ${e.latlng.lng.toFixed(5)})`;
                         document.getElementById('location-status-badge').classList.remove('hidden');
                     });
                 } else {
@@ -3155,7 +4096,7 @@
                 : 'O pagamento será confirmado pelo Mercado Pago.';
             document.getElementById('gate-confirm-btn-label').innerText = isPayingAtDelivery
                 ? 'Confirmar pedido • pagar ao receber'
-                : '🔒 Pagar com Mercado Pago';
+                : 'Pagar com Mercado Pago';
             document.getElementById('gate-confirm-note').innerText = isPayingAtDelivery
                 ? (deliveryDetails
                     ? `${deliveryDetails}. O pagamento será confirmado pelo motoboy na entrega.`
@@ -3293,7 +4234,7 @@
                 if (checkout.paymentRequired) {
                     window.location.assign(checkout.checkoutUrl);
                 } else {
-                    showToast('✅ Pedido confirmado! Você pagará ao motoboy no momento da entrega.');
+                    showToast('Pedido confirmado! Você pagará ao motoboy no momento da entrega.');
                 }
             } catch (error) {
                 console.error('Erro ao registrar pedido:', error);
@@ -3381,6 +4322,11 @@
             const isInTransit = order.status === 'em_entrega';
             const isDelivered = order.status === 'entregue';
             const isReady = order.status === 'pronto';
+            const feedbackSection = document.getElementById('customer-feedback-section');
+            const hasFeedback = Boolean(order.customerFeedback);
+            feedbackSection.classList.toggle('hidden', !isDelivery || !isDelivered);
+            document.getElementById('customer-feedback-form').classList.toggle('hidden', hasFeedback);
+            document.getElementById('customer-feedback-thanks').classList.toggle('hidden', !hasFeedback);
             const step3Complete = isDelivered || (isDelivery ? isInTransit : isReady);
             step3Title.innerText = isDelivered
                 ? '3. Pedido Entregue!'
@@ -3426,6 +4372,50 @@
             refreshVirtualAssistantContext();
         }
 
+        async function submitCustomerFeedback(event) {
+            event.preventDefault();
+            const order = storeOrders.find(item => item.id === activeClientOrderId);
+            if (!order || order.mode !== 'delivery' || order.status !== 'entregue') {
+                showToast('⚠️ A avaliação fica disponível depois que a entrega for concluída.');
+                return;
+            }
+            if (order.customerFeedback) {
+                showToast('Você já enviou sua avaliação deste pedido.');
+                return;
+            }
+
+            const ratingFields = {
+                deliveryTime: 'feedback-delivery-time',
+                driverService: 'feedback-driver-service',
+                productQuality: 'feedback-product-quality',
+                packaging: 'feedback-packaging'
+            };
+            const feedback = {};
+            for (const [key, name] of Object.entries(ratingFields)) {
+                const selectedRating = document.querySelector(`input[name="${name}"]:checked`);
+                if (!selectedRating) {
+                    showToast('⚠️ Responda todas as avaliações antes de enviar.');
+                    return;
+                }
+                feedback[key] = Number(selectedRating.value);
+            }
+            feedback.comment = document.getElementById('customer-feedback-comment').value.trim();
+
+            const button = document.getElementById('customer-feedback-submit');
+            button.disabled = true;
+            try {
+                await window.firebaseOrderStore.saveCustomerFeedback(order.id, feedback);
+                order.customerFeedback = { ...feedback, submittedAt: new Date() };
+                openOrderTrackingModal();
+                showToast('Obrigado! Sua avaliação foi enviada.');
+            } catch (error) {
+                console.error('Não foi possível salvar a avaliação do pedido:', error);
+                showToast(`⚠️ ${error.message || 'Não foi possível enviar sua avaliação. Tente novamente.'}`);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
         function canCancelCustomerOrder(order) {
             return (['pagamento_pendente', 'novo'].includes(order.status)
                 && ['aguardando_pagamento', 'aguardando_conferencia'].includes(order.paymentStatus)
@@ -3448,7 +4438,7 @@
                 await window.firebaseOrderStore.cancelStoreOrder(order.id);
                 activeClientOrderId = null;
                 closeOrderTrackingModal();
-                showToast(`✅ Pedido #${formatOrderNumber(order.id)} cancelado.`);
+                showToast(`Pedido #${formatOrderNumber(order.id)} cancelado.`);
             } catch (error) {
                 console.error('Erro ao cancelar pedido:', error);
                 showToast(`⚠️ ${error.message || 'Não foi possível cancelar o pedido. Tente novamente.'}`);
@@ -3716,9 +4706,9 @@
                     if (status === 'novo') {
                         actionBtn = `<button type="button" onclick="advanceOrderStatus('${order.id}', 'preparo')" class="w-full rounded-xl bg-acai-600 py-2.5 text-xs font-extrabold text-energy-400 transition hover:bg-acai-800">▶ Iniciar preparo</button>`;
                     } else if (status === 'preparo') {
-                        actionBtn = `<button type="button" onclick="advanceOrderStatus('${order.id}', 'pronto')" class="w-full rounded-xl bg-leaf-500 py-2.5 text-xs font-extrabold text-white transition hover:bg-leaf-600">✅ Marcar como pronto</button>`;
+                        actionBtn = `<button type="button" onclick="advanceOrderStatus('${order.id}', 'pronto')" class="w-full rounded-xl bg-leaf-500 py-2.5 text-xs font-extrabold text-white transition hover:bg-leaf-600">Marcar como pronto</button>`;
                     } else if (status === 'em_entrega') {
-                        actionBtn = '<p class="w-full rounded-xl bg-amber-50 p-2.5 text-center text-xs font-bold text-amber-800">🛵 Entrega em andamento</p>';
+                        actionBtn = '<p class="w-full rounded-xl bg-amber-50 p-2.5 text-center text-xs font-bold text-amber-800">Entrega em andamento</p>';
                     } else {
                         actionBtn = `<a href="${buildClientWhatsAppUrl(order)}" target="_blank" rel="noopener noreferrer" class="block w-full rounded-xl bg-emerald-100 py-2.5 text-center text-xs font-extrabold text-leaf-700 transition hover:bg-emerald-200">📲 Avisar cliente</a>`;
                     }
@@ -3745,13 +4735,13 @@
                                     <button type="button" onclick="deleteMerchantOrder('${order.id}')"
                                         class="flex h-9 w-9 items-center justify-center rounded-xl border border-rose-200 bg-white text-base text-rose-600 transition hover:bg-rose-50"
                                         title="Excluir pedido fictício de teste"
-                                        aria-label="Excluir pedido de teste #${formatOrderNumber(order.id)}">🗑️</button>
+                                        aria-label="Excluir pedido de teste #${formatOrderNumber(order.id)}">Excluir</button>
                                 </div>
                             </header>
                             <div class="space-y-3 p-3.5">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="rounded-lg ${order.mode === 'delivery' ? 'bg-energy-100 text-acai-800' : 'bg-leaf-100 text-leaf-700'} px-2.5 py-1 text-[11px] font-extrabold">
-                                        ${order.mode === 'delivery' ? '🛵 Entrega' : '🏪 Retirada'}
+                                        ${order.mode === 'delivery' ? 'Entrega' : 'Retirada'}
                                     </span>
                                     <span class="font-display text-base font-bold text-acai-900">${formatBRL(order.total)}</span>
                                 </div>
@@ -3763,7 +4753,7 @@
                                     <div class="space-y-2 border-t border-slate-100 px-3 py-2.5 text-xs">
                                         <p class="text-slate-700">${escapeHtml(order.itemsText)}</p>
                                         <p class="text-slate-600">WhatsApp: ${escapeHtml(order.phone || '')}</p>
-                                        ${order.mode === 'delivery' ? `<p class="font-semibold text-acai-700">📍 ${escapeHtml(order.address || '')}</p>` : ''}
+                                        ${order.mode === 'delivery' ? `<p class="font-semibold text-acai-700">${escapeHtml(order.address || '')}</p>` : ''}
                                         ${order.deliveryFee ? `<p class="text-slate-500">Taxa: ${formatBRL(order.deliveryFee)}</p>` : ''}
                                         <p class="font-semibold text-slate-600">${escapeHtml(order.payment || '')}</p>
                                         ${getDeliveryPaymentDetailsLabel(order.deliveryPaymentDetails)
@@ -3876,7 +4866,7 @@
             try {
                 await window.firebaseOrderStore.completeDeliveryOrder(orderId, proofShared);
                 if (paymentDueAtDelivery) closeDeliveryProofModal();
-                showToast(`✅ Entrega do pedido #${formatOrderNumber(orderId)} concluída.`);
+                showToast(`Entrega do pedido #${formatOrderNumber(orderId)} concluída.`);
             } catch (error) {
                 window.handleFirebaseError(error, 'conclusão da entrega');
             }
@@ -4078,7 +5068,7 @@
                         showToast(`🛵 Pedido #${formatOrderNumber(order.id)} liberado e aviso enviado pelo WhatsApp.`);
                     } catch (notificationError) {
                         console.error('Não foi possível enviar o aviso automático pelo WhatsApp:', notificationError);
-                        showToast(`✅ Pedido liberado, mas o aviso automático não foi enviado: ${notificationError.message || 'verifique a configuração do WhatsApp.'}`);
+                        showToast(`Pedido liberado, mas o aviso automático não foi enviado: ${notificationError.message || 'verifique a configuração do WhatsApp.'}`);
                     }
                 } else {
                     showToast(nextStatus === 'pronto'
@@ -4797,6 +5787,8 @@
         // =====================================================================
         window.onload = function () {
             try {
+                applyStoreSettings({});
+                renderCategoryButtons();
                 renderMenu();
                 updateCartUI();
                 renderMerchantBoard();
@@ -4813,10 +5805,11 @@
         (async function () {
             try {
                 const version = '11.6.0';
-                const [appSdk, authSdk, firestoreSdk] = await Promise.all([
+                const [appSdk, authSdk, firestoreSdk, storageSdk] = await Promise.all([
                     import(`https://www.gstatic.com/firebasejs/${version}/firebase-app.js`),
                     import(`https://www.gstatic.com/firebasejs/${version}/firebase-auth.js`),
-                    import(`https://www.gstatic.com/firebasejs/${version}/firebase-firestore.js`)
+                    import(`https://www.gstatic.com/firebasejs/${version}/firebase-firestore.js`),
+                    import(`https://www.gstatic.com/firebasejs/${version}/firebase-storage.js`)
                 ]);
 
                 const firebaseConfig = {
@@ -4833,6 +5826,7 @@
                 const app = appSdk.initializeApp(firebaseConfig);
                 const auth = authSdk.getAuth(app);
                 const db = firestoreSdk.getFirestore(app);
+                const storage = storageSdk.getStorage(app);
 
                 try {
                     const analyticsSdk = await import(`https://www.gstatic.com/firebasejs/${version}/firebase-analytics.js`);
@@ -4902,6 +5896,9 @@
                         return crypto.randomUUID();
                     },
                     async createStoreOrder(orderData) {
+                        if (window.location.protocol === 'file:') {
+                            throw new Error('Pedidos não podem ser confirmados abrindo o arquivo diretamente. Acesse https://estacaosorveteria.github.io/catalogoonline/ ou use o servidor local do projeto.');
+                        }
                         const readyUser = await authReady;
                         if (authInitializationError) throw authInitializationError;
                         const user = auth.currentUser || readyUser;
@@ -4987,6 +5984,45 @@
                         }
                         await firestoreSdk.updateDoc(firestoreSdk.doc(db, 'orders', orderId), changes);
                     },
+                    async saveCustomerFeedback(orderId, feedback) {
+                        const user = auth.currentUser || await authReady;
+                        if (activeInterface !== 'customer' || !user) {
+                            throw new Error('Entre novamente no pedido para enviar sua avaliação.');
+                        }
+                        if (typeof orderId !== 'string' || !/^store_[0-9a-f]{32}$/i.test(orderId)) {
+                            throw new Error('Identificador do pedido inválido.');
+                        }
+                        const order = storeOrders.find(item => item.id === orderId);
+                        if (!order || order.customerUid !== user.uid || order.status !== 'entregue') {
+                            throw new Error('A avaliação está disponível somente para quem fez um pedido entregue.');
+                        }
+                        if (order.customerFeedback) {
+                            throw new Error('Este pedido já tem uma avaliação enviada.');
+                        }
+
+                        const ratingValues = [
+                            feedback.deliveryTime,
+                            feedback.driverService,
+                            feedback.productQuality,
+                            feedback.packaging
+                        ];
+                        if (!ratingValues.every(value => Number.isInteger(value) && value >= 1 && value <= 5)
+                            || typeof feedback.comment !== 'string'
+                            || feedback.comment.length > 1000) {
+                            throw new Error('Confira as notas e o comentário da avaliação.');
+                        }
+
+                        await firestoreSdk.updateDoc(firestoreSdk.doc(db, 'orders', orderId), {
+                            customerFeedback: {
+                                deliveryTime: feedback.deliveryTime,
+                                driverService: feedback.driverService,
+                                productQuality: feedback.productQuality,
+                                packaging: feedback.packaging,
+                                comment: feedback.comment,
+                                submittedAt: firestoreSdk.serverTimestamp()
+                            }
+                        });
+                    },
                     async sendDeliveryNotification(orderId) {
                         if (!isMerchant()) {
                             throw new Error('Somente a conta autorizada da loja pode enviar avisos de entrega.');
@@ -5029,6 +6065,177 @@
                             throw new Error('Identificador do pedido inválido.');
                         }
                         await firestoreSdk.deleteDoc(firestoreSdk.doc(db, 'orders', orderId));
+                    },
+                    createCatalogId(collectionName) {
+                        if (!isMerchant() || !['products', 'categories', 'addons'].includes(collectionName)) {
+                            throw new Error('Somente a conta da loja pode criar itens do catálogo.');
+                        }
+                        return firestoreSdk.doc(firestoreSdk.collection(db, collectionName)).id;
+                    },
+                    async uploadProductImage(productId, file) {
+                        if (!isMerchant()) throw new Error('Somente a conta da loja pode enviar fotos.');
+                        if (!/^[A-Za-z0-9_-]{1,128}$/.test(productId)
+                            || !file
+                            || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)
+                            || file.size < 1
+                            || file.size > 5 * 1024 * 1024) {
+                            throw new Error('A foto deve ser JPG, PNG ou WebP e ter até 5 MB.');
+                        }
+                        const safeName = file.name.replace(/[^A-Za-z0-9._-]/g, '_').slice(-80);
+                        const imageRef = storageSdk.ref(storage, `product-images/${productId}/${crypto.randomUUID()}-${safeName}`);
+                        const uploaded = await storageSdk.uploadBytes(imageRef, file, {
+                            contentType: file.type,
+                            cacheControl: 'public,max-age=31536000'
+                        });
+                        return storageSdk.getDownloadURL(uploaded.ref);
+                    },
+                    async saveCatalogProduct(product) {
+                        if (!isMerchant()) throw new Error('Somente a conta autorizada da loja pode editar o catálogo.');
+                        if (!product || !/^[A-Za-z0-9_-]{1,128}$/.test(product.id)
+                            || typeof product.name !== 'string' || !product.name.trim()
+                            || typeof product.category !== 'string'
+                            || !['acai', 'batida', 'picole', 'sorvete'].includes(product.type)
+                            || !Number.isFinite(product.price) || product.price <= 0
+                            || typeof product.available !== 'boolean'
+                            || !Array.isArray(product.flavors)) {
+                            throw new Error('Os dados do produto são inválidos.');
+                        }
+                        await firestoreSdk.setDoc(firestoreSdk.doc(db, 'products', product.id), {
+                            ...product,
+                            updatedAt: firestoreSdk.serverTimestamp()
+                        });
+                    },
+                    async saveCatalogCategory(category) {
+                        if (!isMerchant()) throw new Error('Somente a conta autorizada da loja pode editar categorias.');
+                        if (!category || !/^[a-z0-9-]{1,40}$/.test(category.id)
+                            || typeof category.title !== 'string' || !category.title.trim()
+                            || typeof category.subtitle !== 'string'
+                            || typeof category.active !== 'boolean') {
+                            throw new Error('Os dados da categoria são inválidos.');
+                        }
+                        await firestoreSdk.setDoc(firestoreSdk.doc(db, 'categories', category.id), {
+                            ...category,
+                            updatedAt: firestoreSdk.serverTimestamp()
+                        });
+                    },
+                    async saveCatalogAddon(addon) {
+                        if (!isMerchant()) throw new Error('Somente a conta autorizada da loja pode editar adicionais.');
+                        if (!addon || !/^[A-Za-z0-9_-]{1,128}$/.test(addon.id)
+                            || typeof addon.name !== 'string' || !addon.name.trim()
+                            || !['acai', 'batida'].includes(addon.group)
+                            || !['included', 'premium'].includes(addon.kind)
+                            || !Number.isFinite(addon.price) || addon.price < 0
+                            || (addon.kind === 'premium' && addon.price <= 0)
+                            || typeof addon.available !== 'boolean') {
+                            throw new Error('Os dados do adicional são inválidos.');
+                        }
+                        await firestoreSdk.setDoc(firestoreSdk.doc(db, 'addons', addon.id), {
+                            ...addon,
+                            updatedAt: firestoreSdk.serverTimestamp()
+                        });
+                    },
+                    async saveStoreSettings(settings) {
+                        if (!isMerchant()) throw new Error('Somente a conta autorizada da loja pode editar configurações.');
+                        if (!settings || !Number.isFinite(settings.deliveryFee) || settings.deliveryFee < 0
+                            || typeof settings.address !== 'string' || typeof settings.whatsapp !== 'string'
+                            || typeof settings.openingHours !== 'string' || typeof settings.catalogEnabled !== 'boolean'
+                            || !Number.isFinite(settings.latitude) || !Number.isFinite(settings.longitude)) {
+                            throw new Error('As configurações da loja são inválidas.');
+                        }
+                        await firestoreSdk.setDoc(firestoreSdk.doc(db, 'storeSettings', 'main'), {
+                            ...settings,
+                            updatedAt: firestoreSdk.serverTimestamp()
+                        });
+                    },
+                    async enableCatalog() {
+                        if (!isMerchant()) throw new Error('Somente a conta autorizada da loja pode ativar o catálogo.');
+                        const productsSnapshot = await firestoreSdk.getDocs(firestoreSdk.collection(db, 'products'));
+                        if (productsSnapshot.empty) throw new Error('Não há produtos salvos para ativar.');
+                        const invalidProduct = productsSnapshot.docs.some(snapshot => {
+                            const product = snapshot.data();
+                            return typeof product.name !== 'string'
+                                || !Number.isFinite(product.price)
+                                || typeof product.available !== 'boolean';
+                        });
+                        if (invalidProduct) throw new Error('Revise os produtos: nome, preço e disponibilidade são obrigatórios.');
+                        const settingsRef = firestoreSdk.doc(db, 'storeSettings', 'main');
+                        const settingsSnapshot = await firestoreSdk.getDoc(settingsRef);
+                        const savedSettings = settingsSnapshot.exists() ? settingsSnapshot.data() : {};
+                        await firestoreSdk.setDoc(settingsRef, {
+                            deliveryFee: Number(savedSettings.deliveryFee ?? DELIVERY_FEE),
+                            whatsapp: savedSettings.whatsapp || STORE_WHATSAPP,
+                            address: savedSettings.address || STORE_ADDRESS,
+                            openingHours: savedSettings.openingHours || STORE_OPENING_HOURS,
+                            latitude: Number(savedSettings.latitude ?? STORE_COORDS.lat),
+                            longitude: Number(savedSettings.longitude ?? STORE_COORDS.lng),
+                            catalogEnabled: true,
+                            updatedAt: firestoreSdk.serverTimestamp()
+                        });
+                    },
+                    async seedDefaultCatalog(catalog) {
+                        if (!isMerchant()) throw new Error('Somente a conta autorizada da loja pode importar o catálogo.');
+                        const collections = ['products', 'categories', 'addons'];
+                        const snapshots = await Promise.all(collections.map(name =>
+                            firestoreSdk.getDocs(firestoreSdk.collection(db, name))
+                        ));
+                        const settingsSnapshot = await firestoreSdk.getDoc(firestoreSdk.doc(db, 'storeSettings', 'main'));
+                        const existingIds = Object.fromEntries(collections.map((name, index) => [
+                            name,
+                            new Set(snapshots[index].docs.map(snapshot => snapshot.id))
+                        ]));
+                        const batch = firestoreSdk.writeBatch(db);
+                        catalog.products.forEach((product, index) => {
+                            if (existingIds.products.has(product.id)) return;
+                            const addonGroup = product.type === 'batida' ? 'batida'
+                                : product.type === 'acai' ? 'acai' : '';
+                            batch.set(firestoreSdk.doc(db, 'products', product.id), {
+                                ...product,
+                                priceUnit: product.priceUnit || '',
+                                flavors: Array.isArray(product.flavors) ? product.flavors : [],
+                                addonGroup,
+                                available: true,
+                                sortOrder: index,
+                                updatedAt: firestoreSdk.serverTimestamp()
+                            });
+                        });
+                        catalog.categories.forEach((category, index) => {
+                            if (existingIds.categories.has(category.id)) return;
+                            batch.set(firestoreSdk.doc(db, 'categories', category.id), {
+                                ...category,
+                                sortOrder: index,
+                                updatedAt: firestoreSdk.serverTimestamp()
+                            });
+                        });
+                        catalog.includedAddons.forEach((addon, index) => {
+                            const id = `${addon.group}-included-${window.makeCatalogSlug(addon.name)}`;
+                            if (existingIds.addons.has(id)) return;
+                            batch.set(firestoreSdk.doc(db, 'addons', id), {
+                                id, name: addon.name, group: addon.group, kind: 'included',
+                                price: 0, available: true, sortOrder: index,
+                                updatedAt: firestoreSdk.serverTimestamp()
+                            });
+                        });
+                        catalog.premiumAddons.forEach((addon, index) => {
+                            const id = `${addon.group}-${addon.id}`;
+                            if (existingIds.addons.has(id)) return;
+                            batch.set(firestoreSdk.doc(db, 'addons', id), {
+                                id, name: addon.name, group: addon.group, kind: 'premium',
+                                price: addon.price, available: true, sortOrder: index,
+                                updatedAt: firestoreSdk.serverTimestamp()
+                            });
+                        });
+                        const savedSettings = settingsSnapshot.exists() ? settingsSnapshot.data() : {};
+                        batch.set(firestoreSdk.doc(db, 'storeSettings', 'main'), {
+                            deliveryFee: Number(savedSettings.deliveryFee ?? catalog.settings.deliveryFee),
+                            whatsapp: savedSettings.whatsapp || catalog.settings.whatsapp,
+                            address: savedSettings.address || catalog.settings.address,
+                            openingHours: savedSettings.openingHours || catalog.settings.openingHours,
+                            latitude: Number(savedSettings.latitude ?? catalog.settings.latitude),
+                            longitude: Number(savedSettings.longitude ?? catalog.settings.longitude),
+                            catalogEnabled: true,
+                            updatedAt: firestoreSdk.serverTimestamp()
+                        });
+                        await batch.commit();
                     },
                     async claimDeliveryOrder(orderId) {
                         if (!isDriver()) throw new Error('Somente uma conta autorizada de motoboy pode assumir entregas.');
@@ -5077,6 +6284,30 @@
                         });
                     }
                 };
+
+                ['products', 'categories', 'addons'].forEach(collectionName => {
+                    firestoreSdk.onSnapshot(
+                        firestoreSdk.collection(db, collectionName),
+                        snapshot => window.handleStoreCatalogSnapshot(
+                            collectionName,
+                            snapshot.docs.map(item => ({ ...item.data(), id: item.id }))
+                        ),
+                        error => {
+                            console.error(`Falha ao carregar ${collectionName} do catálogo:`, error);
+                            const status = document.getElementById('admin-catalog-status');
+                            if (status) status.innerText = `Não foi possível carregar ${collectionName}. Confira as regras do Firestore e tente novamente.`;
+                        }
+                    );
+                });
+                firestoreSdk.onSnapshot(
+                    firestoreSdk.doc(db, 'storeSettings', 'main'),
+                    snapshot => window.handleStoreCatalogSnapshot('settings', snapshot.exists() ? snapshot.data() : {}),
+                    error => {
+                        console.error('Falha ao carregar as configurações da loja:', error);
+                        const status = document.getElementById('admin-catalog-status');
+                        if (status) status.innerText = 'Não foi possível carregar as configurações da loja. Confira as regras do Firestore.';
+                    }
+                );
 
                 authSdk.onAuthStateChanged(auth, async user => {
                     if (!user) {

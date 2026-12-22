@@ -1,0 +1,19 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isMerchant() {
+      return request.auth != null
+        && request.auth.token.email == 'ianitalocorp@gmail.com';
+    }
+
+    match /product-images/{productId}/{imageFile} {
+      allow read: if true;
+      allow write: if isMerchant()
+        && request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+  }
+}

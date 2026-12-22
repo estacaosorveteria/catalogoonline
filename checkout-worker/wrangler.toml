@@ -1,0 +1,19 @@
+name = "gentle-mud-b7cd"
+main = "src/index.js"
+account_id = "c0e03b3dd28f26f6900802ba6f4c658f"
+compatibility_date = "2025-01-01"
+usage_model = "standard"
+
+[triggers]
+crons = ["0 11,17,22 * * *"]
+
+[vars]
+ALLOWED_ORIGINS = "http://127.0.0.1:4173,http://127.0.0.1:5500,https://focoestudo.github.io,https://estacaosorveteria.github.io"
+APP_BASE_URL = "https://focoestudo.github.io/Plataforma-PMPE"
+FIREBASE_PROJECT_ID = "estudos-pmpe"
+FIREBASE_WEB_API_KEY = "AIzaSyCPpJn9eAYrmoZNf4jNeTDyBhy_0BlgSxg"
+MP_MODE = "production"
+PCPE_PUSH_VAPID_PUBLIC_KEY = "BGxep82OMa5KPTiO_ayWEMwas7QunOiUgEyYNPCWWjAd64aCAVqqgH7BGbKprCUB5-vQ3Uv7ANKTdNdHlAtktdg"
+STORE_APP_BASE_URL = "https://estacaosorveteria.github.io/catalogoonline/"
+STORE_FIREBASE_PROJECT_ID = "sorveteria-81b7d"
+STORE_FIREBASE_WEB_API_KEY = "AIzaSyD4zI6eP2Ghy5QStPW7iNPmkZ2c-R8TyHY"

@@ -6,7 +6,7 @@ workers_dev = true
 [vars]
 FIREBASE_PROJECT_ID = "sorveteria-81b7d"
 MERCHANT_EMAIL = "ianitalocorp@gmail.com"
-ALLOWED_ORIGINS = "https://estacaosorveteria.github.io"
+ALLOWED_ORIGINS = "http://127.0.0.1:4173,https://estacaosorveteria.github.io"
 WHATSAPP_API_VERSION = "v23.0"
 WHATSAPP_TEMPLATE_NAME = "pedido_saiu_para_entrega"
 WHATSAPP_TEMPLATE_LANGUAGE = "pt_BR"
