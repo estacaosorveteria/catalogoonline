@@ -46,39 +46,39 @@ var STORE_ADDONS = Object.freeze({
   })
 });
 var DELIVERY_FEE_CENTS = 400;
+var MAX_STORE_CHECKOUT_BYTES = 512 * 1024;
 var amountFromCents = /* @__PURE__ */ __name((cents) => Number((cents / 100).toFixed(2)), "amountFromCents");
 var textValue = /* @__PURE__ */ __name((value, limit) => typeof value === "string" ? value.trim().slice(0, limit) : "", "textValue");
 var buildLegacyStoreInvoice = /* @__PURE__ */ __name((items, mode) => {
-  if (!Array.isArray(items) || items.length < 1 || items.length > 30 || !["delivery", "pickup"].includes(mode)) return null;
+  if (!Array.isArray(items) || items.length < 1 || !["delivery", "pickup"].includes(mode)) return null;
   let subtotalCents = 0;
-  const checkoutItems = [];
   const itemSummaries = [];
   for (const item of items) {
     if (!Object.hasOwn(STORE_PRODUCTS, item?.productId)) return null;
     const product = STORE_PRODUCTS[item.productId];
-    if (!product || !Number.isInteger(item.qty) || item.qty < 1 || item.qty > 30) return null;
+    if (!product || !Number.isSafeInteger(item.qty) || item.qty < 1) return null;
     const premiumIds = item.premiumIds === void 0 ? [] : item.premiumIds;
-    if (!Array.isArray(premiumIds) || premiumIds.length > 7 || premiumIds.some((id) => typeof id !== "string") || new Set(premiumIds).size !== premiumIds.length) return null;
+    if (!Array.isArray(premiumIds) || premiumIds.some((id) => typeof id !== "string") || new Set(premiumIds).size !== premiumIds.length) return null;
     const availableAddons = product.addonGroup ? STORE_ADDONS[product.addonGroup] : null;
-    const addons = premiumIds.map(
-      (id) => availableAddons && Object.hasOwn(availableAddons, id) ? availableAddons[id] : null
-    );
+    const addons = premiumIds.map((id) => {
+      const legacyId = product.addonGroup && id.startsWith(`${product.addonGroup}-`)
+        ? id.slice(product.addonGroup.length + 1)
+        : id;
+      return availableAddons && Object.hasOwn(availableAddons, legacyId)
+        ? availableAddons[legacyId]
+        : null;
+    });
     if (addons.some((addon) => !addon)) return null;
     const addonCents = addons.reduce((sum, addon) => sum + addon.cents, 0);
     const unitPriceCents = product.cents + addonCents;
     const addonNames = addons.map((addon) => addon.name);
-    const title = `${product.title}${addonNames.length ? ` + ${addonNames.join(", ")}` : ""}`;
-    const externalCode = `${item.productId}${premiumIds.length ? `-${[...premiumIds].sort().join("-")}` : ""}`;
-    const line = {
-      external_code: externalCode,
-      title,
-      quantity: item.qty,
-      unit_price: amountFromCents(unitPriceCents)
-    };
-    checkoutItems.push(line);
-    subtotalCents += unitPriceCents * item.qty;
-    const toppings = Array.isArray(item.toppings) ? item.toppings.map((value) => textValue(value, 80)).filter(Boolean).slice(0, 12) : [];
-    const notes = textValue(item.notes, 240);
+    const lineTotalCents = unitPriceCents * item.qty;
+    if (!Number.isSafeInteger(lineTotalCents) || !Number.isSafeInteger(subtotalCents + lineTotalCents)) return null;
+    subtotalCents += lineTotalCents;
+    const toppings = Array.isArray(item.toppings)
+      ? item.toppings.filter((value) => typeof value === "string").map((value) => value.trim()).filter(Boolean)
+      : [];
+    const notes = typeof item.notes === "string" ? item.notes.trim() : "";
     const options = [
       item.isCompleto === true ? "Completo" : "",
       toppings.join(", "),
@@ -88,20 +88,19 @@ var buildLegacyStoreInvoice = /* @__PURE__ */ __name((items, mode) => {
     itemSummaries.push(`${item.qty}x ${product.title}${options.length ? ` (${options.join("; ")})` : ""}`);
   }
   const deliveryFeeCents = mode === "delivery" ? DELIVERY_FEE_CENTS : 0;
-  if (deliveryFeeCents) {
-    checkoutItems.push({
-      external_code: "delivery-fee",
-      title: "Taxa de entrega",
-      quantity: 1,
-      unit_price: amountFromCents(deliveryFeeCents)
-    });
-  }
+  const totalCents = subtotalCents + deliveryFeeCents;
+  if (!Number.isSafeInteger(totalCents)) return null;
   return {
-    checkoutItems,
+    checkoutItems: [{
+      external_code: "store-order",
+      title: "Pedido Estação do Açaí",
+      quantity: 1,
+      unit_price: amountFromCents(totalCents)
+    }],
     itemsText: itemSummaries.join(" | "),
     subtotal: amountFromCents(subtotalCents),
     deliveryFee: amountFromCents(deliveryFeeCents),
-    total: amountFromCents(subtotalCents + deliveryFeeCents)
+    total: amountFromCents(totalCents)
   };
 }, "buildLegacyStoreInvoice");
 var firestoreValue = /* @__PURE__ */ __name((field) => {
@@ -124,7 +123,7 @@ var buildStoreInvoice = /* @__PURE__ */ __name(async (items, mode, env, googleTo
     Object.entries(settingsDocument?.fields || {}).map(([key, value]) => [key, firestoreValue(value)])
   );
   if (settings.catalogEnabled !== true) return buildLegacyStoreInvoice(items, mode);
-  if (!Array.isArray(items) || items.length < 1 || items.length > 30 || !["delivery", "pickup"].includes(mode)) return null;
+  if (!Array.isArray(items) || items.length < 1 || !["delivery", "pickup"].includes(mode)) return null;
   const products = new Map();
   const addons = new Map();
   const getProduct = async (productId) => {
@@ -161,30 +160,25 @@ var buildStoreInvoice = /* @__PURE__ */ __name(async (items, mode, env, googleTo
     return addons.get(addonId);
   };
   let subtotalCents = 0;
-  const checkoutItems = [];
   const itemSummaries = [];
   for (const item of items) {
-    if (typeof item?.productId !== "string" || !Number.isInteger(item.qty) || item.qty < 1 || item.qty > 30) return null;
+    if (typeof item?.productId !== "string" || !Number.isSafeInteger(item.qty) || item.qty < 1) return null;
     const product = await getProduct(item.productId);
     if (!product || !product.active || !product.title || !Number.isSafeInteger(product.cents) || product.cents < 0) return null;
     const premiumIds = item.premiumIds === void 0 ? [] : item.premiumIds;
-    if (!Array.isArray(premiumIds) || premiumIds.length > 7 || premiumIds.some((id) => typeof id !== "string") || new Set(premiumIds).size !== premiumIds.length) return null;
+    if (!Array.isArray(premiumIds) || premiumIds.some((id) => typeof id !== "string") || new Set(premiumIds).size !== premiumIds.length) return null;
     const selectedAddons = await Promise.all(premiumIds.map(getAddon));
     if (selectedAddons.some((addon) => !addon || !addon.active || addon.kind !== "premium" || addon.group !== product.addonGroup || !addon.name || !Number.isSafeInteger(addon.cents) || addon.cents < 0)) return null;
     const addonCents = selectedAddons.reduce((sum, addon) => sum + addon.cents, 0);
     const unitPriceCents = product.cents + addonCents;
     const addonNames = selectedAddons.map((addon) => addon.name);
-    const title = `${product.title}${addonNames.length ? ` + ${addonNames.join(", ")}` : ""}`;
-    const externalCode = `${item.productId}${premiumIds.length ? `-${[...premiumIds].sort().join("-")}` : ""}`;
-    checkoutItems.push({
-      external_code: externalCode,
-      title,
-      quantity: item.qty,
-      unit_price: amountFromCents(unitPriceCents)
-    });
-    subtotalCents += unitPriceCents * item.qty;
-    const toppings = Array.isArray(item.toppings) ? item.toppings.map((value) => textValue(value, 80)).filter(Boolean).slice(0, 12) : [];
-    const notes = textValue(item.notes, 240);
+    const lineTotalCents = unitPriceCents * item.qty;
+    if (!Number.isSafeInteger(lineTotalCents) || !Number.isSafeInteger(subtotalCents + lineTotalCents)) return null;
+    subtotalCents += lineTotalCents;
+    const toppings = Array.isArray(item.toppings)
+      ? item.toppings.filter((value) => typeof value === "string").map((value) => value.trim()).filter(Boolean)
+      : [];
+    const notes = typeof item.notes === "string" ? item.notes.trim() : "";
     const options = [
       item.isCompleto === true ? "Completo" : "",
       toppings.join(", "),
@@ -199,20 +193,19 @@ var buildStoreInvoice = /* @__PURE__ */ __name(async (items, mode, env, googleTo
       ? Math.round(configuredFee * 100)
       : DELIVERY_FEE_CENTS
     : 0;
-  if (deliveryFeeCents) {
-    checkoutItems.push({
-      external_code: "delivery-fee",
-      title: "Taxa de entrega",
-      quantity: 1,
-      unit_price: amountFromCents(deliveryFeeCents)
-    });
-  }
+  const totalCents = subtotalCents + deliveryFeeCents;
+  if (!Number.isSafeInteger(deliveryFeeCents) || !Number.isSafeInteger(totalCents)) return null;
   return {
-    checkoutItems,
+    checkoutItems: [{
+      external_code: "store-order",
+      title: "Pedido Estação do Açaí",
+      quantity: 1,
+      unit_price: amountFromCents(totalCents)
+    }],
     itemsText: itemSummaries.join(" | "),
     subtotal: amountFromCents(subtotalCents),
     deliveryFee: amountFromCents(deliveryFeeCents),
-    total: amountFromCents(subtotalCents + deliveryFeeCents)
+    total: amountFromCents(totalCents)
   };
 }, "buildStoreInvoice");
 var verifyStoreMarketplaceOrder = /* @__PURE__ */ __name((order, marketplaceOrder) => {
@@ -1018,10 +1011,38 @@ var createStoreCheckout = /* @__PURE__ */ __name(async (request, env, corsHeader
     "GOOGLE_PRIVATE_KEY"
   ]);
   const contentLength = Number(request.headers.get("Content-Length") || 0);
-  if (contentLength > 16384) return jsonResponse({ error: "Solicita\xE7\xE3o muito grande." }, 413, corsHeaders);
+  if (Number.isFinite(contentLength) && contentLength > MAX_STORE_CHECKOUT_BYTES) {
+    return jsonResponse({ error: "O pedido excede o limite técnico de tamanho. Reduza as observações e tente novamente." }, 413, corsHeaders);
+  }
+  let requestBody;
+  try {
+    const reader = request.body?.getReader();
+    if (!reader) return jsonResponse({ error: "Solicita\xE7\xE3o de checkout inv\xE1lida." }, 400, corsHeaders);
+    const chunks = [];
+    let byteLength = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      byteLength += value.byteLength;
+      if (byteLength > MAX_STORE_CHECKOUT_BYTES) {
+        await reader.cancel();
+        return jsonResponse({ error: "O pedido excede o limite técnico de tamanho. Reduza as observações e tente novamente." }, 413, corsHeaders);
+      }
+      chunks.push(value);
+    }
+    const bodyBytes = new Uint8Array(byteLength);
+    let offset = 0;
+    for (const chunk of chunks) {
+      bodyBytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    requestBody = new TextDecoder("utf-8", { fatal: true }).decode(bodyBytes);
+  } catch {
+    return jsonResponse({ error: "Solicita\xE7\xE3o de checkout inv\xE1lida." }, 400, corsHeaders);
+  }
   let checkoutRequest;
   try {
-    checkoutRequest = await request.json();
+    checkoutRequest = JSON.parse(requestBody);
   } catch {
     return jsonResponse({ error: "Solicita\xE7\xE3o de checkout inv\xE1lida." }, 400, corsHeaders);
   }

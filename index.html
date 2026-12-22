@@ -91,6 +91,22 @@
             display: none !important;
         }
 
+        #virtual-assistant-panel {
+            position: absolute;
+            right: 0;
+            bottom: calc(100% + 0.75rem);
+        }
+
+        #virtual-assistant[data-panel-align="left"] #virtual-assistant-panel {
+            right: auto;
+            left: 0;
+        }
+
+        #virtual-assistant[data-panel-placement="below"] #virtual-assistant-panel {
+            top: calc(100% + 0.75rem);
+            bottom: auto;
+        }
+
         #customer-hero > div {
             min-height: 21rem;
         }
@@ -320,8 +336,8 @@
 
             #cart-drawer {
                 max-width: 100%;
-                height: 100dvh;
                 height: 100vh;
+                height: 100dvh;
                 padding-bottom: env(safe-area-inset-bottom);
             }
 
@@ -1360,6 +1376,7 @@
                     <span class="text-[11px] font-extrabold uppercase tracking-wider text-energy-400">Monte do Seu Jeito</span>
                     <h3 id="modal-title" class="font-display text-2xl font-bold text-white">Açaí 500ml</h3>
                     <p id="modal-desc" class="text-xs text-acai-100 mt-1">Escolha os ingredientes e deixe do seu jeito!</p>
+                    <p class="mt-2 text-xs leading-relaxed text-acai-100">A quantidade aplica esta mesma montagem a todos os itens. Para personalizações diferentes no mesmo pedido, adicione cada montagem separadamente à sacola antes de finalizar.</p>
                 </div>
                 <button onclick="closeProductModal()" class="p-2 rounded-xl hover:bg-acai-800 text-energy-400 font-bold">✕</button>
             </div>
@@ -1772,16 +1789,16 @@
     <!-- GAVETA LATERAL: SACOLA & CHECKOUT                                     -->
     <!-- ===================================================================== -->
     <div id="cart-backdrop" onclick="toggleCart()" class="fixed inset-0 bg-acai-900/60 backdrop-blur-xs z-40 hidden"></div>
-    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md overflow-hidden bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
         
-        <div class="p-5 bg-acai-600 text-white flex items-center justify-between">
+        <div class="shrink-0 p-5 bg-acai-600 text-white flex items-center justify-between">
             <h3 class="font-display text-xl font-bold flex items-center gap-2">
                 Seu Pedido
             </h3>
             <button onclick="toggleCart()" class="p-2 rounded-xl hover:bg-acai-800 text-energy-400 font-bold">✕</button>
         </div>
 
-        <div class="flex-1 overflow-y-auto p-5 space-y-6">
+        <div class="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 space-y-6">
             <!-- Lista de Itens -->
             <div id="cart-items-container" class="space-y-3"></div>
 
@@ -1872,7 +1889,7 @@
         </div>
 
         <!-- Resumo Financeiro e Envio -->
-        <div class="p-5 border-t border-slate-100 bg-slate-50 space-y-3">
+        <div class="shrink-0 p-5 border-t border-slate-100 bg-slate-50 space-y-3">
             <div class="space-y-1 text-sm">
                 <div class="flex justify-between text-slate-600">
                     <span>Subtotal</span>
@@ -1894,7 +1911,7 @@
     </aside>
 
     <!-- Assistente contextual Açaizinho -->
-    <div id="virtual-assistant" class="fixed bottom-4 right-4 z-[60] flex flex-col items-end gap-3">
+    <div id="virtual-assistant" class="fixed bottom-4 right-4 z-20 flex flex-col items-end">
         <section id="virtual-assistant-panel" class="hidden w-80 max-w-[calc(100vw-2rem)] max-h-[75vh] overflow-hidden rounded-3xl bg-white shadow-2xl border border-acai-100 flex-col" role="dialog" aria-modal="false" aria-labelledby="virtual-assistant-title">
             <div class="flex items-center justify-between gap-3 bg-acai-900 px-4 py-3 text-white">
                 <div class="flex items-center gap-2.5">
@@ -1939,7 +1956,7 @@
             </div>
         </section>
 
-        <button id="virtual-assistant-toggle" type="button" onclick="toggleVirtualAssistant()" class="group relative flex h-16 w-16 items-center justify-center rounded-full border-[3px] border-energy-400 bg-acai-900 shadow-xl ring-4 ring-white/70 transition-transform hover:scale-105 active:scale-95" aria-label="Abrir assistente Açaizinho" aria-controls="virtual-assistant-panel" aria-expanded="false">
+        <button id="virtual-assistant-toggle" type="button" data-assistant-drag-handle class="group relative flex h-16 w-16 touch-none cursor-move items-center justify-center rounded-full border-[3px] border-energy-400 bg-acai-900 shadow-xl ring-4 ring-white/70 transition-transform hover:scale-105 active:scale-95" aria-label="Abrir assistente Açaizinho. Segure e arraste para mover." aria-controls="virtual-assistant-panel" aria-expanded="false" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight" title="Segure e arraste para mover o Açaizinho">
             <svg viewBox="0 0 80 80" class="h-14 w-14" role="img" aria-label="Personagem Açaizinho, um copo de açaí sorridente com gorro de Natal">
                 <path d="M17 33h46l-5 25c-1 6-7 10-18 10S23 64 22 58l-5-25Z" fill="#6B3B87" stroke="#E8C9F0" stroke-width="2" />
                 <path d="M18 34h44" stroke="#F3C64F" stroke-width="5" stroke-linecap="round" />
@@ -1958,6 +1975,7 @@
             </svg>
             <span class="absolute -right-0.5 -top-0.5 h-4 w-4 rounded-full border-2 border-white bg-leaf-500" aria-hidden="true"></span>
         </button>
+        <span id="virtual-assistant-move-status" class="sr-only" aria-live="polite"></span>
     </div>
 
     <!-- Notificação Toast -->
@@ -2376,7 +2394,7 @@
             virtualAssistantContextKey = context.key;
         }
 
-        function toggleVirtualAssistant(forceOpen) {
+        function toggleVirtualAssistant(forceOpen, restoreFocus = true) {
             const panel = document.getElementById('virtual-assistant-panel');
             const button = document.getElementById('virtual-assistant-toggle');
             const open = typeof forceOpen === 'boolean'
@@ -2384,8 +2402,12 @@
                 : panel.classList.contains('hidden');
 
             panel.classList.toggle('hidden', !open);
+            panel.classList.toggle('flex', open);
             button.setAttribute('aria-expanded', String(open));
-            button.setAttribute('aria-label', open ? 'Fechar assistente Açaizinho' : 'Abrir assistente Açaizinho');
+            button.setAttribute(
+                'aria-label',
+                `${open ? 'Fechar' : 'Abrir'} assistente Açaizinho. Segure e arraste para mover.`
+            );
 
             if (open) {
                 if (!virtualAssistantHasOpened) {
@@ -2394,10 +2416,174 @@
                 }
                 refreshVirtualAssistantContext();
                 document.getElementById('virtual-assistant-input').focus();
-            } else {
+                window.requestAnimationFrame(updateVirtualAssistantPanelPlacement);
+            } else if (restoreFocus) {
                 button.focus();
             }
         }
+
+        const VIRTUAL_ASSISTANT_POSITION_KEY = 'estacao-acai-assistant-position-v1';
+        let assistantDragState = null;
+        let suppressAssistantToggle = false;
+
+        function setVirtualAssistantPosition(left, top, persist = false) {
+            const assistant = document.getElementById('virtual-assistant');
+            const button = document.getElementById('virtual-assistant-toggle');
+            const rect = button.getBoundingClientRect();
+            const margin = 12;
+            const maxLeft = Math.max(margin, window.innerWidth - rect.width - margin);
+            const maxTop = Math.max(margin, window.innerHeight - rect.height - margin);
+            const headerBottom = document.querySelector('#customer-view > header')
+                ?.getBoundingClientRect().bottom || 0;
+            const minTop = Math.min(maxTop, Math.max(margin, headerBottom + margin));
+            const position = {
+                left: Math.min(maxLeft, Math.max(margin, left)),
+                top: Math.min(maxTop, Math.max(minTop, top))
+            };
+
+            assistant.style.left = `${position.left}px`;
+            assistant.style.top = `${position.top}px`;
+            assistant.style.right = 'auto';
+            assistant.style.bottom = 'auto';
+
+            if (persist) {
+                try {
+                    localStorage.setItem(VIRTUAL_ASSISTANT_POSITION_KEY, JSON.stringify(position));
+                } catch (error) {
+                    console.warn('Não foi possível salvar a posição do Açaizinho neste dispositivo:', error);
+                }
+            }
+            return position;
+        }
+
+        function updateVirtualAssistantPanelPlacement() {
+            const assistant = document.getElementById('virtual-assistant');
+            const panel = document.getElementById('virtual-assistant-panel');
+            const button = document.getElementById('virtual-assistant-toggle');
+            if (!assistant || panel.classList.contains('hidden')) return;
+
+            const buttonRect = button.getBoundingClientRect();
+            const panelRect = panel.getBoundingClientRect();
+            const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+            const viewportHeight = window.visualViewport
+                ? window.visualViewport.height
+                : window.innerHeight;
+            const margin = 12;
+            const gap = 12;
+            const leftAlignedFits = buttonRect.left + panelRect.width <= viewportWidth - margin;
+            const rightAlignedFits = buttonRect.right - panelRect.width >= margin;
+            const alignLeft = leftAlignedFits
+                && (!rightAlignedFits || buttonRect.left + buttonRect.width / 2 < viewportWidth / 2);
+            const availableAbove = Math.max(0, buttonRect.top - gap - margin);
+            const availableBelow = Math.max(0, viewportHeight - buttonRect.bottom - gap - margin);
+            const placeBelow = availableBelow > availableAbove;
+            const availableHeight = Math.max(availableAbove, availableBelow) - gap;
+
+            assistant.dataset.panelAlign = alignLeft ? 'left' : 'right';
+            assistant.dataset.panelPlacement = placeBelow ? 'below' : 'above';
+            panel.style.maxHeight = `${Math.max(120, Math.min(viewportHeight * 0.75, availableHeight))}px`;
+        }
+
+        function initializeVirtualAssistantPositioning() {
+            const button = document.getElementById('virtual-assistant-toggle');
+            const assistant = document.getElementById('virtual-assistant');
+            const moveStatus = document.getElementById('virtual-assistant-move-status');
+            if (!button || !assistant) return;
+
+            button.addEventListener('click', event => {
+                if (suppressAssistantToggle) {
+                    event.preventDefault();
+                    suppressAssistantToggle = false;
+                    return;
+                }
+                toggleVirtualAssistant();
+            });
+            button.addEventListener('pointerdown', event => {
+                if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+                const rect = button.getBoundingClientRect();
+                assistantDragState = {
+                    pointerId: event.pointerId,
+                    startX: event.clientX,
+                    startY: event.clientY,
+                    left: rect.left,
+                    top: rect.top,
+                    moved: false
+                };
+                if (button.setPointerCapture) button.setPointerCapture(event.pointerId);
+            });
+            button.addEventListener('pointermove', event => {
+                if (!assistantDragState || assistantDragState.pointerId !== event.pointerId) return;
+                const deltaX = event.clientX - assistantDragState.startX;
+                const deltaY = event.clientY - assistantDragState.startY;
+                if (!assistantDragState.moved && Math.hypot(deltaX, deltaY) < 6) return;
+
+                assistantDragState.moved = true;
+                setVirtualAssistantPosition(
+                    assistantDragState.left + deltaX,
+                    assistantDragState.top + deltaY
+                );
+                window.requestAnimationFrame(updateVirtualAssistantPanelPlacement);
+            });
+            button.addEventListener('pointerup', event => {
+                if (!assistantDragState || assistantDragState.pointerId !== event.pointerId) return;
+                const moved = assistantDragState.moved;
+                assistantDragState = null;
+                if (!moved) return;
+
+                const rect = button.getBoundingClientRect();
+                setVirtualAssistantPosition(rect.left, rect.top, true);
+                suppressAssistantToggle = true;
+                window.setTimeout(() => { suppressAssistantToggle = false; }, 250);
+                if (moveStatus) moveStatus.textContent = 'Açaizinho movido para a nova posição.';
+            });
+            button.addEventListener('pointercancel', () => {
+                assistantDragState = null;
+            });
+            button.addEventListener('keydown', event => {
+                const offsets = {
+                    ArrowUp: [0, -24],
+                    ArrowDown: [0, 24],
+                    ArrowLeft: [-24, 0],
+                    ArrowRight: [24, 0]
+                };
+                const offset = offsets[event.key];
+                if (!offset) return;
+
+                event.preventDefault();
+                const rect = button.getBoundingClientRect();
+                setVirtualAssistantPosition(rect.left + offset[0], rect.top + offset[1], true);
+                if (moveStatus) moveStatus.textContent = 'Açaizinho movido para a nova posição.';
+                window.requestAnimationFrame(updateVirtualAssistantPanelPlacement);
+            });
+
+            try {
+                const savedPosition = localStorage.getItem(VIRTUAL_ASSISTANT_POSITION_KEY);
+                if (savedPosition) {
+                    const position = JSON.parse(savedPosition);
+                    if (Number.isFinite(position.left) && Number.isFinite(position.top)) {
+                        setVirtualAssistantPosition(position.left, position.top);
+                    } else {
+                        console.warn('A posição salva do Açaizinho é inválida; mantendo a posição padrão.');
+                    }
+                }
+            } catch (error) {
+                console.warn('Não foi possível carregar a posição salva do Açaizinho:', error);
+            }
+
+            window.addEventListener('resize', () => {
+                if (assistant.style.left && assistant.style.top) {
+                    setVirtualAssistantPosition(
+                        parseFloat(assistant.style.left),
+                        parseFloat(assistant.style.top)
+                    );
+                }
+                updateVirtualAssistantPanelPlacement();
+            });
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener('resize', updateVirtualAssistantPanelPlacement);
+            }
+        }
+        initializeVirtualAssistantPositioning();
 
         function getVirtualAssistantAnswer(question) {
             const normalized = String(question).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -3640,6 +3826,33 @@
             document.getElementById('modal-total-price').innerText = formatBRL(unitPrice * modalQuantity);
         }
 
+        function sameCartChoices(first, second) {
+            const sameValues = (left, right) => {
+                const leftValues = Array.isArray(left) ? left : [];
+                const rightValues = Array.isArray(right) ? right : [];
+                return leftValues.length === rightValues.length
+                    && leftValues.every(value => rightValues.includes(value));
+            };
+
+            return first.productId === second.productId
+                && first.name === second.name
+                && first.unitPrice === second.unitPrice
+                && Boolean(first.isCompleto) === Boolean(second.isCompleto)
+                && (first.notes || '') === (second.notes || '')
+                && sameValues(first.toppings, second.toppings)
+                && sameValues(first.premiumIds, second.premiumIds)
+                && sameValues(first.premium, second.premium);
+        }
+
+        function addCartConfiguration(item) {
+            const existing = cart.find(cartItem => sameCartChoices(cartItem, item));
+            if (existing) {
+                existing.qty += item.qty;
+                return;
+            }
+            cart.push(item);
+        }
+
         function confirmAddToCart() {
             if (!selectedProduct) return;
 
@@ -3647,7 +3860,7 @@
 
             if (selectedProduct.type === 'picole' || selectedProduct.type === 'sorvete') {
                 const chosenFlavors = Array.from(document.querySelectorAll('.flavor-input:checked')).map(el => el.value);
-                cart.push({
+                addCartConfiguration({
                     uid: Date.now() + Math.random(),
                     productId: selectedProduct.id,
                     name: selectedProduct.name,
@@ -3671,7 +3884,7 @@
                 const premiumSum = chosenPremium.reduce((acc, item) => acc + item.price, 0);
                 const unitPrice = selectedProduct.price + premiumSum;
 
-                cart.push({
+                addCartConfiguration({
                     uid: Date.now() + Math.random(),
                     productId: selectedProduct.id,
                     name: selectedProduct.name,
@@ -3699,6 +3912,7 @@
             const isClosed = drawer.classList.contains('translate-x-full');
 
             if (isClosed) {
+                toggleVirtualAssistant(false, false);
                 backdrop.classList.remove('hidden');
                 drawer.classList.remove('translate-x-full');
             } else {
@@ -3757,9 +3971,9 @@
                     <div class="p-3.5 rounded-2xl bg-acai-50 border border-acai-100 space-y-2">
                         <div class="flex items-start justify-between gap-2">
                             <div>
-                                <h5 class="font-bold text-sm text-acai-900">${item.qty}x ${item.name}</h5>
-                                <p class="text-[11px] text-slate-600 mt-0.5">${toppingsSummary}${premiumSummary}</p>
-                                ${item.notes ? `<p class="text-[11px] italic text-acai-600 mt-0.5">Obs: ${item.notes}</p>` : ''}
+                                <h5 class="font-bold text-sm text-acai-900">${item.qty}x ${escapeHtml(item.name)}</h5>
+                                <p class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(toppingsSummary)}${escapeHtml(premiumSummary)}</p>
+                                ${item.notes ? `<p class="text-[11px] italic text-acai-600 mt-0.5">Obs: ${escapeHtml(item.notes)}</p>` : ''}
                             </div>
                             <span class="font-display font-bold text-sm text-acai-900 shrink-0">${formatBRL(item.unitPrice * item.qty)}</span>
                         </div>
@@ -4646,7 +4860,7 @@
             ));
             document.getElementById('admin-delivery-time').innerText = formatDurationMinutes(getAverageDuration(
                 filteredOrders,
-                ['deliveryStartedAt', 'em_entregaAt', 'timestamps.em_entrega', 'timestamps.deliveryStarted'],
+                ['deliveryStartedAt', 'driverAssignedAt', 'em_entregaAt', 'timestamps.em_entrega', 'timestamps.deliveryStarted'],
                 ['deliveredAt', 'entregueAt', 'completedAt', 'timestamps.entregue', 'timestamps.completed']
             ));
             document.getElementById('admin-total-time').innerText = formatDurationMinutes(getAverageDuration(
@@ -6064,7 +6278,25 @@
                     },
                     async updateOrder(orderId, changes) {
                         if (!isMerchant()) throw new Error('Somente a conta autorizada da loja pode atualizar pedidos.');
-                        await firestoreSdk.updateDoc(firestoreSdk.doc(db, 'orders', orderId), changes);
+                        const orderRef = firestoreSdk.doc(db, 'orders', orderId);
+                        await firestoreSdk.runTransaction(db, async transaction => {
+                            const snapshot = await transaction.get(orderRef);
+                            if (!snapshot.exists()) throw new Error('O pedido não foi encontrado.');
+
+                            const currentOrder = snapshot.data();
+                            const updatedFields = { ...changes };
+                            if (changes.status === 'preparo'
+                                && currentOrder.status === 'novo'
+                                && !currentOrder.preparingAt) {
+                                updatedFields.preparingAt = firestoreSdk.serverTimestamp();
+                            }
+                            if (changes.status === 'pronto'
+                                && currentOrder.status === 'preparo'
+                                && !currentOrder.readyAt) {
+                                updatedFields.readyAt = firestoreSdk.serverTimestamp();
+                            }
+                            transaction.update(orderRef, updatedFields);
+                        });
                     },
                     async saveCustomerDeliveryPreferences(orderId, preferences) {
                         if (activeInterface !== 'customer' || !currentUser || preferences.whatsappOptIn !== true) {
@@ -6347,7 +6579,8 @@
                             transaction.update(orderRef, {
                                 status: 'em_entrega',
                                 driverUid: currentUser.uid,
-                                driverAssignedAt: firestoreSdk.serverTimestamp()
+                                driverAssignedAt: firestoreSdk.serverTimestamp(),
+                                deliveryStartedAt: firestoreSdk.serverTimestamp()
                             });
                         });
                     },

@@ -10,6 +10,11 @@ The store checkout uses the original fixed catalog until
 prices, availability, add-ons, and delivery fees are read from Firestore for
 each checkout. The Worker remains the price authority.
 
+Store orders have no fixed line, quantity, or paid-add-on count. Online
+payments are sent to Mercado Pago as one order-total line; the complete product
+and customization summary remains on the Firestore order. The checkout request
+is limited to 512 KiB to stay within the Firestore document-size boundary.
+
 The following existing Cloudflare secrets must remain configured:
 
 - `GOOGLE_PRIVATE_KEY`
