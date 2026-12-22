@@ -60,6 +60,13 @@
             min-width: 280px;
         }
 
+        #customer-view.hidden,
+        #merchant-view.hidden,
+        #admin-view.hidden,
+        #driver-view.hidden {
+            display: none !important;
+        }
+
         html.route-navigation-open,
         body.route-navigation-open {
             overflow: hidden;
@@ -787,8 +794,29 @@
                     </button>
                     <span id="hero-carousel-status" class="sr-only" aria-live="polite">Foto 1 de 4</span>
                 </div>
-                    </div>
+            </div>
+        </section>
+
+        <section id="award-highlight" class="border-b border-acai-100 bg-white">
+            <div class="mx-auto grid max-w-6xl items-center gap-7 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-2 lg:gap-12">
+                <div class="space-y-4">
+                    <span class="inline-flex items-center rounded-full bg-energy-100 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-acai-800">
+                        Um reconhecimento para celebrar
+                    </span>
+                    <h2 class="font-display text-2xl font-bold leading-tight text-acai-900 sm:text-3xl">
+                        Melhor Açaíteria do Ano 2026
+                    </h2>
+                    <p class="text-sm leading-relaxed text-slate-600 sm:text-base">
+                        A Estação do Açaí recebeu esse reconhecimento do INEP — Instituto Nacional de Pesquisas Empresariais.
+                    </p>
+                    <p class="text-sm font-semibold leading-relaxed text-acai-800 sm:text-base">
+                        Essa conquista também é sua. Obrigado a cada cliente de Alto Garças por fazer parte da nossa história!
+                    </p>
+                    <a href="#menu-grid" class="inline-flex min-h-11 items-center justify-center rounded-xl bg-acai-600 px-5 py-3 text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-acai-800">
+                        Conheça nosso cardápio
+                    </a>
                 </div>
+                <img src="imagens/premio-melhor-acaiteria-2026-inep.png" alt="Equipe da Estação do Açaí com o certificado do prêmio Melhor Açaíteria do Ano 2026, do INEP" class="mx-auto max-h-[38rem] w-full max-w-[38rem] rounded-2xl object-contain shadow-lg" loading="lazy">
             </div>
         </section>
 
@@ -817,9 +845,62 @@
             </div>
         </main>
 
-        <footer class="border-t border-slate-200 bg-white">
-            <div class="mx-auto max-w-6xl px-4 py-5 text-xs text-slate-500 sm:px-6">
-                Estação do Açaí • Alto Garças - MT
+        <footer class="border-t border-white/10 bg-acai-900 text-white">
+            <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+                <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
+                    <div class="space-y-4">
+                        <a href="#customer-hero" class="inline-flex items-center gap-3 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-energy-400">
+                            <img src="imagens/logo-estacao-acai.png" alt="" class="h-12 w-12 rounded-xl bg-white object-cover">
+                            <span>
+                                <span class="block font-display text-lg font-extrabold">Estação do Açaí</span>
+                                <span class="block text-xs font-semibold text-acai-100">Alto Garças • MT</span>
+                            </span>
+                        </a>
+                        <p class="max-w-xs text-sm leading-relaxed text-acai-100">
+                            Seu próximo momento favorito tem sabor de açaí. Peça online ou venha nos visitar.
+                        </p>
+                    </div>
+
+                    <nav aria-label="Links do rodapé">
+                        <h2 class="mb-4 text-sm font-extrabold uppercase tracking-wider text-energy-400">Navegue</h2>
+                        <ul class="space-y-3 text-sm text-acai-100">
+                            <li><a href="#menu-grid" class="transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-energy-400">Cardápio</a></li>
+                            <li><a href="#award-highlight" class="transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-energy-400">Nosso reconhecimento</a></li>
+                            <li><a href="#customer-hero" class="transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-energy-400">Voltar ao início</a></li>
+                        </ul>
+                    </nav>
+
+                    <div>
+                        <h2 class="mb-4 text-sm font-extrabold uppercase tracking-wider text-energy-400">Visite a loja</h2>
+                        <address id="footer-store-address" class="mb-3 text-sm not-italic leading-relaxed text-acai-100">
+                            Abaixo do Posto Monte Sinai, Av. 7 de Setembro, 1226 - Centro, Alto Garças - MT, 78770-000
+                        </address>
+                        <a id="footer-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Abaixo%20do%20Posto%20Monte%20Sinai%2C%20Av.%207%20de%20Setembro%2C%201226%20-%20Centro%2C%20Alto%20Gar%C3%A7as%20-%20MT%2C%2078770-000" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-bold text-energy-400 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-energy-400">
+                            Como chegar
+                            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                        </a>
+                    </div>
+
+                    <div>
+                        <h2 class="mb-4 text-sm font-extrabold uppercase tracking-wider text-energy-400">Fale com a gente</h2>
+                        <div class="space-y-3 text-sm text-acai-100">
+                            <a id="footer-whatsapp-link" href="https://wa.me/5566996884580?text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20a%20Esta%C3%A7%C3%A3o%20do%20A%C3%A7a%C3%AD." target="_blank" rel="noopener noreferrer" class="flex min-h-11 w-fit items-center gap-2 rounded-lg font-bold text-white transition-colors hover:text-energy-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-energy-400" aria-label="Fale com a Estação do Açaí pelo WhatsApp">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="1.8"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.4-4.7a8.5 8.5 0 1 1 16.1-4.1Z"/><path d="M8.5 8.2c.2-.5.4-.5.7-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.6c-.2.2-.2.4-.1.6.5.9 1.2 1.6 2.1 2.1.2.1.4.1.6-.1l.6-.7c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.9.6-1-.2-2.3-.8-3.6-2-1.1-1-2-2.3-2.2-3.4-.2-.9.1-1.7.7-2.5Z"/></svg>
+                                WhatsApp da loja
+                            </a>
+                            <a href="https://www.instagram.com/estacaodoacai_25/" target="_blank" rel="noopener noreferrer" aria-label="Siga a Estação do Açaí no Instagram, @estacaodoacai_25" class="flex min-h-11 w-fit items-center gap-2 rounded-lg font-semibold text-acai-100 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-energy-400">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" class="fill-current stroke-none"></circle></svg>
+                                @estacaodoacai_25
+                            </a>
+                            <p id="footer-store-hours" class="hidden text-xs leading-relaxed text-acai-100"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-9 flex flex-col gap-2 border-t border-white/15 pt-5 text-xs text-acai-100 sm:flex-row sm:items-center sm:justify-between">
+                    <p>&copy; <span id="footer-current-year">2026</span> Estação do Açaí. Todos os direitos reservados.</p>
+                    <p>Entrega em Alto Garças • Retirada no balcão</p>
+                </div>
             </div>
         </footer>
     </div>
@@ -2090,18 +2171,32 @@
             if (menuFee) menuFee.innerText = `🚚 Taxa de entrega: ${feeText}`;
             const addressElement = document.getElementById('store-address-display');
             if (addressElement) addressElement.innerText = STORE_ADDRESS;
+            const footerAddress = document.getElementById('footer-store-address');
+            if (footerAddress) footerAddress.innerText = STORE_ADDRESS;
+            const footerMapLink = document.getElementById('footer-map-link');
+            if (footerMapLink) {
+                footerMapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(STORE_ADDRESS)}`;
+            }
             const hoursElement = document.getElementById('store-hours-display');
             if (hoursElement) {
                 hoursElement.innerText = STORE_OPENING_HOURS ? `Funcionamento: ${STORE_OPENING_HOURS}` : '';
                 hoursElement.classList.toggle('hidden', !STORE_OPENING_HOURS);
             }
+            const footerHours = document.getElementById('footer-store-hours');
+            if (footerHours) {
+                const openingHours = STORE_OPENING_HOURS.trim();
+                footerHours.innerText = openingHours ? `Horário de atendimento: ${openingHours}` : '';
+                footerHours.classList.toggle('hidden', !openingHours);
+            }
             const whatsappHref = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent('Olá, gostaria de saber mais sobre a Estação do Açaí.')}`;
-            ['store-whatsapp-contact', 'store-whatsapp-button'].forEach(id => {
+            ['store-whatsapp-contact', 'store-whatsapp-button', 'footer-whatsapp-link'].forEach(id => {
                 const link = document.getElementById(id);
                 if (link) link.href = whatsappHref;
             });
             const whatsappContact = document.getElementById('store-whatsapp-contact');
             if (whatsappContact) whatsappContact.innerText = `+${STORE_WHATSAPP}`;
+            const footerYear = document.getElementById('footer-current-year');
+            if (footerYear) footerYear.innerText = String(new Date().getFullYear());
             if (document.getElementById('summary-fee')) {
                 document.getElementById('summary-fee').innerText = feeText;
             }
